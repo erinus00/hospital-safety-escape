@@ -22,14 +22,14 @@
     introTitle: "내과 병동 702호 — 야간 당직 안전 감사 잠금",
     introHtml: `
       <p style="margin-top:0;"><strong>23:10, 내과계 병동 702호.</strong> 야간 당직 순회를 시작하자마자 병동 안전 시뮬레이션 시스템이 출입문을 잠그며 <strong>CODE: SAFE WARD</strong>를 발령했습니다.</p>
-      <p>702호-A 병상에는 폐렴으로 입원한 <strong>김민수 환자</strong>가 자정 전 정맥 항생제 투여를 앞두고 있습니다. 현재 병실 안에는 <strong>의료관련감염(HAI) 및 환자안전과 직결된 4가지 복합 오류</strong>가 숨어 있습니다.</p>
+      <p>702호-A 병상에는 폐렴으로 입원한 <strong>김민수 환자</strong>가 자정 전 정맥 항생제 투여를 앞두고 있습니다. 현재 병실 안에는 <strong>의료관련감염(HAI) 및 환자안전과 직결된 4가지 복합 위험요인</strong>이 숨어 있습니다.</p>
       <ul style="margin:10px 0 0; padding-left:18px;">
-        <li>EMR 모니터, 환자 손목밴드, 투약 카트, 미생물 배양 보고서를 교차 대조하십시오.</li>
-        <li>무균 처치 및 침습적 기구 점검 전 <strong>WHO 손위생 원칙</strong>을 반드시 준수하십시오.</li>
+        <li>화면에는 어떤 표식도 제공되지 않습니다. 실제 임상의의 눈으로 병실 구석구석을 직접 클릭해 조사하십시오.</li>
+        <li>임상 기록·검사 결과·현장 환경을 교차 검증하고, 무균 처치 전 <strong>기본 감염관리 원칙</strong>을 잊지 마십시오.</li>
         <li>4가지 위험요인을 모두 해결해 얻은 <strong>4자리 임상 승인 코드</strong>를 출입문 보안 단말기에 입력하면 탈출합니다.</li>
       </ul>
     `,
-    initialObservation: "702호 병실에 진입했습니다. EMR 모니터, 환자 팔찌, 미생물 검사 결과지, 벽면 손소독제, 투약 카트 등을 클릭해 조사하십시오.",
+    initialObservation: "702호 병실에 진입했습니다. 실제 병동을 회진하듯 환자 주변, 의료 장비, 카트, 문 주변을 직접 눈으로 살피고 클릭해 조사하십시오.",
     codeSlotLabels: ["투약", "무균", "격리", "낙상"],
     initialFlags: {
       handHygieneDone: false,
@@ -104,17 +104,16 @@
 
     getStatusPills(api) {
       const hh = api.getFlag("handHygieneDone");
-      const iso = api.getFlag("isolationSet");
-      return [
+      const pills = [
         {
-          label: hh ? "✓ 손위생 완료 (ABHR)" : "○ 손위생 미수행",
-          variant: hh ? "active-safe" : "active-warn"
-        },
-        {
-          label: iso ? "✓ 접촉주의 활성화" : "○ 격리 미설정",
-          variant: iso ? "active-safe" : ""
+          label: hh ? "✓ 손위생 완료" : "○ 손위생 미수행",
+          variant: hh ? "active-safe" : ""
         }
       ];
+      if (api.getFlag("isolationSet")) {
+        pills.push({ label: "✓ 접촉주의 활성화", variant: "active-safe" });
+      }
+      return pills;
     },
 
     getHint(api) {
@@ -143,62 +142,57 @@
     },
 
     renderSceneSvg() {
-      const pin = (cx, cy, color, pulse = false) => `
-        ${pulse ? `<circle class="hs-beacon" cx="${cx}" cy="${cy}" r="14" fill="none" stroke="${color}" stroke-width="2.5"/>` : ""}
-        <circle class="hs-pin-ring" cx="${cx}" cy="${cy}" r="14" fill="rgba(7, 13, 22, 0.78)" stroke="${color}" stroke-width="2.5"/>
-        <circle cx="${cx}" cy="${cy}" r="4.5" fill="${color}"/>
-      `;
-
-      const label = (x, y, w, text, borderColor, textId = "") => `
-        <g class="hs-label" transform="translate(${x}, ${y})">
-          <rect class="hs-label-bg" x="0" y="0" width="${w}" height="32" rx="16" fill="rgba(7, 13, 22, 0.86)" stroke="${borderColor}" stroke-width="1.6"/>
-          <text ${textId ? `id="${textId}"` : ""} x="${w / 2}" y="21" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">${text}</text>
-        </g>
+      const hoverBox = (x, y, w, h, rx = 6) => `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="transparent"/>
+        <rect class="hs-hover-outline" x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="${rx}" fill="rgba(226, 232, 240, 0.05)" stroke="rgba(226, 232, 240, 0.72)" stroke-width="1.5" stroke-dasharray="7 5"/>
       `;
 
       return `
         <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일반 병실 Ward 702 실사 인터랙티브 씬">
           <defs>
             <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="rgba(4,9,18,0.32)"/>
-              <stop offset="18%" stop-color="rgba(4,9,18,0)"/>
-              <stop offset="84%" stop-color="rgba(4,9,18,0)"/>
-              <stop offset="100%" stop-color="rgba(4,9,18,0.42)"/>
+              <stop offset="0%" stop-color="rgba(4,9,18,0.28)"/>
+              <stop offset="16%" stop-color="rgba(4,9,18,0)"/>
+              <stop offset="86%" stop-color="rgba(4,9,18,0)"/>
+              <stop offset="100%" stop-color="rgba(4,9,18,0.34)"/>
             </linearGradient>
           </defs>
 
-          <!-- Photorealistic Night-Shift Hospital Ward Background -->
-          <image href="assets/images/stage1-ward702.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+          <!-- Clean Photorealistic Night-Shift Hospital Ward Background (Zero visual spoilers) -->
+          <image id="bg-room-hit" href="assets/images/stage1-ward702.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
           <rect x="0" y="0" width="1600" height="900" fill="url(#vignette)" pointer-events="none"/>
 
-          <!-- Subtle Top-Left Diegetic CCTV / Room Telemetry Stamp -->
-          <g pointer-events="none" opacity="0.88">
-            <rect x="20" y="18" width="268" height="34" rx="6" fill="rgba(7, 13, 22, 0.72)" stroke="rgba(45, 212, 191, 0.35)" stroke-width="1"/>
-            <circle cx="38" cy="35" r="5" fill="#2dd4bf"/>
-            <text x="52" y="40" fill="#e2e8f0" font-size="13" font-family="monospace" font-weight="700">WARD 702-A · 23:10 NIGHT</text>
+          <!-- Subtle Top-Left Diegetic Room Telemetry Stamp -->
+          <g pointer-events="none" opacity="0.82">
+            <rect x="20" y="18" width="248" height="32" rx="6" fill="rgba(7, 13, 22, 0.68)" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1"/>
+            <circle cx="36" cy="34" r="4.5" fill="#2dd4bf"/>
+            <text x="49" y="39" fill="#e2e8f0" font-size="12.5" font-family="monospace" font-weight="700">WARD 702-A · 23:10 NIGHT</text>
           </g>
 
-          <!-- ================= HOTSPOT 1: ELECTRONIC DOOR LOCK KEYPAD ================= -->
+          <!-- NORMAL CONTEXTUAL OBJECT 1: WALL VITAL MONITOR -->
+          <g id="hs-vital-monitor" class="hotspot" data-hotspot="vitals">
+            ${hoverBox(798, 246, 108, 106, 8)}
+          </g>
+
+          <!-- NORMAL CONTEXTUAL OBJECT 2: HEADWALL MEDICAL GAS PANEL -->
+          <g id="hs-medical-gas" class="hotspot" data-hotspot="medgas">
+            ${hoverBox(454, 282, 336, 70, 6)}
+          </g>
+
+          <!-- HOTSPOT 1: ELECTRONIC DOOR LOCK KEYPAD -->
           <g id="hs-door-lock" class="hotspot" data-hotspot="door">
-            <rect x="358" y="224" width="84" height="94" rx="8" fill="transparent"/>
-            <rect class="hs-reticle" x="366" y="232" width="68" height="78" rx="6" fill="rgba(45,212,191,0.10)" stroke="#5eead4" stroke-width="2" stroke-dasharray="8 5"/>
-            <!-- Live LED status chip next to keypad -->
-            <rect id="door-led" x="372" y="202" width="56" height="20" rx="4" fill="#dc2626"/>
-            <text id="door-led-text" x="400" y="216" text-anchor="middle" fill="#ffffff" font-size="11" font-family="monospace" font-weight="800">LOCKED</text>
-            ${pin(400, 272, "#38bdf8", false)}
-            ${label(318, 158, 166, "출입문 보안 단말기", "#38bdf8")}
+            ${hoverBox(364, 230, 72, 86, 6)}
+            <!-- Realistic tiny keypad status LED -->
+            <circle id="door-led" cx="400" cy="242" r="3.5" fill="#ef4444"/>
           </g>
 
-          <!-- ================= HOTSPOT 2: ISOLATION PLACARD + PPE & SHARPS CART ================= -->
-          <g id="hs-isolation-station" class="hotspot alert-pulse" data-hotspot="isolation">
-            <!-- Door Clear Plastic Sign Holder Hit Area -->
-            <rect x="96" y="218" width="124" height="138" rx="6" fill="transparent"/>
-            <rect class="hs-reticle" x="100" y="224" width="114" height="126" rx="4" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 5"/>
-
-            <!-- Dynamic Contact Precaution Placard (appears inside the actual door holder once resolved!) -->
-            <g id="iso-door-placard" opacity="0">
-              <rect x="106" y="232" width="102" height="112" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
-              <rect x="106" y="232" width="102" height="26" rx="2" fill="#ca8a04"/>
+          <!-- HOTSPOT 2: ISOLATION PLACARD HOLDER + PPE & SHARPS CART -->
+          <g id="hs-isolation-station" class="hotspot" data-hotspot="isolation">
+            ${hoverBox(98, 220, 120, 134, 4)}
+            <!-- Diegetic Contact Precaution Placard (appears inside the clear door holder once set) -->
+            <g id="iso-door-placard" opacity="0" pointer-events="none">
+              <rect x="106" y="232" width="102" height="112" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="2" opacity="0.94"/>
+              <rect x="106" y="232" width="102" height="26" rx="1" fill="#ca8a04"/>
               <text x="157" y="250" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">접촉주의</text>
               <text x="157" y="276" text-anchor="middle" fill="#713f12" font-size="11" font-weight="800">CONTACT</text>
               <text x="157" y="296" text-anchor="middle" fill="#713f12" font-size="10.5" font-weight="700">CRE (KPC)</text>
@@ -206,164 +200,77 @@
               <text x="157" y="332" text-anchor="middle" fill="#854d0e" font-size="9.5" font-weight="700">전용 기구 사용</text>
             </g>
 
-            <!-- PPE Cart & Overfilled Yellow Sharps Container Hit Area -->
-            <rect x="0" y="548" width="276" height="330" rx="8" fill="transparent"/>
-            <rect class="hs-reticle" x="148" y="556" width="122" height="168" rx="8" fill="rgba(239,68,68,0.12)" stroke="#f87171" stroke-width="2" stroke-dasharray="8 5"/>
-            <!-- Dynamic Sharps Fixed Badge -->
-            <g id="sharps-fixed-badge" opacity="0">
-              <rect x="142" y="612" width="128" height="30" rx="6" fill="rgba(6, 78, 59, 0.92)" stroke="#34d399" stroke-width="1.8"/>
-              <text x="206" y="632" text-anchor="middle" fill="#d1fae5" font-size="12.5" font-weight="800">✓ 밀봉 · 교체 완료</text>
-            </g>
-
-            ${pin(214, 600, "#f59e0b", true)}
-            ${label(38, 368, 224, "격리 안내판 · 손상성 폐기물", "#f59e0b", "iso-label-text")}
+            ${hoverBox(4, 548, 268, 332, 8)}
           </g>
 
-          <!-- ================= HOTSPOT 3: WALL ABHR HAND RUB DISPENSER ================= -->
+          <!-- HOTSPOT 3: WALL ABHR HAND RUB DISPENSER -->
           <g id="hs-abhr" class="hotspot" data-hotspot="abhr">
-            <rect x="364" y="318" width="76" height="134" rx="8" fill="transparent"/>
-            <rect class="hs-reticle" x="368" y="322" width="68" height="126" rx="8" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="8 5"/>
-            ${pin(402, 386, "#2dd4bf", false)}
-            ${label(318, 456, 170, "알코올 손소독제 (ABHR)", "#2dd4bf", "abhr-label-text")}
+            ${hoverBox(366, 320, 72, 130, 8)}
           </g>
 
-          <!-- ================= HOTSPOT 4: PATIENT WRISTBAND ================= -->
+          <!-- HOTSPOT 4: PATIENT WRISTBAND -->
           <g id="hs-wristband" class="hotspot" data-hotspot="wristband">
-            <rect x="692" y="528" width="108" height="76" rx="10" fill="transparent"/>
-            <rect class="hs-reticle" x="704" y="538" width="84" height="56" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
-            ${pin(746, 566, "#38bdf8", false)}
-            ${label(654, 488, 184, "환자 손목밴드 (ID·알레르기)", "#38bdf8", "wristband-label-text")}
+            ${hoverBox(694, 530, 102, 72, 10)}
           </g>
 
-          <!-- ================= HOTSPOT 5: BEDSIDE FALL ENVIRONMENT (Call bell + Puddle + Rails) ================= -->
-          <g id="hs-bedside-env" class="hotspot alert-pulse" data-hotspot="bedside">
-            <rect x="462" y="704" width="352" height="178" rx="10" fill="transparent"/>
-            <rect class="hs-reticle" x="478" y="728" width="248" height="148" rx="10" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 5"/>
-            <g id="bedside-fixed-badge" opacity="0">
-              <rect x="500" y="772" width="214" height="32" rx="6" fill="rgba(6, 78, 59, 0.92)" stroke="#34d399" stroke-width="1.8"/>
-              <text x="607" y="793" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="800">✓ 4대 낙상 환경 교정 완료</text>
-            </g>
-            ${pin(588, 800, "#f59e0b", true)}
-            ${label(626, 796, 212, "병상 안전 환경 (낙상 점검)", "#f59e0b", "bedside-label-text")}
+          <!-- HOTSPOT 5: BEDSIDE FALL ENVIRONMENT (Call bell + Puddle + Lower Bed Frame) -->
+          <g id="hs-bedside-env" class="hotspot" data-hotspot="bedside">
+            ${hoverBox(470, 708, 340, 174, 10)}
           </g>
 
-          <!-- ================= HOTSPOT 6: IV POLE & PERIPHERAL IV LINE ================= -->
-          <g id="hs-iv-line" class="hotspot alert-pulse" data-hotspot="iv">
-            <rect x="912" y="212" width="96" height="240" rx="8" fill="transparent"/>
-            <rect class="hs-reticle" x="920" y="218" width="80" height="226" rx="8" fill="rgba(239,68,68,0.12)" stroke="#f87171" stroke-width="2" stroke-dasharray="8 5"/>
-            ${pin(964, 290, "#ef4444", true)}
-            ${label(868, 174, 192, "말초정맥관 (IV 라인)", "#ef4444", "iv-label-text")}
+          <!-- HOTSPOT 6: IV POLE & PERIPHERAL IV LINE -->
+          <g id="hs-iv-line" class="hotspot" data-hotspot="iv">
+            ${hoverBox(914, 214, 92, 236, 8)}
           </g>
 
-          <!-- ================= HOTSPOT 7: MICROBIOLOGY LAB REPORT SLIP ================= -->
-          <g id="hs-lab-slip" class="hotspot alert-pulse" data-hotspot="lab">
-            <rect x="946" y="454" width="176" height="106" rx="8" fill="transparent"/>
-            <rect class="hs-reticle" x="954" y="460" width="160" height="92" rx="8" fill="rgba(239,68,68,0.14)" stroke="#f87171" stroke-width="2" stroke-dasharray="8 5"/>
-            ${pin(1034, 486, "#ef4444", true)}
-            ${label(942, 414, 186, "미생물 배양 보고서", "#ef4444", "lab-label-text")}
+          <!-- HOTSPOT 7: MICROBIOLOGY LAB REPORT SLIP -->
+          <g id="hs-lab-slip" class="hotspot" data-hotspot="lab">
+            ${hoverBox(948, 456, 172, 102, 8)}
           </g>
 
-          <!-- ================= HOTSPOT 8: EMR WORKSTATION (COW) ================= -->
+          <!-- HOTSPOT 8: EMR WORKSTATION (COW) -->
           <g id="hs-emr" class="hotspot" data-hotspot="emr">
-            <rect x="1186" y="316" width="194" height="254" rx="8" fill="transparent"/>
-            <rect class="hs-reticle" x="1216" y="324" width="156" height="114" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
-            ${pin(1296, 378, "#38bdf8", false)}
-            ${label(1206, 276, 178, "EMR 모니터 (COW)", "#38bdf8", "emr-label-text")}
+            ${hoverBox(1188, 318, 190, 250, 8)}
           </g>
 
-          <!-- ================= HOTSPOT 9: MEDICATION CART ================= -->
-          <g id="hs-med-cart" class="hotspot alert-pulse" data-hotspot="medcart">
-            <rect x="1374" y="472" width="220" height="314" rx="8" fill="transparent"/>
-            <rect class="hs-reticle" x="1384" y="478" width="204" height="92" rx="8" fill="rgba(245,158,11,0.14)" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 5"/>
-            ${pin(1488, 518, "#f59e0b", true)}
-            ${label(1386, 434, 198, "투약 카트 (24:00 항생제)", "#f59e0b", "med-label-text")}
+          <!-- HOTSPOT 9: MEDICATION CART -->
+          <g id="hs-med-cart" class="hotspot" data-hotspot="medcart">
+            ${hoverBox(1376, 474, 216, 310, 8)}
           </g>
         </svg>
       `;
     },
 
     syncSceneVisuals(api) {
-      // Hand hygiene visual update
       if (api.getFlag("handHygieneDone")) {
-        const abhrLabel = document.getElementById("abhr-label-text");
-        if (abhrLabel) abhrLabel.textContent = "✓ 손위생 완료 (ABHR)";
         document.getElementById("hs-abhr")?.classList.add("resolved");
       }
-
-      // Inspected clues visual feedback
       if (api.getFlag("emrChecked")) {
-        const lbl = document.getElementById("emr-label-text");
-        if (lbl) lbl.textContent = "✓ EMR 차트 확인됨";
         document.getElementById("hs-emr")?.classList.add("resolved");
       }
       if (api.getFlag("wristbandChecked")) {
-        const lbl = document.getElementById("wristband-label-text");
-        if (lbl) lbl.textContent = "✓ 손목밴드 확인됨";
         document.getElementById("hs-wristband")?.classList.add("resolved");
       }
       if (api.getFlag("labChecked")) {
-        const lbl = document.getElementById("lab-label-text");
-        if (lbl) lbl.textContent = "✓ CRE 양성 보고 확인";
-        const hsLab = document.getElementById("hs-lab-slip");
-        hsLab?.classList.remove("alert-pulse");
-        hsLab?.classList.add("resolved");
+        document.getElementById("hs-lab-slip")?.classList.add("resolved");
       }
-
-      // Medication mission visual update
       if (api.isMissionDone("m-med")) {
-        const lbl = document.getElementById("med-label-text");
-        if (lbl) lbl.textContent = "✓ Levofloxacin 검증 완료";
-        const hs = document.getElementById("hs-med-cart");
-        hs?.classList.remove("alert-pulse");
-        hs?.classList.add("resolved");
+        document.getElementById("hs-med-cart")?.classList.add("resolved");
       }
-
-      // IV mission visual update
       if (api.isMissionDone("m-iv")) {
-        const lbl = document.getElementById("iv-label-text");
-        if (lbl) lbl.textContent = "✓ IV 교체·2% CHG 완료";
-        const hs = document.getElementById("hs-iv-line");
-        hs?.classList.remove("alert-pulse");
-        hs?.classList.add("resolved");
+        document.getElementById("hs-iv-line")?.classList.add("resolved");
       }
-
-      // CRE isolation & sharps visual update
       if (api.getFlag("isolationSet")) {
         document.getElementById("iso-door-placard")?.setAttribute("opacity", "1");
       }
-      if (api.getFlag("sharpsFixed")) {
-        document.getElementById("sharps-fixed-badge")?.setAttribute("opacity", "1");
-      }
       if (api.isMissionDone("m-cre")) {
-        const lbl = document.getElementById("iso-label-text");
-        if (lbl) lbl.textContent = "✓ 접촉주의 · 폐기물 완료";
-        const hs = document.getElementById("hs-isolation-station");
-        hs?.classList.remove("alert-pulse");
-        hs?.classList.add("resolved");
-      }
-
-      // Bedside fall fixes visual update
-      const bf = api.getFlag("bedFixes") || {};
-      if (bf.height && bf.rails && bf.callbell && bf.wetfloor) {
-        document.getElementById("bedside-fixed-badge")?.setAttribute("opacity", "1");
+        document.getElementById("hs-isolation-station")?.classList.add("resolved");
       }
       if (api.isMissionDone("m-fall")) {
-        const lbl = document.getElementById("bedside-label-text");
-        if (lbl) lbl.textContent = "✓ 낙상 환경 · SBAR 완료";
-        const hs = document.getElementById("hs-bedside-env");
-        hs?.classList.remove("alert-pulse");
-        hs?.classList.add("resolved");
+        document.getElementById("hs-bedside-env")?.classList.add("resolved");
       }
-
-      // Door Lock Ready indicator
       if (api.allMissionsDone()) {
-        const led = document.getElementById("door-led");
-        const txt = document.getElementById("door-led-text");
-        if (led && txt) {
-          led.setAttribute("fill", "#10b981");
-          txt.textContent = "READY";
-        }
-        document.getElementById("hs-door-lock")?.classList.add("alert-pulse");
+        document.getElementById("door-led")?.setAttribute("fill", "#10b981");
       }
     },
 
@@ -373,6 +280,13 @@
         if (el) el.addEventListener("click", fn);
       };
 
+      bind("bg-room-hit", () => {
+        api.setObservation("특별한 이상 징후는 보이지 않습니다. 병실의 환자 주변, 문서, 카트, 벽면 장비들을 세밀히 살펴보십시오.");
+      });
+      bind("hs-vital-monitor", () => openVitalMonitorModal(api));
+      bind("hs-medical-gas", () => {
+        api.setObservation("벽면 의료가스(O2·흡인·압축공기) 패널과 유량계는 정상 대기 상태입니다. 특이 이상은 발견되지 않았습니다.");
+      });
       bind("hs-abhr", () => handleAbhr(api));
       bind("hs-emr", () => openEmrModal(api));
       bind("hs-wristband", () => openWristbandModal(api));
@@ -386,6 +300,29 @@
   };
 
   /* =================== INTERACTION HANDLERS =================== */
+
+  function openVitalMonitorModal(api) {
+    api.setObservation("벽면 환자 바이탈 모니터를 확인했습니다. 폐렴으로 인한 미열(37.9°C) 외 심박수·혈압·산소포화도는 안정적입니다.");
+    api.openModal("PATIENT VITAL MONITOR", "벽면 생체징후 모니터 — 702-A", (body) => {
+      body.innerHTML = `
+        <div class="clinical-doc" style="background:#071322; color:#e2e8f0; border-color:#1e293b;">
+          <div class="clinical-doc-header" style="border-color:#334155;">
+            <h4 style="color:#34d399;">BED 702-A · CONTINUOUS TELEMETRY</h4>
+            <span class="critical-stamp" style="background:#0f766e;">STABLE</span>
+          </div>
+          <div class="doc-grid">
+            <div class="doc-field"><label style="color:#94a3b8;">심박수 (HR / ECG II)</label><strong class="mono" style="font-size:20px; color:#34d399;">88 bpm (NSR)</strong></div>
+            <div class="doc-field"><label style="color:#94a3b8;">산소포화도 (SpO2)</label><strong class="mono" style="font-size:20px; color:#38bdf8;">97% (Room Air)</strong></div>
+            <div class="doc-field"><label style="color:#94a3b8;">혈압 (NIBP)</label><strong class="mono" style="font-size:20px; color:#fbbf24;">126 / 78 mmHg</strong></div>
+            <div class="doc-field"><label style="color:#94a3b8;">체온 / 호흡수 (BT / RR)</label><strong class="mono" style="font-size:20px; color:#f8fafc;">37.9 °C · 18 /min</strong></div>
+          </div>
+        </div>
+        <div class="feedback-box info">
+          생체징후는 미열 외 특이 급변 소견이 없습니다. 병실 내 다른 위험요소(감염관리·투약·환경 안전)를 계속 탐색하십시오.
+        </div>
+      `;
+    });
+  }
 
   function handleAbhr(api) {
     api.setFlag("handHygieneDone", true);
@@ -985,13 +922,13 @@
           <div class="keypad-wrap">
             <div>
               <div class="action-section" style="margin-bottom:12px;">
-                <h4>4자리 임상 승인 코드 단서 요약</h4>
-                <p style="margin-bottom:8px;">4가지 위험요인을 모두 해결하고 각 자리의 임상 근거 코드를 조합하십시오.</p>
+                <h4>4자리 임상 승인 코드 단서 현황</h4>
+                <p style="margin-bottom:8px;">병실의 4가지 임상 위험요인을 찾아 해결하면 각 자리의 코드 단서가 이곳에 기록됩니다.</p>
                 <ul style="margin:0; padding-left:18px; font-size:13px; color:#cbd5e1; line-height:1.8;">
-                  <li><strong>1st (투약 안전)</strong>: 올바른 처방 Levofloxacin 용량(750mg)의 첫 자리 → <strong>${digits[0] || "?"}</strong></li>
-                  <li><strong>2nd (무균 소독)</strong>: 표준 피부 소독제 Chlorhexidine 농도(%) → <strong>${digits[1] || "?"}</strong></li>
-                  <li><strong>3rd (폐기물 기준)</strong>: 손상성 폐기물 전용용기 교체 기준(3/4) 분자 → <strong>${digits[2] || "?"}</strong></li>
-                  <li><strong>4th (낙상 · 손위생)</strong>: Morse 65점 끝자리 / WHO 손위생 시점 수 → <strong>${digits[3] || "?"}</strong></li>
+                  <li><strong>1st</strong>: ${digits[0] ? `투약 안전 — Levofloxacin 용량(750mg) 첫 자리 → <strong>${digits[0]}</strong>` : `<span style="color:#64748b;">미확인 위험요인 #1 해결 시 공개</span>`}</li>
+                  <li><strong>2nd</strong>: ${digits[1] ? `무균 소독 — 표준 피부 소독제 CHG 농도(%) → <strong>${digits[1]}</strong>` : `<span style="color:#64748b;">미확인 위험요인 #2 해결 시 공개</span>`}</li>
+                  <li><strong>3rd</strong>: ${digits[2] ? `폐기물 기준 — 손상성 용기 교체 기준(3/4) 분자 → <strong>${digits[2]}</strong>` : `<span style="color:#64748b;">미확인 위험요인 #3 해결 시 공개</span>`}</li>
+                  <li><strong>4th</strong>: ${digits[3] ? `낙상 · 손위생 — Morse 65점 끝자리 / WHO 5 Moments → <strong>${digits[3]}</strong>` : `<span style="color:#64748b;">미확인 위험요인 #4 해결 시 공개</span>`}</li>
                 </ul>
               </div>
               ${!allDone ? `

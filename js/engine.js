@@ -215,7 +215,7 @@
   function renderSidebar() {
     if (!state.activeStage) return;
 
-    // Code slots
+    // Code slots (neutral labels until discovered)
     const slotsEl = $("code-slots");
     slotsEl.innerHTML = "";
     const labels = state.activeStage.codeSlotLabels || ["1st", "2nd", "3rd", "4th"];
@@ -225,25 +225,25 @@
       div.className = `code-slot ${val ? "unlocked" : ""}`;
       div.innerHTML = `
         <span class="digit">${val || "?"}</span>
-        <span class="slot-tag">${lbl}</span>
+        <span class="slot-tag">${val ? lbl : `CODE #${idx + 1}`}</span>
       `;
       slotsEl.appendChild(div);
     });
 
-    // Mission list
+    // Mission list (hide spoilers until solved)
     const mList = $("mission-list");
     mList.innerHTML = "";
     const doneCount = Object.keys(state.missionsDone).length;
     $("sidebar-mission-count").textContent = `${doneCount} / ${state.activeStage.missions.length}`;
-    state.activeStage.missions.forEach((m) => {
+    state.activeStage.missions.forEach((m, idx) => {
       const done = Boolean(state.missionsDone[m.id]);
       const li = document.createElement("li");
       li.className = `mission-item ${done ? "done" : ""}`;
       li.innerHTML = `
         <span class="mission-check">${done ? "✓" : ""}</span>
         <div>
-          <span class="mission-title">${m.title}</span>
-          <span class="mission-sub">${done ? m.solvedSummary : m.pendingSummary}</span>
+          <span class="mission-title">${done ? m.title : `미확인 임상 위험요인 #${idx + 1}`}</span>
+          <span class="mission-sub">${done ? m.solvedSummary : "병실 내 이상 징후를 직접 관찰하여 찾아내십시오."}</span>
         </div>
       `;
       mList.appendChild(li);

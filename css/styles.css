@@ -534,66 +534,23 @@ button {
   display: block;
 }
 
-/* Interactive AR Clinical Hotspots over Photorealistic Scene */
+/* Subtle Neutral Point-and-Click Hotspots over Photorealistic Scene (No Spoilers) */
 .hotspot {
   cursor: pointer;
 }
 
-.hotspot .hs-reticle {
+.hotspot .hs-hover-outline {
   opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.hotspot:hover .hs-reticle {
-  opacity: 1;
-}
-
-.hotspot .hs-pin-ring {
-  transition: transform 0.2s ease, stroke 0.2s ease, fill 0.2s ease;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.hotspot:hover .hs-pin-ring {
-  transform: scale(1.18);
-  stroke: #5eead4;
-  fill: rgba(13, 148, 136, 0.45);
-}
-
-.hotspot .hs-label {
-  opacity: 0.92;
   transition: opacity 0.18s ease;
 }
 
-.hotspot:hover .hs-label {
-  opacity: 1;
+.hotspot:hover .hs-hover-outline {
+  opacity: 0.42;
 }
 
-.hotspot:hover .hs-label-bg {
-  fill: rgba(15, 118, 110, 0.94);
-  stroke: #5eead4;
-}
-
-.hotspot.resolved .hs-label-bg {
-  fill: rgba(6, 78, 59, 0.88);
+.hotspot.resolved:hover .hs-hover-outline {
+  opacity: 0.55;
   stroke: #34d399;
-}
-
-.hotspot.resolved .hs-pin-ring {
-  stroke: #34d399;
-  fill: rgba(6, 95, 70, 0.72);
-}
-
-.hotspot.alert-pulse .hs-beacon {
-  animation: beaconPulse 2s ease-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes beaconPulse {
-  0% { opacity: 0.9; transform: scale(1); }
-  70% { opacity: 0; transform: scale(2.1); }
-  100% { opacity: 0; transform: scale(2.1); }
 }
 
 /* Clinical Close-Up Photo Frame inside Modals */
