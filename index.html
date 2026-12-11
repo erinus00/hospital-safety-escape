@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODE: SAFE WARD — 병원 감염관리 · 환자안전 방탈출 시뮬레이션</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ================= TITLE / STAGE SELECT SCREEN ================= -->
+    <section id="screen-menu" class="screen active">
+      <div class="menu-backdrop"></div>
+      <div class="menu-container">
+        <header class="menu-header">
+          <div class="brand-badge">
+            <span class="pulse-dot"></span>
+            CLINICAL SAFETY &amp; INFECTION CONTROL SIMULATION
+          </div>
+          <h1 class="brand-title">CODE: <span class="accent">SAFE WARD</span></h1>
+          <p class="brand-subtitle">
+            의과대학 학생 · 신규 간호사를 위한 시각적 포인트앤클릭 임상 방탈출 교육 게임<br />
+            병동에서 수술실까지 — 의료관련감염(HAI)과 환자안전 위험요인을 직접 포착하고 추리하여 위기를 차단하십시오.
+          </p>
+        </header>
+
+        <div class="menu-grid">
+          <div class="stages-panel">
+            <div class="panel-heading">
+              <h2>임상 스테이지 선택</h2>
+              <span class="tag-pill">난이도 상승형 · 5 Stages</span>
+            </div>
+            <div id="stage-cards" class="stage-cards"></div>
+          </div>
+
+          <aside class="briefing-panel">
+            <div class="panel-heading">
+              <h2>시뮬레이션 진행 방식</h2>
+            </div>
+            <ul class="briefing-list">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <strong>현장 시각 탐색 (Point &amp; Click)</strong>
+                  <p>병실 내 EMR 모니터, 환자 팔찌, IV 라인, 투약 카트, 손소독제, 폐기물통 등을 직접 클릭해 이상 징후를 포착합니다.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <strong>실시간 감염관리 프로토콜 적용</strong>
+                  <p>손위생(ABHR) 없이 무균 처치 부위에 접근하는 등 실제 임상 원칙을 위반하면 안전 지수가 즉시 감점됩니다.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <strong>교차 검증 &amp; 임상 추리</strong>
+                  <p>EMR 차트, 미생물 배양 결과지, 약품 라벨을 대조해 숨은 위험을 해결하고 4자리 안전 승인 코드를 도출해 탈출합니다.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">04</span>
+                <div>
+                  <strong>근거 기반 디브리핑</strong>
+                  <p>클리어 후 WHO·CDC·KDCA 및 환자안전 기준에 기반한 상세 임상 해설과 안전 등급을 확인합니다.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="target-note">
+              <strong>권장 대상:</strong> 의과대학 본과생 · 신규 간호사 · 임상실습 교육생
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACTIVE GAMEPLAY SCREEN ================= -->
+    <section id="screen-game" class="screen">
+      <!-- Top HUD -->
+      <header class="game-hud">
+        <div class="hud-left">
+          <button id="btn-back-menu" class="hud-btn ghost" title="스테이지 목록으로">← 목록</button>
+          <div class="stage-indicator">
+            <span id="hud-stage-code" class="stage-code">STAGE 01</span>
+            <span id="hud-stage-title" class="stage-name">일반 병실 · Ward 702</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="metric-box">
+            <span class="metric-label">안전 지수</span>
+            <div class="score-bar-wrap">
+              <div id="hud-score-bar" class="score-bar" style="width: 100%"></div>
+            </div>
+            <span id="hud-score-value" class="metric-value">100</span>
+          </div>
+
+          <div class="metric-box">
+            <span class="metric-label">해결 현황</span>
+            <span id="hud-progress" class="metric-value accent">0 / 4</span>
+          </div>
+
+          <div class="metric-box">
+            <span class="metric-label">경과 시간</span>
+            <span id="hud-timer" class="metric-value mono">00:00</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-status-pills" class="status-pills"></div>
+          <button id="btn-hint" class="hud-btn accent-outline">힌트</button>
+          <button id="btn-intro-brief" class="hud-btn ghost">브리핑</button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="game-main">
+        <!-- Interactive Scene Canvas -->
+        <section class="scene-column">
+          <div class="scene-frame">
+            <div id="scene-container" class="scene-container"></div>
+            <div id="scene-toast-layer" class="toast-layer"></div>
+          </div>
+
+          <!-- Narrative / Observation Bar -->
+          <div class="observation-bar">
+            <div class="obs-badge">임상 관찰 기록</div>
+            <p id="obs-text" class="obs-text">
+              병실 내 주요 오브젝트에 마우스를 올리고 클릭하여 감염관리 및 환자안전 위험요인을 조사하십시오.
+            </p>
+          </div>
+        </section>
+
+        <!-- Clinical Deduction Sidebar -->
+        <aside class="clinical-sidebar">
+          <!-- Clearance Code Tracker -->
+          <div class="sidebar-card code-card">
+            <div class="card-header">
+              <h3>보안 해제 코드 추리</h3>
+              <span class="mini-label">DOOR TERMINAL</span>
+            </div>
+            <div id="code-slots" class="code-slots"></div>
+            <p class="code-hint-caption">각 임상 위험요인을 해결하면 도출된 승인 코드 단서가 자동 기록됩니다.</p>
+          </div>
+
+          <!-- Mission Checklist -->
+          <div class="sidebar-card missions-card">
+            <div class="card-header">
+              <h3>임상 감사 체크리스트</h3>
+              <span id="sidebar-mission-count" class="mini-label">0 / 4</span>
+            </div>
+            <ul id="mission-list" class="mission-list"></ul>
+          </div>
+
+          <!-- Collected Clues -->
+          <div class="sidebar-card clues-card">
+            <div class="card-header">
+              <h3>확보한 임상 단서</h3>
+              <span id="sidebar-clue-count" class="mini-label">0건</span>
+            </div>
+            <div id="clue-list" class="clue-list">
+              <div class="empty-clues">병실 오브젝트를 조사하면 핵심 임상 단서가 이곳에 정리됩니다.</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- ================= DEBRIEFING SCREEN ================= -->
+    <section id="screen-debrief" class="screen">
+      <div class="debrief-container">
+        <header class="debrief-header">
+          <div class="debrief-badge">SIMULATION CLEARED · AUDIT PASSED</div>
+          <h1 id="debrief-title">STAGE 01 — 일반 병실(Ward 702) 탈출 완료</h1>
+          <p id="debrief-subtitle" class="debrief-subtitle"></p>
+        </header>
+
+        <div class="debrief-summary-grid">
+          <div class="summary-tile grade-tile">
+            <span class="tile-label">임상 안전 등급</span>
+            <span id="debrief-grade" class="tile-grade">S</span>
+          </div>
+          <div class="summary-tile">
+            <span class="tile-label">최종 안전 지수</span>
+            <span id="debrief-score" class="tile-value">100 / 100</span>
+          </div>
+          <div class="summary-tile">
+            <span class="tile-label">소요 시간</span>
+            <span id="debrief-time" class="tile-value mono">00:00</span>
+          </div>
+          <div class="summary-tile">
+            <span class="tile-label">프로토콜 위반</span>
+            <span id="debrief-errors" class="tile-value">0회</span>
+          </div>
+        </div>
+
+        <section class="debrief-cards-section">
+          <h2>근거 기반 임상 디브리핑 (Evidence-Based Debriefing)</h2>
+          <div id="debrief-cards" class="debrief-cards"></div>
+        </section>
+
+        <section id="debrief-violations-wrap" class="debrief-violations hidden">
+          <h3>시뮬레이션 중 발생한 주의·위반 로그</h3>
+          <ul id="debrief-violations-list"></ul>
+        </section>
+
+        <footer class="debrief-actions">
+          <button id="btn-replay-stage" class="primary-btn outline">Stage 1 다시 도전</button>
+          <button id="btn-debrief-menu" class="primary-btn">스테이지 목록으로</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================= INSPECTION MODAL ================= -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div id="modal-box" class="modal-box">
+        <header class="modal-header">
+          <div>
+            <span id="modal-tag" class="modal-tag">CLINICAL INSPECTION</span>
+            <h2 id="modal-title" class="modal-title">오브젝트 조사</h2>
+          </div>
+          <button id="btn-modal-close" class="modal-close" aria-label="닫기">✕</button>
+        </header>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage registry & engine (works cleanly on file:// and http:// without bundler) -->
+  <script defer src="js/stages/stage1-ward.js"></script>
+  <script defer src="js/engine.js"></script>
+</body>
+</html>
