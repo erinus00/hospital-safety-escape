@@ -484,10 +484,10 @@
           <h4>임상 판단: 이 항생제 트레이에 대해 어떤 조치를 취하시겠습니까?</h4>
           <p>환자 확인 원칙(5 Rights)과 알레르기·처방 대조 결과를 바탕으로 가장 올바른 조치를 선택하십시오.</p>
           <div class="choice-list" id="med-choices">
-            <button class="choice-btn" data-ans="wrong1">1. 병실 번호(702호)와 이름(김민수)이 일치하므로 준비된 Cefazolin 1g을 정시에 투여한다.</button>
-            <button class="choice-btn" data-ans="wrong2">2. 알레르기만 걱정되므로 Cefazolin 1g을 천천히(30분 이상) 정주하면서 경과를 관찰한다.</button>
-            <button class="choice-btn" data-ans="correct">3. 등록번호 누락 및 동명이인(702-B) 처방 오준비·베타락탐 알레르기 위험을 즉시 차단하고, 2가지 지표(#24-089142) 확인 후 Levofloxacin 750mg IV로 재준비한다.</button>
-            <button class="choice-btn" data-ans="wrong3">4. 항생제 라벨에 등록번호만 수기로 덧붙여 기록한 뒤 Cefazolin 1g을 투여한다.</button>
+            <button class="choice-btn" data-ans="wrong1">1. 병실 번호(702호)와 환자 성명이 일치하므로 등록번호를 라벨에 수기 보완한 뒤 Cefazolin 1g을 정시 투여한다.</button>
+            <button class="choice-btn" data-ans="correct">2. 동명이인 오준비 및 알레르기 위험을 차단하고, 성명·등록번호(#24-089142) 재확인 후 Levofloxacin 750mg으로 교체한다.</button>
+            <button class="choice-btn" data-ans="wrong2">3. 페니실린 알레르기 병력이 있으나 1세대 세팔로스포린 교차반응은 낮으므로 Cefazolin 1g을 30분 이상 천천히 정주하며 관찰한다.</button>
+            <button class="choice-btn" data-ans="wrong3">4. 투약 지연을 막기 위해 보호자에게 환자 생년월일을 구두 확인한 뒤 준비된 Cefazolin 1g의 첫 용량만 우선 투여한다.</button>
           </div>
           <div id="med-feedback" style="margin-top:12px;"></div>
         </div>
@@ -566,8 +566,8 @@
               <h4>무균 처치 접근 전 확인</h4>
               <p>말초정맥관 삽입부 촉진 및 라인 조작을 시작하려고 합니다. 지금 어떻게 진행하시겠습니까?</p>
               <div class="choice-list">
-                <button class="choice-btn" id="iv-touch-now">1. 지금 바로 삽입부를 촉진하고 IV 라인 상태를 확인한다.</button>
-                <button class="choice-btn" id="iv-go-abhr">2. 먼저 창을 닫고 벽면 알코올 손소독제(ABHR)로 손위생(WHO Moment 2)을 수행한 뒤 돌아온다.</button>
+                <button class="choice-btn" id="iv-touch-now">1. 손에 눈에 보이는 오염이 없으므로 바로 일회용 장갑만 착용하고 삽입부 촉진 및 라인 점검을 시작한다.</button>
+                <button class="choice-btn" id="iv-go-abhr">2. 창을 닫고 벽면 알코올 손소독제로 손위생을 먼저 완료한 뒤 돌아와 삽입부를 점검한다.</button>
               </div>
               <div id="iv-fb0" style="margin-top:10px;"></div>
             </div>
@@ -595,9 +595,9 @@
               <h4>Step 1/3 · 삽입부 정맥염 및 드레싱 손상 판단 (WHO 2024 PVC 번들)</h4>
               <p>발적·압통이 동반되고 드레싱이 습윤·들뜬 상태입니다. 가장 적절한 임상 조치는 무엇입니까?</p>
               <div class="choice-list" id="iv-step1-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 항생제 투여 시간이 임박했으므로 들뜬 드레싱 위에 반창고만 덧대어 오늘 밤까지 사용한다.</button>
-                <button class="choice-btn" data-ans="correct">2. 정맥염·카테터 관련 혈류감염(CRBSI) 위험이 있으므로 임상적 적응증에 따라 기존 카테터를 즉시 제거하고 반대측 상지에 신규 말초정맥관을 확보한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 드레싱만 새것으로 교체하고 기존 카테터로 항생제를 그대로 투여한다.</button>
+                <button class="choice-btn" data-ans="correct">1. 정맥염·혈류감염 초기 징후이므로 기존 말초정맥관을 즉시 제거하고 반대측 상지에 신규 카테터를 무균 확보한다.</button>
+                <button class="choice-btn" data-ans="wrong1">2. 항생제 투여 시간이 임박했으므로 습윤된 투명 드레싱만 멸균 교체하고 기존 카테터로 이번 용량을 우선 투여한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 카테터 거치 5일차이나 발적이 경미하므로 들뜬 가장자리를 테이프로 보강하고 아침 회진 때 평가한다.</button>
               </div>
               <div id="iv-fb1" style="margin-top:10px;"></div>
             </div>
@@ -629,9 +629,9 @@
               <h4>Step 2/3 · 신규 삽입 시 ANTT 및 표준 피부 소독 원칙</h4>
               <p>반대측 상지에 새로운 말초정맥관을 삽입할 때 무균 비접촉술(ANTT)과 함께 적용해야 할 가장 표준적인 피부 소독 및 건조 방법은?</p>
               <div class="choice-list" id="iv-step2-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 생리식염수 거즈로 닦은 뒤 바로 천자한다.</button>
-                <button class="choice-btn" data-ans="wrong2">2. 2% Chlorhexidine으로 닦은 직후 마르기 전에 입으로 불어 건조시켜 시간을 단축한다.</button>
-                <button class="choice-btn" data-ans="correct">3. 2% Chlorhexidine in 70% Alcohol로 소독하고, 재촉지하거나 불지 않은 채 완전히 자연 건조된 후 천자한다.</button>
+                <button class="choice-btn" data-ans="wrong1">1. 10% Povidone-Iodine을 넓게 도포한 직후 건조를 기다리지 않고 거즈로 닦아낸 뒤 천자한다.</button>
+                <button class="choice-btn" data-ans="wrong2">2. 70% 알코올 솜으로 두 차례 닦은 뒤 소독 부위 정맥을 맨손으로 다시 촉지하여 혈관 위치를 재확인하고 천자한다.</button>
+                <button class="choice-btn" data-ans="correct">3. 2% Chlorhexidine in 70% Alcohol로 소독하고 재촉지 없이 완전히 자연 건조된 후 천자한다.</button>
               </div>
               <div id="iv-fb2" style="margin-top:10px;"></div>
             </div>
@@ -663,9 +663,9 @@
               <h4>Step 3/3 · 카테터 유지 번들 — 수액·항생제 연결 전 허브 관리 (Scrub the Hub)</h4>
               <p>신규 말초정맥관 확보 후 정맥 항생제(Levofloxacin) 수액 세트를 니들리스 커넥터(허브)에 연결하기 직전, 혈류감염을 막기 위해 반드시 수행해야 할 번들 수칙은?</p>
               <div class="choice-list" id="iv-step3-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 새 카테터이므로 허브를 별도로 소독하지 않고 수액 라인을 바로 연결한다.</button>
-                <button class="choice-btn" data-ans="correct">2. 알코올 또는 CHG-알코올 패드로 니들리스 커넥터/허브를 충분히 마찰 소독(Scrub the Hub)하고 완전 건조 후 무균 연결한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 허브를 생리식염수로 한 번 헹군 뒤 수액 라인을 연결한다.</button>
+                <button class="choice-btn" data-ans="wrong1">1. 방금 새로 삽입한 멸균 카테터이므로 별도 소독 없이 생리식염수로 개통성만 확인한 뒤 수액을 연결한다.</button>
+                <button class="choice-btn" data-ans="wrong2">2. 알코올 솜으로 커넥터 입구를 가볍게 한 번 스치듯 닦은 뒤 소독액이 마르기 전에 즉시 수액 라인을 연결한다.</button>
+                <button class="choice-btn" data-ans="correct">3. 알코올 또는 CHG-알코올 패드로 허브를 충분히 마찰 소독한 뒤 완전히 건조시켜 수액을 연결한다.</button>
               </div>
               <div id="iv-fb3" style="margin-top:10px;"></div>
             </div>
@@ -774,10 +774,10 @@
             ${!labChecked ? `<div class="feedback-box info" style="margin-bottom:10px;">참고: 침상 옆 테이블의 <strong>미생물 배양 보고서</strong>를 먼저 확인하면 어떤 병원체가 검출되었는지 알 수 있습니다.</div>` : `<p>702-A 환자에서 제2급 법정감염병 <strong>CRE(KPC-producing CPE)</strong> 양성이 확인되었습니다. KDCA 관리지침에 따른 적절한 격리·신고 번들을 선택하십시오.</p>`}
             ${isoDone ? `<div class="feedback-box safe">✓ <strong>접촉주의(Contact Precautions) &amp; 제2급 24시간 신고</strong> 조치 완료 — 일회용 가운·장갑 비치, 전용 청진기/혈압계 배정, 고빈도 접촉 표면 소독 및 EID·CPE 신고 연계.</div>` : `
               <div class="choice-list" id="iso-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 공기주의(Airborne Precautions) — 음압격리실 및 N95 호흡기 보호구만 필수, 보건소 신고 불필요</button>
-                <button class="choice-btn" data-ans="correct">2. 접촉주의(Contact Precautions) + 법정신고 — 1인실/코호트 격리, 가운·장갑 착용, 전용 청진기·혈압계·환경소독 및 24시간 이내 제2급(CRE)·CPE 신고</button>
-                <button class="choice-btn" data-ans="wrong2">3. 비말주의(Droplet Precautions) — 수술용 마스크만 착용하고 7일 이내에 표본감시로 보고</button>
-                <button class="choice-btn" data-ans="wrong3">4. 표준주의만 유지 — 혈액이 아닌 직장도말·객담 양성(보유자)이므로 격리·신고 대상이 아니다</button>
+                <button class="choice-btn" data-ans="wrong1">1. 비말주의(수술용 마스크·1m 거리 유지)를 적용하고 비혈액 검체 보유자이므로 표본감시 보고만 진행한다.</button>
+                <button class="choice-btn" data-ans="wrong2">2. 공기주의 격리(음압격리실·N95 착용)를 적용하고, 제3급 법정감염병 기준에 따라 진단 후 72시간 이내에 신고한다.</button>
+                <button class="choice-btn" data-ans="correct">3. 접촉주의(1인실/코호트·가운·장갑·전용기구·환경소독)를 적용하고, 제2급 CRE 및 CPE를 24시간 내 신고한다.</button>
+                <button class="choice-btn" data-ans="wrong3">4. 표준주의와 손위생만 강화하여 다인실을 유지하고, 추후 혈액배양에서 균이 분리될 경우에만 제2급 신고를 진행한다.</button>
               </div>
               <div id="iso-fb" style="margin-top:8px;"></div>
             `}
@@ -793,9 +793,9 @@
             </div>
             ${sharpsDone ? `<div class="feedback-box safe">✓ 손상성 폐기물 전용용기 <strong>3/4(75%) 교체 기준</strong>에 따라 즉시 밀봉·교체 및 바늘 되씌우기(Recapping) 금지 교육 기록 완료.</div>` : `
               <div class="choice-list" id="sharps-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 장갑을 끼고 손으로 주사기들을 꾹 눌러 공간을 확보한 뒤 내일 아침 교체한다.</button>
-                <button class="choice-btn" data-ans="correct">2. 손상성 폐기물통은 3/4(75%) 선 초과 전 즉시 뚜껑을 완전 밀봉·교체하며, 주사침 되씌우기(Recapping) 금지 원칙을 재확인한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 삐져나온 주사침만 빼서 일반 의료폐기물 봉투로 옮겨 담는다.</button>
+                <button class="choice-btn" data-ans="correct">1. 3/4 한계선 초과 용기는 즉시 뚜껑을 완전 밀봉·교체하고, 주사침 되씌우기 금지 원칙을 재확인한다.</button>
+                <button class="choice-btn" data-ans="wrong1">2. 두꺼운 멸균 장갑을 이중 착용한 뒤 겸자(forceps)로 돌출된 주사기를 눌러 공간 확보 후 아침에 교체한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 뚜껑이 닫히지 않는 상단 주사기 몇 개만 안전하게 꺼내 일반 의료폐기물 봉투로 옮긴 뒤 용기를 밀봉한다.</button>
               </div>
               <div id="sharps-fb" style="margin-top:8px;"></div>
             `}
@@ -916,9 +916,9 @@
             <p>${allFixed ? "702-A 환자의 복합 위험(CRE 양성, 정맥염, 동명이인 약품 오류 차단)을 SBAR 원칙에 맞게 가장 명확히 보고한 문안을 선택하십시오." : "먼저 위 4가지 병상 낙상 위험요인을 모두 클릭해 교정하십시오."}</p>
             ${allFixed ? `
               <div class="choice-list" id="sbar-choices">
-                <button class="choice-btn" data-ans="wrong1">1. "선생님, 702호 김민수 환자 검사 이상하고 IV도 빨개요. 약도 좀 이상한 것 같아서 확인 부탁드려요."</button>
-                <button class="choice-btn" data-ans="correct">2. "[S] 702-A 김민수(#24-089142) CRE(KPC) 양성·정맥염 확인 및 동명이인 Cefazolin 오준비 차단했습니다. [B] 68세 CAP, Penicillin 아나필락시스, Morse 65점 고위험군입니다. [A] 제2급 법정감염병 CRE 원내전파 및 CRBSI·낙상 고위험 상태입니다. [R] 접촉주의 격리 오더·24시간 내 EID/CPE 신고·감염관리실 통보 및 Levofloxacin 750mg 신규 IV 투여 승인 부탁드립니다."</button>
-                <button class="choice-btn" data-ans="wrong2">3. "702호에 균이 나왔으니 내일 아침 회진 때 차트 보시면 됩니다."</button>
+                <button class="choice-btn" data-ans="wrong1">1. "[S] 702호 김민수 환자에서 CRE 양성과 IV 발적이 확인되어 동명이인 약을 보류했습니다. [B] 68세 폐렴, 페니실린 알레르기, Morse 65점입니다. [A] 비말 전파와 정맥염·낙상 고위험 상태입니다. [R] 비말주의 격리 오더와 7일 내 표본감시 보고, Cefazolin 1g 신규 IV 투여 승인 부탁드립니다."</button>
+                <button class="choice-btn" data-ans="correct">2. "[S] 702-A 김민수(#24-089142) CRE(KPC) 양성·정맥염 확인 및 동명이인 Cefazolin 오준비 차단했습니다. [B] 68세 CAP, Penicillin 아나필락시스, Morse 65점입니다. [A] CRE 원내전파·CRBSI·낙상 고위험입니다. [R] 접촉주의 격리·24시간 내 CRE/CPE 신고 및 Levofloxacin 750mg 신규 IV 승인 부탁드립니다."</button>
+                <button class="choice-btn" data-ans="wrong2">3. "[S] 702-A 김민수(#24-089142) 직장도말 CRE 양성과 IV 드레싱 습윤을 확인했습니다. [B] 68세 폐렴, Penicillin 알레르기, Morse 65점 고위험군입니다. [A] 혈액배양 음성이므로 감염 위험은 낮으나 낙상 주의가 필요합니다. [R] 표준주의 유지하며 기존 IV 드레싱만 교체 후 Levofloxacin 750mg 투여 승인 부탁드립니다."</button>
               </div>
               <div id="sbar-fb" style="margin-top:10px;"></div>
             ` : ""}

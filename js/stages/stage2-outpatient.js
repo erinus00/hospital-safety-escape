@@ -470,10 +470,10 @@
               <h4>Step 1/2 · 즉각 발생원 통제 및 격리실·보호구 선택</h4>
               <p>흉부 X선 우상엽 공동성 병변 및 3주 이상 기침·객혈로 <strong>활동성 폐결핵</strong>이 강력히 의심되는 환자가 일반 처치실에 있습니다. 가장 올바른 즉각 트리아지 조치는?</p>
               <div class="choice-list" id="s2-tb1-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 환자에게 배기 밸브가 달린 N95 마스크를 씌우고, 의료진은 수술용 마스크만 착용한 채 일반 처치실에서 진료를 이어간다.</button>
-                <button class="choice-btn" data-ans="correct">2. 환자에게 즉시 수술용 마스크를 착용(발생원 통제)시켜 음압격리실(AIIR, ≥12 ACH, 문 닫힘)로 이동하고, 의료진은 밀착 점검(Seal Check)을 마친 N95 이상 호흡기 보호구를 착용한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 비말주의(Droplet Precautions)만 적용하여 환자와 1m 이상 거리를 두고 창문만 열어둔다.</button>
-                <button class="choice-btn" data-ans="wrong3">4. AFB 객담 배양 최종 결과가 나올 때까지 2~4주간 표준주의만 유지한다.</button>
+                <button class="choice-btn" data-ans="wrong1">1. 환자에게 배기 밸브가 있는 N95 마스크를 착용시켜 일반 1인실로 옮기고, 의료진은 수술용 마스크와 페이스실드를 착용한다.</button>
+                <button class="choice-btn" data-ans="wrong2">2. 환자에게 수술용 마스크를 착용시켜 창문이 열린 일반 격리실로 이동하고, 의료진은 비말주의 기준에 따라 수술용 마스크를 착용한다.</button>
+                <button class="choice-btn" data-ans="correct">3. 환자에게 수술용 마스크를 씌워 음압격리실(AIIR, ≥12 ACH)로 옮기고, 의료진은 밀착 점검한 N95 호흡기 보호구를 착용한다.</button>
+                <button class="choice-btn" data-ans="wrong3">4. AFB 객담 도말 결과가 확정되기 전까지 환자와 1m 이상 거리를 유지하고, 의료진만 N95를 착용한 채 처치실 진료를 마무리한다.</button>
               </div>
               <div id="s2-tb1-fb" style="margin-top:10px;"></div>
             </div>
@@ -505,9 +505,9 @@
               <h4>Step 2/2 · 공기주의 환경 관리 및 법정감염병 신고 기준</h4>
               <p>환자를 음압격리실로 이동한 직후, 외래 처치실 204호 공간 관리와 질병관리청(KDCA) 결핵 법정신고 원칙으로 가장 옳은 것은?</p>
               <div class="choice-list" id="s2-tb2-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 환자 퇴실 직후 1분 만에 다음 외래 환자를 바로 입장시키고, 결핵은 7일 이내에 신고한다.</button>
-                <button class="choice-btn" data-ans="correct">2. 격리실 출입문 상시 닫힘을 유지하고 기존 처치실은 공조 환기 횟수(ACH)에 따른 충분한 공기 정화 후 사용하며, 결핵(제2급 법정감염병)은 24시간 이내 신고한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 결핵은 접촉으로만 전파되므로 처치 의자 표면만 알코올로 닦으면 공기 환기는 불필요하다.</button>
+                <button class="choice-btn" data-ans="correct">1. 격리실 문을 상시 닫고 처치실은 환기 횟수(ACH)에 따른 충분한 공기 정화 후 사용하며, 결핵(제2급)은 24시간 내 신고한다.</button>
+                <button class="choice-btn" data-ans="wrong1">2. 격리실 문을 닫아두고 처치실 표면을 알코올로 소독한 뒤 5분 환기 후 다음 환자를 받으며, 결핵(제3급)은 72시간 내 신고한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 처치실 창문을 열어 10분간 자연 환기한 뒤 다음 진료를 재개하고, AFB 배양 최종 양성 확인 시 7일 이내에 보건소 신고한다.</button>
               </div>
               <div id="s2-tb2-fb" style="margin-top:10px;"></div>
             </div>
@@ -584,10 +584,10 @@
           <h4>임상 판단: 이 미라벨(Unlabeled) 혈액 튜브 2개를 어떻게 처리하시겠습니까?</h4>
           <p>JCI IPSG 1 및 4주기 급성기병원 인증기준 1.1(정확한 환자 확인 · 검체 라벨링 원칙)에 따라 가장 안전한 조치를 선택하십시오.</p>
           <div class="choice-list" id="s2-spec-choices">
-            <button class="choice-btn" data-ans="wrong1">1. 박정현 환자는 이미 귀가했으므로 지금 자리에 있는 박정훈 환자의 바코드 스티커를 붙여서 검사실로 보낸다.</button>
-            <button class="choice-btn" data-ans="wrong2">2. 재채혈하면 환자가 불편해하므로 검체 접수 메모에 "박정훈 추정"이라고 적어 진단검사의학과로 이송한다.</button>
-            <button class="choice-btn" data-ans="correct">3. 환자 곁에서 떨어져 식별을 100% 확신할 수 없는 미라벨 검체는 즉시 폐기하고, 환자 바로 앞(Chairside)에서 2가지 독립 지표(성명+등록번호/생년월일)를 재확인한 뒤 재채혈하여 즉시 라벨을 부착한다.</button>
-            <button class="choice-btn" data-ans="wrong3">4. 이전 담당 간호사에게 전화로 누구 혈액인지 기억해 보라고 물은 뒤 기억에 따라 라벨을 붙인다.</button>
+            <button class="choice-btn" data-ans="wrong1">1. 박정현 환자는 10분 전 귀가했으므로 현재 처치실에 대기 중인 박정훈 환자의 바코드를 부착하고 비고란에 사후 부착을 기록한다.</button>
+            <button class="choice-btn" data-ans="wrong2">2. 이전 채혈 담당 간호사에게 즉시 유선 확인을 받아 채혈 순서를 대조한 뒤, 2인 서명하에 해당 환자의 바코드 라벨을 부착해 이송한다.</button>
+            <button class="choice-btn" data-ans="wrong3">3. 재채혈로 인한 환자 불편을 줄이기 위해 튜브 2개를 임시 보관한 뒤, 두 환자의 이전 검사치(Hb·Cr)와 비교해 신원을 확인한다.</button>
+            <button class="choice-btn" data-ans="correct">4. 식별을 확신할 수 없는 미라벨 검체는 즉시 폐기하고, 환자 앞에서 2가지 독립 지표를 재확인해 재채혈 후 즉시 라벨을 부착한다.</button>
           </div>
           <div id="s2-spec-fb" style="margin-top:10px;"></div>
         </div>
@@ -694,8 +694,8 @@
               <h4>무균 주사 구역 접근 전 확인</h4>
               <p>주사 준비 트레이의 바이알과 무균 물품을 다루기 전에 어떻게 진행하시겠습니까?</p>
               <div class="choice-list">
-                <button class="choice-btn" id="s2-inj-touch">1. 손소독 없이 바로 트레이의 바이알과 주사기를 정리한다.</button>
-                <button class="choice-btn" id="s2-inj-abhr">2. 먼저 창을 닫고 왼쪽 벽면 알코올 손소독제(ABHR)로 손위생(WHO Moment 2)을 수행한 뒤 돌아온다.</button>
+                <button class="choice-btn" id="s2-inj-touch">1. 비멸균 니트릴 장갑을 먼저 착용하면 교차오염을 막을 수 있으므로 바로 주사 트레이의 바이알을 점검한다.</button>
+                <button class="choice-btn" id="s2-inj-abhr">2. 창을 닫고 왼쪽 벽면 알코올 손소독제로 손위생을 먼저 수행한 뒤 돌아와 트레이를 점검한다.</button>
               </div>
               <div id="s2-inj-fb0" style="margin-top:10px;"></div>
             </div>
@@ -723,9 +723,9 @@
               <h4>Step 1/2 · CDC 안전한 주사실무 번들 (One &amp; Only Campaign)</h4>
               <p>다회용 바이알 고무마개에 주사침이 꽂혀 있고, 옆에는 다른 환자에게 쓰고 남은 단회용 바이알(Single-dose vial)이 놓여 있습니다. 올바른 감염관리 조치는?</p>
               <div class="choice-list" id="s2-inj1-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 다회용 바이알에 꽂힌 바늘은 그대로 두고 주사기 통(barrel)만 새것으로 갈아 끼워 약을 뽑는다.</button>
-                <button class="choice-btn" data-ans="correct">2. 주사침이 꽂혀 오염된 다회용 바이알과 개봉 후 남은 단회용 바이알을 모두 즉시 폐기하고, '1환자-1주사기-1주사침' 원칙에 따라 새 멸균 주사기·바늘과 알코올 소독 후 새 바이알을 사용한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 단회용 바이알에 약액이 절반 이상 남았으므로 알코올 솜으로 마개만 닦아 다음 환자에게 사용한다.</button>
+                <button class="choice-btn" data-ans="wrong1">1. 다회용 바이알에 꽂힌 주사침은 새것으로 교체해 계속 사용하고, 잔여 단회용 바이알은 개봉 1시간 이내이므로 다음 환자에게 투여한다.</button>
+                <button class="choice-btn" data-ans="correct">2. 바늘이 꽂힌 다회용 바이알과 잔여 단회용 바이알을 모두 즉시 폐기하고, 1환자-1주사기-1바늘 원칙으로 새 바이알을 사용한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 단회용 바이알은 즉시 폐기하되, 다회용 바이알은 꽂혀 있던 바늘을 제거하고 고무마개를 70% 알코올로 15초 소독한 뒤 재사용한다.</button>
               </div>
               <div id="s2-inj1-fb" style="margin-top:10px;"></div>
             </div>
@@ -760,9 +760,9 @@
               <h4>Step 2/2 · 주사침 자상(NSI) 노출 후 즉각 대응 및 PEP 원칙</h4>
               <p>트레이 위 노출된 채혈침(<strong>HBsAg 양성 환자</strong> 혈액 노출)에 신규 간호사가 손가락 자상을 입었습니다. 가장 올바른 즉각 대응 절차는?</p>
               <div class="choice-list" id="s2-inj2-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 상처 부위를 강하게 쥐어짜 피를 최대한 빼낸 뒤 고농도 표백제/포비돈으로 문지르고, 퇴근 후 내일 감염관리실에 보고한다.</button>
-                <button class="choice-btn" data-ans="correct">2. 상처를 억지로 짜내지 말고 즉시 흐르는 물과 비누로 충분히 세척한 뒤 감염관리실/응급실에 즉시 보고하고, 혈액검사(Anti-HBs 등) 및 노출 후 예방요법(HBIG·백신 등 PEP)을 신속히 평가·개시한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 겉보기 상처가 작으므로 알코올 솜으로 한 번 닦고 밴드만 붙인 뒤 항체 검사는 생략한다.</button>
+                <button class="choice-btn" data-ans="wrong1">1. 상처 부위를 강하게 짜내어 오염 혈액을 배출한 뒤 포비돈으로 소독하고, 즉시 감염관리실에 보고하여 HBIG·백신 투여를 평가한다.</button>
+                <button class="choice-btn" data-ans="wrong2">2. 흐르는 물과 비누로 충분히 세척한 뒤 외래 마감 후 퇴근 전에 보고서를 제출하고, 다음 날 오전 직원건강검진에서 항체 검사를 받는다.</button>
+                <button class="choice-btn" data-ans="correct">3. 상처를 짜지 말고 흐르는 물과 비누로 세척한 뒤 즉시 보고하여 혈액검사(Anti-HBs)와 HBIG·백신 등 PEP를 신속 개시한다.</button>
               </div>
               <div id="s2-inj2-fb" style="margin-top:10px;"></div>
             </div>
@@ -848,9 +848,9 @@
               <h4>Step 1/2 · IPSG 2 구두·전화처방 Read-back &amp; IPSG 3 고위험의약품 안전</h4>
               <p>응급 전화처방을 안전하게 수용하고 기록하기 위한 가장 올바른 절차는 무엇입니까?</p>
               <div class="choice-list" id="s2-ph1-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 급하므로 머리로 기억해 두고 "알겠습니다"라고 끊은 뒤 메모지에 'RI 10U + 50DW'라고 약어로 적는다.</button>
-                <button class="choice-btn" data-ans="correct">2. 처방 내용을 받아적은(Write-down) 뒤 환자 2지표(박정훈 #25-114208)와 함께 금지 약어 'U' 대신 'Regular Insulin 10 Units(10단위) + 50% Dextrose 50mL IV'로 되읽어 확인(Read-back)하고, 투여 전 2인 독립적 이중확인 및 의사 전산 서명(Sign-off)을 확보한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 중요검사결과와 전화처방은 외래 간호사가 임의로 용량을 반으로 줄여 기록한 뒤 사후 보고한다.</button>
+                <button class="choice-btn" data-ans="wrong1">1. 처방 내용을 받아적은 뒤 '박정훈 환자 RI 10U + 50% DW 50mL IV'로 복창 확인하고, 응급 상황이므로 단독 확인 후 즉시 투여한다.</button>
+                <button class="choice-btn" data-ans="correct">2. 처방을 받아적고 2지표와 함께 'Regular Insulin 10 Units + 50% DW 50mL IV'로 되읽어 확인 후 2인 이중확인·서명을 확보한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 고칼륨혈증 응급처치 지연을 막기 위해 처방을 구두로만 복창 확인하고, 투여 완료 후 담당의에게 전산 처방 입력을 요청하며 10U로 기록한다.</button>
               </div>
               <div id="s2-ph1-fb" style="margin-top:10px;"></div>
             </div>
@@ -883,9 +883,9 @@
               <h4>Step 2/2 · 응급실 음압격리구역 구조화 SBAR(4단계) 인계</h4>
               <p>박정훈 환자를 응급실 음압격리구역으로 이송하며 인계할 때, SBAR 4단계(Situation-Background-Assessment-Recommendation) 원칙에 가장 부합하는 보고는?</p>
               <div class="choice-list" id="s2-ph2-choices">
-                <button class="choice-btn" data-ans="wrong1">1. "응급실이죠? 외래 204호 아저씨 기침 많이 하고 칼륨 높아서 보내요. 인슐린 좀 주세요."</button>
-                <button class="choice-btn" data-ans="correct">2. "[S] 외래 204호 박정훈(#25-114208) 활동성 폐결핵 의심 및 고칼륨혈증(K+ 6.4)으로 음압격리구역 이송합니다. [B] 54세 CKD 3기, 3주 기침·객혈·CXR 우상엽 공동 병변 확인, 미라벨 검체는 폐기했습니다. [A] 공기 전파 및 부정맥 고위험 상태입니다. [R] 음압격리실 배정·수술용 마스크 유지·Read-back 완료된 Regular Insulin 10 Units + 50% DW 투여 및 2지표 재채혈·제2급 결핵 신고 연계 부탁드립니다."</button>
-                <button class="choice-btn" data-ans="wrong2">3. "박정훈 환자 보냅니다. 차트에 다 적혀 있으니 읽어보시면 됩니다."</button>
+                <button class="choice-btn" data-ans="correct">1. "[S] 외래 204호 박정훈(#25-114208) 결핵 의심·고칼륨혈증(K+ 6.4)으로 음압구역 이송합니다. [B] 54세 CKD 3기, CXR 우상엽 공동 병변, 미라벨 검체는 폐기했습니다. [A] 공기전파·부정맥 고위험입니다. [R] 음압격리·수술용 마스크 유지, Read-back 완료된 Regular Insulin 10 Units+50% DW 투여 및 2지표 재채혈·제2급 신고 연계 부탁드립니다."</button>
+                <button class="choice-btn" data-ans="wrong1">2. "[S] 외래 204호 박정훈 환자 결핵 의심과 고칼륨혈증(K+ 6.4)으로 응급실 이송합니다. [B] 54세 CKD 3기, 3주 기침·객혈·CXR 공동 병변 확인되었고 채혈 튜브 2개를 함께 보냅니다. [A] 비말전파·고칼륨혈증 위험 상태입니다. [R] 비말주의 1인실 배정, 구두처방 RI 10U + 50% DW 투여 및 동봉된 튜브에 바코드 부착 후 검사 진행 부탁드립니다."</button>
+                <button class="choice-btn" data-ans="wrong2">3. "[S] 외래 204호 박정훈(#25-114208) 활동성 결핵 의심 및 K+ 6.4로 응급실 이송합니다. [B] 54세 CKD 3기, 우상엽 공동 병변 확인, 미라벨 검체는 폐기 조치했습니다. [A] 공기전파 및 고칼륨혈증 부정맥 고위험 상태입니다. [R] 환자에게 밸브형 N95 착용 유지, 일반 처치구역 우선 배정 후 인슐린 단독 정주 및 배양 확정 시 결핵 신고 진행 부탁드립니다."</button>
               </div>
               <div id="s2-ph2-fb" style="margin-top:10px;"></div>
             </div>
