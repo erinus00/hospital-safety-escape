@@ -1,10 +1,12 @@
 /* ==========================================================================
    STAGE 01 — 일반 병실 (Ward 702: 야간 당직의 첫 호출)
-   Topics:
-     1) Patient ID (2 Identifiers) + Same-Name Look-Alike Medication / Allergy
-     2) WHO Hand Hygiene Moment 2 + Peripheral IV Phlebitis & 2% CHG Asepsis
-     3) CRE (KPC) Contact Precautions + Sharps Container (3/4 Rule & No Recapping)
-     4) Morse Fall Scale High-Risk Bedside Safety + SBAR Handoff
+   Evidence-Based Care Bundles Applied:
+     1) JCI IPSG 1 / 4주기 인증기준 1.1: Patient ID (2 Identifiers) + 5 Rights & Allergy Safety
+     2) WHO 5 Moments (Moment 2) + WHO 2024 Peripheral Catheter (PVC) Bundle
+        (ANTT, 2% CHG in 70% Alcohol, Scrub the Hub, Clinically Indicated Removal)
+     3) KDCA CRE/CPE Contact Precautions & Class 2 Statutory Reporting (24h EID)
+        + CDC Safe Injection / Sharps Safety (3/4 Rule & No Recapping)
+     4) JCI IPSG 6 / 4주기 인증기준 1.4 Fall Prevention Bundle (Morse 65) + IPSG 2 SBAR
    Door Clearance Code: 7235
    ========================================================================== */
 
@@ -19,6 +21,8 @@
     id: "stage1-ward",
     code: "STAGE 01",
     title: "일반 병실 · Ward 702",
+    briefingHeader: "야간 당직 인계 및 시뮬레이션 브리핑",
+    startButtonLabel: "병실 조사 시작",
     introTitle: "내과 병동 702호 — 야간 당직 안전 감사 잠금",
     introHtml: `
       <p style="margin-top:0;"><strong>23:10, 내과계 병동 702호.</strong> 야간 당직 순회를 시작하자마자 병동 안전 시뮬레이션 시스템이 출입문을 잠그며 <strong>CODE: SAFE WARD</strong>를 발령했습니다.</p>
@@ -49,56 +53,78 @@
     missions: [
       {
         id: "m-med",
-        title: "환자 확인 & 투약 안전",
+        title: "IPSG 1 환자 확인 & 투약 안전 번들",
         pendingSummary: "EMR·손목밴드·투약 카트를 교차 확인하십시오.",
-        solvedSummary: "동명이인 오투약 차단 · Levofloxacin 750mg 검증 완료 (코드: 7)"
+        solvedSummary: "2지표 확인·동명이인 오투약 차단 · Levofloxacin 750mg 검증 완료 (코드: 7)"
       },
       {
         id: "m-iv",
-        title: "WHO 손위생 & 말초정맥관 무균술",
-        pendingSummary: "손위생 후 IV 삽입부 상태와 소독 원칙을 평가하십시오.",
-        solvedSummary: "정맥염 카테터 제거 판단 · 2% CHG 소독 원칙 확인 (코드: 2)"
+        title: "WHO 2024 말초정맥관(PVC) & 손위생 번들",
+        pendingSummary: "손위생 후 IV 삽입부 상태·소독·허브 관리 원칙을 평가하십시오.",
+        solvedSummary: "정맥염 즉시 제거 · 2% CHG 자연건조 · Scrub the Hub 확인 (코드: 2)"
       },
       {
         id: "m-cre",
-        title: "CRE 접촉주의 격리 & 폐기물 안전",
-        pendingSummary: "미생물 배양 결과와 격리·손상성 폐기물통을 점검하십시오.",
-        solvedSummary: "CRE 접촉주의 설정 · 손상성 폐기물 3/4 밀봉 교체 (코드: 3)"
+        title: "KDCA CRE/CPE 접촉주의·신고 & 폐기물 번들",
+        pendingSummary: "미생물 배양 결과와 격리·법정신고·손상성 폐기물통을 점검하십시오.",
+        solvedSummary: "CRE 접촉주의·제2급 24h 신고 · 손상성 폐기물 3/4 밀봉 교체 (코드: 3)"
       },
       {
         id: "m-fall",
-        title: "낙상 고위험 환경 & SBAR 보고",
+        title: "4주기 낙상 예방 번들(IPSG 6) & SBAR 보고",
         pendingSummary: "병상 주변 낙상 위험요인을 교정하고 SBAR 보고를 마치십시오.",
-        solvedSummary: "병상 4대 낙상 요인 교정 · SBAR 핵심 보고 완료 (코드: 5)"
+        solvedSummary: "가이드레일·침대높이·호출벨·물기 4대 낙상 요인 교정 · SBAR 보고 완료 (코드: 5)"
       }
     ],
 
-    debriefSubtitle: "내과 병동 702호에서 동명이인 투약 오류, 말초정맥관 감염, CRE 전파 위험, 낙상 사고를 모두 선제적으로 차단했습니다.",
+    debriefSubtitle: "내과 병동 702호에서 최신 HAI·환자안전 케어 번들(WHO 2024 PVC, KDCA CRE/CPE, JCI IPSG 1·2·5·6, 4주기 인증기준)을 적용해 4대 위험요인을 모두 선제적으로 차단했습니다.",
 
     debriefCards: [
       {
-        tag: "PATIENT SAFETY · 환자 확인 & 투약 안전",
+        tag: "PATIENT SAFETY · JCI IPSG 1 & 투약 안전 번들",
         title: "2가지 이상 독립 지표 확인과 동명이인 오투약 차단",
-        body: "환자 확인 시 병실·침상 번호는 절대 확인 지표로 사용할 수 없으며, 반드시 성명 + 등록번호(또는 생년월일) 등 2가지 이상 독립 지표로 교차 검증해야 합니다. 동명이인이 같은 병실/병동에 있을 때 약품 라벨에 등록번호가 누락되면 알레르기 약제나 타 환자 처방이 투여되는 치명적 적신호사건으로 이어집니다.",
-        reference: "의료기관평가인증원 환자안전기준 1.1 · JCI IPSG 1 (Identify Patients Correctly)"
+        body: "환자 확인 시 병실·침상 번호는 절대 확인 지표로 사용할 수 없으며, 반드시 성명 + 등록번호(또는 생년월일) 등 2가지 이상 독립 지표로 교차 검증해야 합니다. 동명이인이 같은 병실에 있을 때 약품 라벨에 등록번호가 누락되면 알레르기 약제나 타 환자 처방이 투여되는 치명적 적신호사건으로 이어집니다.",
+        bundleItems: [
+          "최소 2가지 독립 지표(성명 + 등록번호/생년월일) 교차 확인 — 병실·침상번호 사용 금지",
+          "투약 5 Rights(정확한 환자·약품·용량·경로·시간) + 중증 약물 알레르기(ADR) 사전 대조",
+          "동명이인 환자 라벨·EMR 경고 확인 및 등록번호 누락 약품 투여 즉각 중단"
+        ],
+        reference: "의료기관평가인증원 4주기 급성기병원 인증기준 1.1 · JCI IPSG 1 (Identify Patients Correctly)"
       },
       {
-        tag: "HAI PREVENTION · 손위생 & 말초정맥관(PVC)",
-        title: "WHO 손위생 Moment 2와 정맥염 카테터 교체·2% CHG 소독",
-        body: "말초정맥관 조작·드레싱 교체·약물 주입 전에는 반드시 알코올 손소독제(ABHR)로 20~30초간 손위생(Moment 2: 청결/무균 처치 전)을 수행해야 합니다. 드레싱이 젖거나 들뜨고 발적·압통 등 정맥염 징후가 보이면 즉시 카테터를 제거하고 반대측에 새로 확보하며, 2% Chlorhexidine in 70% Alcohol로 소독 후 완전히 자연 건조시켜야 합니다.",
-        reference: "WHO 5 Moments for Hand Hygiene · CDC/KDCA 혈관내 카테터 관련 감염 예방지침"
+        tag: "HAI PREVENTION · WHO 2024 PVC 번들 & 손위생 5 Moments",
+        title: "WHO 손위생 Moment 2와 말초정맥관 삽입·유지 번들",
+        body: "WHO 2024 말초혈관카테터(PVC) 예방 지침은 단일 조치가 아닌 삽입·유지·접근·제거 전 과정의 케어 번들 이행을 강조합니다. 정맥염·습윤 드레싱 발견 시 즉시 제거하고, 신규 삽입 시 ANTT와 2% CHG-알코올 완전 건조, 투약 전 'Scrub the Hub' 마찰 소독을 함께 준수해야 혈류감염(BSI)을 예방할 수 있습니다.",
+        bundleItems: [
+          "WHO Moment 2: 혈관내 카테터·드레싱 조작 전 알코올 손소독제(ABHR) 20~30초 손위생",
+          "임상적 적응증 기반 즉시 제거: 발적·압통·드레싱 들뜸 등 정맥염 징후 시 지체 없이 제거 후 반대측 재삽입",
+          "ANTT(무균 비접촉술) + >0.5%(2%) Chlorhexidine in 70% Alcohol 도포 후 완전 자연 건조",
+          "Scrub the Hub: 수액·항생제 연결 전 니들리스 커넥터/허브를 알코올·CHG 패드로 마찰 소독 후 건조"
+        ],
+        reference: "WHO Guidelines for Prevention of BSIs Associated with Peripheral Catheters (May 2024) · WHO 5 Moments · KDCA"
       },
       {
-        tag: "INFECTION CONTROL · 다제내성균 & 손상성 폐기물",
-        title: "CRE(KPC) 접촉주의 격리와 손상성 폐기물 3/4 교체 원칙",
-        body: "카바페넴내성장내세균속균종(CRE)은 접촉을 통해 병원 내 급속 확산되므로 즉시 접촉주의(Contact Precautions: 1인실/코호트, 가운·장갑 착용, 전용 청진기·혈압계 사용)를 적용해야 합니다. 또한 손상성 폐기물 전용용기는 3/4(75%) 선에 도달하기 전 밀봉·교체하며, 사용 후 주사침 되씌우기(Recapping)는 자상(NSI) 예방을 위해 엄격히 금지됩니다.",
-        reference: "질병관리청(KDCA) 의료관련감염병 관리지침(CRE) · 의료기관 혈액매개감염 예방지침"
+        tag: "INFECTION CONTROL · KDCA CRE/CPE & 안전한 주사·폐기물 번들",
+        title: "CRE(카바페넴내성장내세균목) 제2급 신고·접촉주의 및 손상성 폐기물 3/4 원칙",
+        body: "CRE는 제2급 법정감염병(전수감시)으로 진단 후 24시간 이내 방역통합정보시스템(EID) 신고가 필수이며(혈액=환자, 비혈액 검체=병원체 보유자), KPC 등 카바페넴분해효소 생성(CPE) 확진 시 추가 신고 및 3일 이내 역학조사서를 제출합니다. 동시에 접촉주의 격리와 손상성 폐기물 3/4 밀봉 원칙을 지켜 원내 확산과 자상(NSI) 사고를 막아야 합니다.",
+        bundleItems: [
+          "법정감염병 신고: CRE 진단 24시간 이내 EID 신고 + CPE(KPC) 확진 시 CPE 추가 신고",
+          "접촉주의(Contact Precautions): 1인실/코호트 격리, 출입 시 일회용 가운·장갑, 전용 청진기·혈압계, 고빈도 접촉 표면 소독",
+          "손상성 폐기물 안전: 전용용기 3/4(75%) 선 도달 전 완전 밀봉·교체, 주사침 되씌우기(Recapping) 금지, 1환자-1주사기-1바늘"
+        ],
+        reference: "질병관리청(KDCA) 카바페넴내성장내세균목(CRE) 감염증 관리지침 · CDC One & Only Campaign"
       },
       {
-        tag: "FALL PREVENTION & COMMUNICATION · 낙상 & SBAR",
-        title: "Morse 고위험 환자 환경 교정과 구조화된 SBAR 보고",
-        body: "Morse Fall Scale 65점(고위험군) 및 야간 수면제 복용 환자는 침대 높이를 최저로 유지하고, 호출벨을 손 닿는 곳에 두며, 바닥 물기를 즉시 제거해야 합니다. 침대 난간은 과도한 4면 억제 대신 상부 난간을 적절히 활용해 월담 추락을 방지합니다. 신규 위험(CRE 양성, 정맥염, 투약 오류 발견)은 SBAR(상황-배경-평가-권고) 형식으로 명확히 보고합니다.",
-        reference: "의료기관 낙상예방 실무지침 · IHI SBAR Communication Toolkit"
+        tag: "PATIENT SAFETY · 4주기 낙상 예방 번들(IPSG 6) & SBAR(IPSG 2)",
+        title: "입원 24시간 평가·환경 교정·교육 및 구조화된 SBAR 보고",
+        body: "4주기 급성기병원 인증기준의 낙상 예방은 초기평가(입원 24시간 내 Morse) → 약물(Zolpidem 등)·상태 변화 시 재평가 → 고위험군 정보 공유 → 병상 환경 교정 → 환자·보호자 교육 기록까지를 하나의 번들로 관리합니다. 복합 안전·감염 이슈는 SBAR 형식으로 환자 2지표와 구체적 권고를 포함해 즉각 보고해야 합니다.",
+        bundleItems: [
+          "입원 24시간 이내 Morse Fall Scale 초기평가 및 수면제(Zolpidem) 투약·상태 변화 시 재평가(65점 고위험군)",
+          "침대 가이드레일(사이드레일) 미올림은 직접적인 낙상 위험요인 — 취침·야간·고위험 환자에서 가이드레일을 올려 잠금 확인(단, 배회·인지저하 환자는 4면 과잉 억제·월담 추락 여부도 개별 평가)",
+          "병상 환경 교정: 침대 최저 높이·바퀴 잠금, 호출벨 손 닿는 위치 고정, 화장실 앞 바닥 물기 제거·미끄럼방지 신발",
+          "고위험군 표식·EMR 공유, 환자·보호자 낙상 예방 교육 기록(4주기 인증 필수) 및 IPSG 2 SBAR 구조화 보고"
+        ],
+        reference: "의료기관평가인증원 4주기 급성기병원 인증기준 1.2 · 1.4 · JCI IPSG 2 & 6 · IHI SBAR Toolkit"
       }
     ],
 
@@ -136,7 +162,7 @@
         return "배양 보고서에서 <strong>CRE 양성</strong>이 확인되었습니다. 왼쪽 출입문 옆 <strong>격리 안내판 &amp; 손상성 폐기물통</strong>을 클릭해 격리주의 설정과 75% 초과 폐기물통 교체를 완료하십시오.";
       }
       if (!api.isMissionDone("m-fall")) {
-        return "EMR의 Morse 낙상 점수(65점)를 기억하십시오. 침상 아래쪽의 <strong>병상 안전 환경(난간·높이·호출벨·바닥 물기)</strong>을 클릭해 4가지 위험요인을 교정하고 SBAR 보고를 마치십시오.";
+        return "EMR의 Morse 낙상 점수(65점)를 기억하십시오. 침상의 <strong>내려진 가이드레일(난간) 및 병상 주변(침대 높이·호출벨·바닥 물기)</strong>을 클릭해 4가지 낙상 위험요인을 교정하고 SBAR 보고를 마치십시오.";
       }
       return "4가지 임상 위험요인을 모두 해결했습니다! 왼쪽 출입문의 <strong>전자 보안 잠금장치</strong>를 클릭하고 임상 수첩에 모인 4자리 코드(<code>7235</code>)를 입력하십시오.";
     },
@@ -213,9 +239,10 @@
             ${hoverBox(694, 530, 102, 72, 10)}
           </g>
 
-          <!-- HOTSPOT 5: BEDSIDE FALL ENVIRONMENT (Call bell + Puddle + Lower Bed Frame) -->
+          <!-- HOTSPOT 5: BEDSIDE FALL ENVIRONMENT (Lowered Guide Rails + Call bell + Puddle + Lower Bed Frame) -->
           <g id="hs-bedside-env" class="hotspot" data-hotspot="bedside">
-            ${hoverBox(470, 708, 340, 174, 10)}
+            ${hoverBox(515, 520, 125, 95, 8)}
+            ${hoverBox(480, 612, 390, 270, 10)}
           </g>
 
           <!-- HOTSPOT 6: IV POLE & PERIPHERAL IV LINE -->
@@ -360,7 +387,7 @@
               <div class="doc-field"><label>등록번호 (MRN)</label><strong>${isA ? "24-089142" : "24-089412"}</strong></div>
               <div class="doc-field"><label>생년월일</label><strong>${isA ? "1958-03-14" : "1984-09-22"}</strong></div>
               <div class="doc-field"><label>주진단명</label><strong>${isA ? "지역사회획득 폐렴 (CAP)" : "우측 하퇴 봉와직염 (Cellulitis)"}</strong></div>
-              <div class="doc-field"><label>Morse 낙상 위험 점수</label><strong style="color:${isA ? "#dc2626" : "#0f172a"}">${isA ? "65점 (고위험군 ≥ 45점) · Zolpidem 복용" : "15점 (저위험군)"}</strong></div>
+              <div class="doc-field"><label>Morse 낙상 위험 점수 (입원 24h 초기평가·약물 재평가)</label><strong style="color:${isA ? "#dc2626" : "#0f172a"}">${isA ? "65점 (고위험군 ≥ 45점) · Zolpidem 투약 후 재평가" : "15점 (저위험군)"}</strong></div>
             </div>
             <div class="doc-field" style="margin-top:8px;">
               <label>정맥 항생제 정규 처방 (Active IV Order)</label>
@@ -507,8 +534,8 @@
       if (api.isMissionDone("m-iv")) {
         body.innerHTML = `
           <div class="feedback-box safe">
-            <strong>✓ 말초정맥관 무균 관리 완료 (승인 코드 2nd 자리: 2)</strong><br/>
-            WHO Moment 2 손위생 후 정맥염 징후가 있는 기존 카테터를 제거하고, <strong>2% Chlorhexidine in 70% Alcohol</strong> 피부 소독 및 완전 자연 건조 원칙을 확인했습니다.
+            <strong>✓ WHO 2024 말초정맥관(PVC) 번들 완료 (승인 코드 2nd 자리: 2)</strong><br/>
+            WHO Moment 2 손위생 → 정맥염 카테터 즉시 제거 → ANTT 및 <strong>2% Chlorhexidine in 70% Alcohol</strong> 완전 자연 건조 → <strong>Scrub the Hub</strong> 허브 소독까지 전체 번들을 확인했습니다.
           </div>
         `;
         return;
@@ -565,11 +592,11 @@
           body.innerHTML = `
             ${ivVisualSvg}
             <div class="action-section">
-              <h4>Step 1/2 · 삽입부 정맥염 및 드레싱 손상 판단</h4>
+              <h4>Step 1/3 · 삽입부 정맥염 및 드레싱 손상 판단 (WHO 2024 PVC 번들)</h4>
               <p>발적·압통이 동반되고 드레싱이 습윤·들뜬 상태입니다. 가장 적절한 임상 조치는 무엇입니까?</p>
               <div class="choice-list" id="iv-step1-choices">
                 <button class="choice-btn" data-ans="wrong1">1. 항생제 투여 시간이 임박했으므로 들뜬 드레싱 위에 반창고만 덧대어 오늘 밤까지 사용한다.</button>
-                <button class="choice-btn" data-ans="correct">2. 정맥염·카테터 관련 혈류감염(CRBSI) 위험이 있으므로 기존 카테터를 즉시 제거하고 반대측 상지에 신규 말초정맥관을 확보한다.</button>
+                <button class="choice-btn" data-ans="correct">2. 정맥염·카테터 관련 혈류감염(CRBSI) 위험이 있으므로 임상적 적응증에 따라 기존 카테터를 즉시 제거하고 반대측 상지에 신규 말초정맥관을 확보한다.</button>
                 <button class="choice-btn" data-ans="wrong2">3. 드레싱만 새것으로 교체하고 기존 카테터로 항생제를 그대로 투여한다.</button>
               </div>
               <div id="iv-fb1" style="margin-top:10px;"></div>
@@ -582,10 +609,10 @@
                 render();
               } else {
                 btn.classList.add("wrong");
-                api.penalize(10, "정맥염 징후가 있는 말초정맥관 유지 시도");
+                api.penalize(10, "정맥염 징후가 있는 말초정맥관 유지 시도 (WHO 2024 PVC 번들 위반)");
                 body.querySelector("#iv-fb1").innerHTML = `
                   <div class="feedback-box danger">
-                    발적·압통 및 습윤된 드레싱은 <strong>정맥염 및 혈류감염 초기 징후</strong>입니다. 증상이 있는 카테터는 즉시 제거하고 새로운 부위에 무균적으로 재삽입해야 합니다.
+                    발적·압통 및 습윤된 드레싱은 <strong>정맥염 및 혈류감염 초기 징후</strong>입니다. WHO 2024 지침에 따라 증상이 있는 카테터는 즉시 제거하고 반대측에 무균적으로 재삽입해야 합니다.
                   </div>
                 `;
               }
@@ -597,14 +624,14 @@
         if (step === 2) {
           body.innerHTML = `
             ${ivVisualSvg}
-            <div class="feedback-box safe">✓ Step 1 완료: 정맥염 카테터 즉시 제거 및 반대측 신규 확보 결정</div>
+            <div class="feedback-box safe">✓ Step 1/3 완료: 임상적 적응증 기반 정맥염 카테터 즉시 제거 및 반대측 신규 확보 결정</div>
             <div class="action-section">
-              <h4>Step 2/2 · 신규 카테터 삽입 시 표준 피부 소독 원칙</h4>
-              <p>반대측 상지에 새로운 말초정맥관을 삽입할 때 가장 표준적이고 효과적인 피부 소독 및 건조 방법은?</p>
+              <h4>Step 2/3 · 신규 삽입 시 ANTT 및 표준 피부 소독 원칙</h4>
+              <p>반대측 상지에 새로운 말초정맥관을 삽입할 때 무균 비접촉술(ANTT)과 함께 적용해야 할 가장 표준적인 피부 소독 및 건조 방법은?</p>
               <div class="choice-list" id="iv-step2-choices">
                 <button class="choice-btn" data-ans="wrong1">1. 생리식염수 거즈로 닦은 뒤 바로 천자한다.</button>
                 <button class="choice-btn" data-ans="wrong2">2. 2% Chlorhexidine으로 닦은 직후 마르기 전에 입으로 불어 건조시켜 시간을 단축한다.</button>
-                <button class="choice-btn" data-ans="correct">3. 2% Chlorhexidine in 70% Alcohol로 소독하고, 만지거나 불지 않은 채 완전히 자연 건조된 후 천자한다.</button>
+                <button class="choice-btn" data-ans="correct">3. 2% Chlorhexidine in 70% Alcohol로 소독하고, 재촉지하거나 불지 않은 채 완전히 자연 건조된 후 천자한다.</button>
               </div>
               <div id="iv-fb2" style="margin-top:10px;"></div>
             </div>
@@ -612,27 +639,61 @@
           body.querySelectorAll("#iv-step2-choices .choice-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
               if (btn.dataset.ans === "correct") {
-                btn.classList.add("correct");
-                body.querySelectorAll("#iv-step2-choices .choice-btn").forEach((b) => (b.disabled = true));
-                body.querySelector("#iv-fb2").innerHTML = `
-                  <div class="feedback-box safe">
-                    <strong>완벽한 무균술입니다!</strong><br/>
-                    • <strong>2% Chlorhexidine in 70% Alcohol</strong>은 피부 상재균 억제 효과가 가장 우수하며, 완전 자연 건조 시 소독 효과가 극대화됩니다(입으로 불거나 재촉지 금지).<br/>
-                    • 표준 소독제 농도(<strong>2%</strong>)에서 두 번째 승인 코드 숫자 <strong>[ 2 ]</strong>가 도출되었습니다!
-                  </div>
-                `;
-                api.completeMission(
-                  "m-iv",
-                  1,
-                  "2",
-                  "✓ 미션 완료 [손위생 & 말초정맥관] — 승인 코드 2nd 자리 '2' 확보!"
-                );
+                step = 3;
+                render();
               } else {
                 btn.classList.add("wrong");
                 api.penalize(10, "피부 무균 소독 및 자연 건조 원칙 위반");
                 body.querySelector("#iv-fb2").innerHTML = `
                   <div class="feedback-box danger">
                     소독제를 입으로 불면 구강 세균으로 오염되며, 미건조 상태 천자는 소독 효과가 떨어지고 화학적 자극을 유발합니다.
+                  </div>
+                `;
+              }
+            });
+          });
+          return;
+        }
+
+        if (step === 3) {
+          body.innerHTML = `
+            ${ivVisualSvg}
+            <div class="feedback-box safe">✓ Step 2/3 완료: ANTT 및 2% Chlorhexidine in 70% Alcohol 완전 자연 건조 원칙 확인</div>
+            <div class="action-section">
+              <h4>Step 3/3 · 카테터 유지 번들 — 수액·항생제 연결 전 허브 관리 (Scrub the Hub)</h4>
+              <p>신규 말초정맥관 확보 후 정맥 항생제(Levofloxacin) 수액 세트를 니들리스 커넥터(허브)에 연결하기 직전, 혈류감염을 막기 위해 반드시 수행해야 할 번들 수칙은?</p>
+              <div class="choice-list" id="iv-step3-choices">
+                <button class="choice-btn" data-ans="wrong1">1. 새 카테터이므로 허브를 별도로 소독하지 않고 수액 라인을 바로 연결한다.</button>
+                <button class="choice-btn" data-ans="correct">2. 알코올 또는 CHG-알코올 패드로 니들리스 커넥터/허브를 충분히 마찰 소독(Scrub the Hub)하고 완전 건조 후 무균 연결한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 허브를 생리식염수로 한 번 헹군 뒤 수액 라인을 연결한다.</button>
+              </div>
+              <div id="iv-fb3" style="margin-top:10px;"></div>
+            </div>
+          `;
+          body.querySelectorAll("#iv-step3-choices .choice-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (btn.dataset.ans === "correct") {
+                btn.classList.add("correct");
+                body.querySelectorAll("#iv-step3-choices .choice-btn").forEach((b) => (b.disabled = true));
+                body.querySelector("#iv-fb3").innerHTML = `
+                  <div class="feedback-box safe">
+                    <strong>완벽한 WHO 2024 말초정맥관(PVC) 번들 수행입니다!</strong><br/>
+                    • <strong>Moment 2 손위생 → 정맥염 즉시 제거 → ANTT &amp; 2% CHG in 70% Alcohol 자연 건조 → Scrub the Hub</strong>가 하나의 번들로 연결되어야 카테터 관련 혈류감염을 차단할 수 있습니다.<br/>
+                    • 표준 피부 소독제 CHG 농도(<strong>2%</strong>)에서 두 번째 승인 코드 숫자 <strong>[ 2 ]</strong>가 도출되었습니다!
+                  </div>
+                `;
+                api.completeMission(
+                  "m-iv",
+                  1,
+                  "2",
+                  "✓ 미션 완료 [WHO 2024 PVC 번들] — 승인 코드 2nd 자리 '2' 확보!"
+                );
+              } else {
+                btn.classList.add("wrong");
+                api.penalize(10, "카테터 허브 마찰 소독(Scrub the Hub) 누락");
+                body.querySelector("#iv-fb3").innerHTML = `
+                  <div class="feedback-box danger">
+                    카테터 허브(니들리스 커넥터)는 카테터 내강 오염의 가장 흔한 침입 경로입니다. 모든 접근 전 알코올 또는 CHG-알코올 패드로 마찰 소독(Scrub the Hub) 후 건조해야 합니다.
                   </div>
                 `;
               }
@@ -650,8 +711,8 @@
     api.setObservation("미생물 배양 보고서에서 702-A 김민수 환자의 CRE(KPC-producing) 양성 결과가 확인되었습니다! 즉각적인 격리 조치가 필요합니다.");
     api.addClue(
       "clue-cre",
-      "CRITICAL LAB: CRE (KPC) 양성",
-      "702-A 김민수(#24-089142) 직장도말/객담 배양에서 카바페넴내성장내세균속균종(CRE) 양성 보고 (23:00 확정)"
+      "CRITICAL LAB: CRE/CPE (KPC) 양성 · 제2급 법정감염병",
+      "702-A 김민수(#24-089142) 직장도말/객담(비혈액=병원체 보유자)에서 카바페넴내성장내세균목(CRE · KPC CPE) 양성 — 24시간 내 EID 신고 및 CPE 추가 신고·접촉주의 필수"
     );
 
     api.openModal("MICROBIOLOGY CRITICAL REPORT", "진단검사의학과 미생물 배양 긴급 보고서", (body) => {
@@ -659,20 +720,20 @@
         <div class="clinical-doc">
           <div class="clinical-doc-header">
             <h4>MICROBIOLOGY CULTURE &amp; SUSCEPTIBILITY REPORT</h4>
-            <span class="critical-stamp">CRITICAL VALUE · 감염관리실 통보 대상</span>
+            <span class="critical-stamp">제2급 법정감염병 · 24시간 내 신고</span>
           </div>
           <div class="doc-grid">
             <div class="doc-field"><label>환자 성명 / MRN</label><strong>김민수 (M/68) / 24-089142</strong></div>
             <div class="doc-field"><label>보고 시각</label><strong>2026-12-11 23:00 (10분 전 확정)</strong></div>
-            <div class="doc-field"><label>검체 종류</label><strong>Rectal Swab / Sputum Surveillance</strong></div>
-            <div class="doc-field"><label>분리 균주</label><strong style="color:#dc2626;">Klebsiella pneumoniae (CRE · KPC-producing)</strong></div>
+            <div class="doc-field"><label>검체 종류 / 신고 구분</label><strong>Rectal Swab / Sputum (비혈액 → 병원체 보유자)</strong></div>
+            <div class="doc-field"><label>분리 균주</label><strong style="color:#dc2626;">Klebsiella pneumoniae (CRE · KPC-producing CPE)</strong></div>
           </div>
           <div class="allergy-banner">
-            ⚠️ 항생제 감수성: Meropenem (R), Ertapenem (R), Imipenem (R) — Carbapenemase (KPC) Gene POSITIVE
+            ⚠️ 항생제 감수성: Meropenem (R), Ertapenem (R), Imipenem (R) — Carbapenemase (KPC) Gene POSITIVE (CPE 추가 신고 대상)
           </div>
         </div>
         <div class="feedback-box info">
-          <strong>임상 추리:</strong> 702-A 환자에서 다제내성균 <strong>CRE(KPC)</strong>가 검출되었으나 출입문 격리 안내판과 보호구 준비가 아직 되어 있지 않습니다. 왼쪽 <strong>격리 안내판 · 폐기물통</strong> 구역을 즉시 점검하십시오.
+          <strong>임상 추리 (KDCA CRE 관리지침):</strong> 702-A 환자에서 제2급 법정감염병 <strong>카바페넴내성장내세균목(CRE · KPC CPE)</strong>이 검출되어 <strong>24시간 이내 보건소(EID) 신고 및 CPE 추가 신고</strong>와 즉각적인 격리가 필요합니다. 왼쪽 <strong>격리 안내판 · 폐기물통</strong> 구역을 즉시 점검하십시오.
         </div>
       `;
     });
@@ -684,8 +745,8 @@
       if (api.isMissionDone("m-cre")) {
         body.innerHTML = `
           <div class="feedback-box safe">
-            <strong>✓ 격리 및 폐기물 안전 조치 완료 (승인 코드 3rd 자리: 3)</strong><br/>
-            CRE(KPC)에 대한 <strong>접촉주의(가운·장갑·전용 기구)</strong>를 게시하고, <strong>3/4(75%) 선</strong>을 초과한 손상성 폐기물 전용용기를 밀봉·교체했습니다.
+            <strong>✓ CRE/CPE 격리·신고 및 폐기물 번들 완료 (승인 코드 3rd 자리: 3)</strong><br/>
+            CRE(KPC)에 대한 <strong>접촉주의(1인실/코호트·가운·장갑·전용 기구·환경 소독) 및 제2급 법정감염병 24시간 내 신고</strong>를 확인하고, <strong>3/4(75%) 선</strong>을 초과한 손상성 폐기물 전용용기를 밀봉·교체했습니다.
           </div>
         `;
         return;
@@ -709,14 +770,14 @@
 
         body.innerHTML = `
           <div class="action-section">
-            <h4>Part 1 · 격리주의 안내판 및 보호구(PPE) 설정 ${isoDone ? '<span style="color:#6ee7b7;">(완료)</span>' : ""}</h4>
-            ${!labChecked ? `<div class="feedback-box info" style="margin-bottom:10px;">참고: 침상 옆 테이블의 <strong>미생물 배양 보고서</strong>를 먼저 확인하면 어떤 병원체가 검출되었는지 알 수 있습니다.</div>` : `<p>702-A 환자에서 <strong>CRE(KPC-producing)</strong> 양성이 확인되었습니다. 적절한 격리주의와 필수 보호구를 선택하십시오.</p>`}
-            ${isoDone ? `<div class="feedback-box safe">✓ <strong>접촉주의(Contact Precautions)</strong> 게시 완료 — 일회용 가운·장갑 비치 및 환자 전용 청진기/혈압계 배정.</div>` : `
+            <h4>Part 1 · CRE/CPE 격리주의 및 법정감염병 신고 번들 ${isoDone ? '<span style="color:#6ee7b7;">(완료)</span>' : ""}</h4>
+            ${!labChecked ? `<div class="feedback-box info" style="margin-bottom:10px;">참고: 침상 옆 테이블의 <strong>미생물 배양 보고서</strong>를 먼저 확인하면 어떤 병원체가 검출되었는지 알 수 있습니다.</div>` : `<p>702-A 환자에서 제2급 법정감염병 <strong>CRE(KPC-producing CPE)</strong> 양성이 확인되었습니다. KDCA 관리지침에 따른 적절한 격리·신고 번들을 선택하십시오.</p>`}
+            ${isoDone ? `<div class="feedback-box safe">✓ <strong>접촉주의(Contact Precautions) &amp; 제2급 24시간 신고</strong> 조치 완료 — 일회용 가운·장갑 비치, 전용 청진기/혈압계 배정, 고빈도 접촉 표면 소독 및 EID·CPE 신고 연계.</div>` : `
               <div class="choice-list" id="iso-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 공기주의(Airborne Precautions) — 음압격리실 및 N95 호흡기 보호구만 필수</button>
-                <button class="choice-btn" data-ans="correct">2. 접촉주의(Contact Precautions) — 병실 출입 시 가운·장갑 착용, 전용 청진기·혈압계 사용, 1인실/코호트 격리</button>
-                <button class="choice-btn" data-ans="wrong2">3. 비말주의(Droplet Precautions) — 수술용 마스크만 착용하면 가운·장갑은 불필요</button>
-                <button class="choice-btn" data-ans="wrong3">4. 표준주의만 유지 — 증상이 없다면 별도 격리 표지판은 불필요</button>
+                <button class="choice-btn" data-ans="wrong1">1. 공기주의(Airborne Precautions) — 음압격리실 및 N95 호흡기 보호구만 필수, 보건소 신고 불필요</button>
+                <button class="choice-btn" data-ans="correct">2. 접촉주의(Contact Precautions) + 법정신고 — 1인실/코호트 격리, 가운·장갑 착용, 전용 청진기·혈압계·환경소독 및 24시간 이내 제2급(CRE)·CPE 신고</button>
+                <button class="choice-btn" data-ans="wrong2">3. 비말주의(Droplet Precautions) — 수술용 마스크만 착용하고 7일 이내에 표본감시로 보고</button>
+                <button class="choice-btn" data-ans="wrong3">4. 표준주의만 유지 — 혈액이 아닌 직장도말·객담 양성(보유자)이므로 격리·신고 대상이 아니다</button>
               </div>
               <div id="iso-fb" style="margin-top:8px;"></div>
             `}
@@ -759,7 +820,7 @@
               api.penalize(10, "CRE 병원체에 부적절한 격리주의 선택");
               body.querySelector("#iso-fb").innerHTML = `
                 <div class="feedback-box danger">
-                  CRE(카바페넴내성장내세균속균종)는 의료진의 손·장갑·공용 기구 등 <strong>직접/간접 접촉</strong>으로 전파됩니다. 접촉주의(Contact Precautions)가 원칙입니다.
+                  CRE(카바페넴내성장내세균목)는 <strong>제2급 법정감염병(전수감시)</strong>으로 비혈액 검체(병원체 보유자)도 24시간 내 신고 및 <strong>접촉주의(1인실/코호트·가운·장갑·전용 기구·환경소독)</strong>가 필수입니다.
                 </div>
               `;
             }
@@ -796,7 +857,7 @@
         body.innerHTML = `
           <div class="feedback-box safe">
             <strong>✓ 낙상 환경 교정 및 SBAR 보고 완료 (승인 코드 4th 자리: 5)</strong><br/>
-            침대 높이·상부 난간·호출벨·바닥 물기 4대 위험요인을 모두 교정하고, 구조화된 SBAR 보고를 완료했습니다.
+            침대 가이드레일(사이드레일) 올림·침대 최저 높이·호출벨·바닥 물기 4대 낙상 위험요인을 모두 교정하고, 구조화된 SBAR 보고를 완료했습니다.
           </div>
         `;
         return;
@@ -805,15 +866,15 @@
       const hazards = [
         {
           key: "height",
-          title: "1. 침대 높이 상승 상태",
-          bad: "바퀴 잠금 및 침대 최저 높이 미적용 (클릭하여 하강)",
+          title: "1. 침대 높이 상승 & 바퀴 미잠금",
+          bad: "침대가 높게 올라가 있어 추락 시 손상 위험 큼 (클릭하여 하강·잠금)",
           good: "✓ 침대 최저 높이 하강 & 바퀴 잠금 확인"
         },
         {
           key: "rails",
-          title: "2. 침대 난간 미올림",
-          bad: "양측 난간이 모두 내려가 있음 (클릭하여 조치)",
-          good: "✓ 상부 난간 올림 (4면 과잉 억제·월담 위험 회피)"
+          title: "2. 환자 침대 가이드레일(난간) 내려짐",
+          bad: "침대 가이드레일이 내려져 있어 수면 중 낙상 위험이 높음 (클릭하여 올림)",
+          good: "✓ 침대 가이드레일 올림 및 잠금 확인 (야간·수면제 복용 낙상 예방 · 월담 위험 개별 평가)"
         },
         {
           key: "callbell",
@@ -835,8 +896,8 @@
 
         body.innerHTML = `
           <div class="action-section">
-            <h4>Step 1 · 병상 주변 4대 낙상 위험요인 직접 교정 (Morse 65점 · 고위험군)</h4>
-            <p>아래 4가지 위험요인을 각각 클릭하여 안전한 병상 환경으로 교정하십시오.</p>
+            <h4>Step 1 · 4주기 인증기준 낙상 예방 번들 — 병상 4대 환경 교정 (Morse 65점 · 고위험군)</h4>
+            <p>입원 24시간 초기평가 및 Zolpidem 투약 후 재평가로 낙상 고위험군(65점)으로 분류된 환자입니다. 아래 4가지 환경 위험요인을 모두 클릭해 교정하고 고위험 표식·환자/보호자 교육을 완료하십시오.</p>
             <div class="hazard-grid">
               ${hazards.map((h) => {
                 const fixed = Boolean(bf[h.key]);
@@ -856,7 +917,7 @@
             ${allFixed ? `
               <div class="choice-list" id="sbar-choices">
                 <button class="choice-btn" data-ans="wrong1">1. "선생님, 702호 김민수 환자 검사 이상하고 IV도 빨개요. 약도 좀 이상한 것 같아서 확인 부탁드려요."</button>
-                <button class="choice-btn" data-ans="correct">2. "[S] 702-A 김민수(#24-089142) CRE 양성·정맥염 확인 및 동명이인 Cefazolin 오준비 차단했습니다. [B] 68세 CAP, Penicillin 아나필락시스, Morse 65점입니다. [A] CRE 원내전파 및 CRBSI·낙상 고위험 상태입니다. [R] 접촉주의 격리 오더·감염관리실 통보 및 Levofloxacin 750mg 신규 IV 투여 승인 부탁드립니다."</button>
+                <button class="choice-btn" data-ans="correct">2. "[S] 702-A 김민수(#24-089142) CRE(KPC) 양성·정맥염 확인 및 동명이인 Cefazolin 오준비 차단했습니다. [B] 68세 CAP, Penicillin 아나필락시스, Morse 65점 고위험군입니다. [A] 제2급 법정감염병 CRE 원내전파 및 CRBSI·낙상 고위험 상태입니다. [R] 접촉주의 격리 오더·24시간 내 EID/CPE 신고·감염관리실 통보 및 Levofloxacin 750mg 신규 IV 투여 승인 부탁드립니다."</button>
                 <button class="choice-btn" data-ans="wrong2">3. "702호에 균이 나왔으니 내일 아침 회진 때 차트 보시면 됩니다."</button>
               </div>
               <div id="sbar-fb" style="margin-top:10px;"></div>

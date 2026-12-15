@@ -62,14 +62,17 @@
               <li>
                 <span class="step-num">04</span>
                 <div>
-                  <strong>근거 기반 디브리핑</strong>
-                  <p>클리어 후 WHO·CDC·KDCA 및 환자안전 기준에 기반한 상세 임상 해설과 안전 등급을 확인합니다.</p>
+                  <strong>근거 기반 케어 번들 디브리핑</strong>
+                  <p>클리어 후 WHO(2024)·SHEA/IDSA/APIC·SSC·KDCA·4주기 인증기준(JCI IPSG 1~6)에 기반한 번들 해설과 안전 등급을 확인합니다.</p>
                 </div>
               </li>
             </ul>
             <div class="target-note">
               <strong>권장 대상:</strong> 의과대학 본과생 · 신규 간호사 · 임상실습 교육생
             </div>
+            <button id="btn-menu-bundles" class="bundle-guide-btn" type="button">
+              📋 주요 HAI · 환자안전 번들 지침 보기 (13개 핵심 번들)
+            </button>
           </aside>
         </div>
       </div>
@@ -109,6 +112,7 @@
 
         <div class="hud-right">
           <div id="hud-status-pills" class="status-pills"></div>
+          <button id="btn-bundles" class="hud-btn ghost" title="의료관련감염 및 환자안전 번들 지침 열람">번들 지침</button>
           <button id="btn-hint" class="hud-btn accent-outline">힌트</button>
           <button id="btn-intro-brief" class="hud-btn ghost">브리핑</button>
         </div>
@@ -206,6 +210,7 @@
         </section>
 
         <footer class="debrief-actions">
+          <button id="btn-debrief-bundles" class="primary-btn outline">전체 번들 지침 보기</button>
           <button id="btn-replay-stage" class="primary-btn outline">Stage 1 다시 도전</button>
           <button id="btn-debrief-menu" class="primary-btn">스테이지 목록으로</button>
         </footer>
@@ -228,7 +233,9 @@
   </div>
 
   <!-- Stage registry & engine (works cleanly on file:// and http:// without bundler) -->
+  <script defer src="js/bundles.js"></script>
   <script defer src="js/stages/stage1-ward.js"></script>
+  <script defer src="js/stages/stage2-outpatient.js"></script>
   <script defer src="js/engine.js"></script>
 </body>
 </html>

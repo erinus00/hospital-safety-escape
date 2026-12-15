@@ -12,17 +12,17 @@
       title: "일반 병실 · Ward 702",
       difficulty: "★☆☆☆☆",
       playable: true,
-      summary: "야간 당직 첫 순회 — 동명이인 알레르기 투약, 말초정맥관 무균술, CRE 접촉주의, 낙상 고위험 환경을 교차 추리하여 병실 안전 잠금을 해제하십시오.",
-      topics: ["환자 확인(2지표)", "WHO 손위생 & PVC", "CRE 접촉주의·폐기물", "낙상 예방 & SBAR"]
+      summary: "야간 당직 첫 순회 — IPSG 1 동명이인 알레르기 투약, WHO 2024 말초정맥관(PVC) 번들, KDCA CRE/CPE 제2급 신고·접촉주의, 4주기 낙상 예방 번들을 교차 추리합니다.",
+      topics: ["IPSG 1 환자확인·투약", "WHO 2024 PVC 번들", "CRE/CPE 제2급·접촉주의", "4주기 낙상 번들 & SBAR"]
     },
     {
       id: "stage2-outpatient",
       num: "02",
-      title: "외래 진료·처치실 · Outpatient Clinic",
+      title: "외래 진료·처치실 · Clinic 204",
       difficulty: "★★☆☆☆",
-      playable: false,
-      summary: "활동성 결핵 의심 환자 공기주의 트리아지, 채혈 검체 라벨 오류, 주사침 자상 노출 후 대응, 구두처방(Read-back) 검증.",
-      topics: ["공기주의(TB)", "검체 라벨링", "주사침 자상(NSI)", "무균 주사"]
+      playable: true,
+      summary: "활동성 결핵(TB) 공기주의 트리아지, IPSG 1 채혈 검체 2지표 라벨링, CDC 안전한 주사실무(One & Only), 주사침 자상(NSI) 대응, IPSG 2 Read-back 검증.",
+      topics: ["결핵 공기주의(N95)", "IPSG 1 검체 라벨링", "CDC 안전주사·NSI", "IPSG 2 Read-back"]
     },
     {
       id: "stage3-er",
@@ -30,8 +30,8 @@
       title: "응급실 · Emergency Department",
       difficulty: "★★★☆☆",
       playable: false,
-      summary: "패혈증 혈액배양 2쌍 채취 원칙, 고위험 의약품(KCl·인슐린) 이중확인, 비말/공기 복합 격리 및 긴급 SBAR 인수인계.",
-      topics: ["혈액배양 무균술", "고위험 의약품", "응급 격리 분류", "긴급 SBAR"]
+      summary: "SSC 2021 패혈증 Hour-1 번들(젖산·혈액배양 2쌍·항생제 1h·균형 정질액 30 mL/kg·Norepinephrine), IPSG 3 고위험의약품(KCl·인슐린) 이중확인 및 긴급 SBAR.",
+      topics: ["패혈증 Hour-1 번들", "혈액배양 2쌍 무균술", "IPSG 3 고위험의약품", "응급 격리·SBAR"]
     },
     {
       id: "stage4-icu",
@@ -39,8 +39,8 @@
       title: "중환자실 · Intensive Care Unit",
       difficulty: "★★★★☆",
       playable: false,
-      summary: "중심정맥관(CLABSI)·인공호흡기(VAP)·유치도뇨관(CAUTI) 3대 기구관련감염 번들과 다제내성균(CRAB/VRE), 튜브 연결 안전 검증.",
-      topics: ["CLABSI 번들", "VAP 예방", "CAUTI 예방", "알람·라인 안전"]
+      summary: "SHEA/IDSA/APIC 2022–2023 3대 기구관련감염 번들(CLABSI·CAUTI·VAP 칫솔질 구강간호/SAT·SBT)과 CRAB/VRE 접촉주의, 알람·라인(ENFit) 안전 검증.",
+      topics: ["CLABSI 번들(MSB)", "CAUTI 번들", "VAP 번들(2022 개정)", "알람·ENFit 라인 안전"]
     },
     {
       id: "stage5-or",
@@ -48,8 +48,8 @@
       title: "수술실 · Operating Room",
       difficulty: "★★★★★",
       playable: false,
-      summary: "WHO 수술안전 체크리스트(Sign In/Time Out/Sign Out), 예방적 항생제 타이밍, 멸균영역 오염 판별, 수술 기구·거즈 계수 불일치 추리.",
-      topics: ["WHO 수술 체크리스트", "수술부위감염(SSI)", "멸균영역 유지", "거즈·기구 계수"]
+      summary: "IPSG 4 WHO 수술안전 체크리스트(Sign In/Time Out/Sign Out), SHEA 2023 SSI 예방 번들(항생제 60분·클리퍼 제모·정상체온·혈당), 멸균영역 및 거즈·기구 계수.",
+      topics: ["WHO 수술 체크리스트", "SSI 예방 번들", "멸균영역 유지", "거즈·기구 계수"]
     }
   ];
 
@@ -243,7 +243,7 @@
         <span class="mission-check">${done ? "✓" : ""}</span>
         <div>
           <span class="mission-title">${done ? m.title : `미확인 임상 위험요인 #${idx + 1}`}</span>
-          <span class="mission-sub">${done ? m.solvedSummary : "병실 내 이상 징후를 직접 관찰하여 찾아내십시오."}</span>
+          <span class="mission-sub">${done ? m.solvedSummary : "현장의 이상 징후를 직접 관찰하여 찾아내십시오."}</span>
         </div>
       `;
       mList.appendChild(li);
@@ -253,7 +253,7 @@
     const cList = $("clue-list");
     $("sidebar-clue-count").textContent = `${state.clues.length}건`;
     if (state.clues.length === 0) {
-      cList.innerHTML = `<div class="empty-clues">병실 오브젝트를 조사하면 핵심 임상 단서가 이곳에 정리됩니다.</div>`;
+      cList.innerHTML = `<div class="empty-clues">현장 오브젝트를 조사하면 핵심 임상 단서가 이곳에 정리됩니다.</div>`;
     } else {
       cList.innerHTML = "";
       state.clues.forEach((c) => {
@@ -286,10 +286,14 @@
     stage.debriefCards.forEach((card) => {
       const el = document.createElement("article");
       el.className = "debrief-card";
+      const bundleListHtml = Array.isArray(card.bundleItems) && card.bundleItems.length > 0
+        ? `<ul class="dc-bundle-list">${card.bundleItems.map((item) => `<li>${item}</li>`).join("")}</ul>`
+        : "";
       el.innerHTML = `
         <span class="dc-tag">${card.tag}</span>
         <h3>${card.title}</h3>
         <p>${card.body}</p>
+        ${bundleListHtml}
         <div class="dc-ref">근거 지침: ${card.reference}</div>
       `;
       cardsWrap.appendChild(el);
@@ -317,7 +321,7 @@
       body.innerHTML = `
         <div class="clinical-doc">
           <div class="clinical-doc-header">
-            <h4>야간 당직 인계 및 시뮬레이션 브리핑</h4>
+            <h4>${stage.briefingHeader || "임상 인계 및 시뮬레이션 브리핑"}</h4>
             <span class="critical-stamp">CODE: SAFE WARD</span>
           </div>
           ${stage.introHtml}
@@ -326,10 +330,86 @@
           <strong>탐색 팁:</strong> 화면의 각 장비·문서·환자 주변을 직접 클릭해 조사하십시오. 무균 처치 전 <strong>손위생(ABHR)</strong> 수행 여부를 시스템이 실시간 감시합니다.
         </div>
         <div style="text-align:right;">
-          <button id="btn-start-inspect" class="primary-btn">병실 조사 시작</button>
+          <button id="btn-start-inspect" class="primary-btn">${stage.startButtonLabel || "현장 조사 시작"}</button>
         </div>
       `;
       body.querySelector("#btn-start-inspect").addEventListener("click", closeModal);
+    });
+  }
+
+  function openBundleGuideModal(initialTab = "hai") {
+    const data = window.SafeWardBundles;
+    if (!data) return;
+    let activeTab = initialTab;
+
+    openModal("EVIDENCE-BASED CARE BUNDLES", "의료관련감염(HAI) · 환자안전 주요 번들 지침", (body) => {
+      function renderBundleCards(list) {
+        return `
+          <div class="bundle-cards-wrap">
+            ${list.map((b) => `
+              <article class="bundle-card">
+                <div class="bundle-card-top">
+                  <span class="bundle-badge">${b.badge}</span>
+                  <span class="bundle-stage-pill">${b.stageTag}</span>
+                </div>
+                <h4>${b.title}</h4>
+                <p class="bundle-summary">${b.summary}</p>
+                <ul class="bundle-checklist">
+                  ${b.items.map((it) => `<li>${it}</li>`).join("")}
+                </ul>
+                ${b.updateNote ? `<div class="bundle-update-note"><strong>최신 지침 핵심 포인트:</strong> ${b.updateNote}</div>` : ""}
+                <div class="bundle-ref">근거 지침: ${b.reference}</div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function renderStageMap() {
+        return `
+          <table class="bundle-stage-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">스테이지</th>
+                <th style="width:41%;">적용 HAI 예방 번들</th>
+                <th style="width:37%;">적용 환자안전(IPSG) 번들</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${data.stageMap.map((row) => `
+                <tr>
+                  <td><strong>${row.stage}</strong><br/><span style="font-size:11px; color:#94a3b8;">${row.status}</span></td>
+                  <td>${row.hai}</td>
+                  <td>${row.safety}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function render() {
+        body.innerHTML = `
+          <p class="bundle-intro">
+            <strong>케어 번들(Care Bundle)</strong>은 근거가 입증된 3~5개 핵심 수칙을 하나의 묶음으로 동시에 모두 수행(All-or-None)해 감염과 안전사고를 획기적으로 줄이는 임상 표준입니다.
+          </p>
+          <div class="tab-bar">
+            <button class="tab-btn ${activeTab === "hai" ? "active" : ""}" data-btab="hai">의료관련감염(HAI) 번들 (${data.hai.length})</button>
+            <button class="tab-btn ${activeTab === "safety" ? "active" : ""}" data-btab="safety">환자안전(IPSG) 번들 (${data.safety.length})</button>
+            <button class="tab-btn ${activeTab === "map" ? "active" : ""}" data-btab="map">5단계 스테이지 매핑</button>
+          </div>
+          ${activeTab === "hai" ? renderBundleCards(data.hai) : activeTab === "safety" ? renderBundleCards(data.safety) : renderStageMap()}
+        `;
+
+        body.querySelectorAll("[data-btab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTab = btn.dataset.btab;
+            render();
+          });
+        });
+      }
+
+      render();
     });
   }
 
@@ -417,6 +497,9 @@
     });
     $("btn-hint").addEventListener("click", showNextHint);
     $("btn-intro-brief").addEventListener("click", showIntroBriefing);
+    $("btn-bundles")?.addEventListener("click", () => openBundleGuideModal("hai"));
+    $("btn-menu-bundles")?.addEventListener("click", () => openBundleGuideModal("hai"));
+    $("btn-debrief-bundles")?.addEventListener("click", () => openBundleGuideModal("hai"));
     $("btn-modal-close").addEventListener("click", closeModal);
     $("modal-overlay").addEventListener("click", (e) => {
       if (e.target === $("modal-overlay")) closeModal();

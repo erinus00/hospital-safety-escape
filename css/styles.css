@@ -353,6 +353,25 @@ button {
   color: #bae6fd;
 }
 
+.bundle-guide-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--accent-teal);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.bundle-guide-btn:hover {
+  background: rgba(45, 212, 191, 0.22);
+  border-color: var(--accent-teal);
+  transform: translateY(-1px);
+}
+
 /* =========================== GAMEPLAY HUD =========================== */
 #screen-game {
   height: 100vh;
@@ -1345,6 +1364,139 @@ button {
   color: var(--accent-teal);
   border-top: 1px solid var(--border-subtle);
   padding-top: 8px;
+}
+
+.dc-bundle-list {
+  margin: 0 0 12px;
+  padding: 10px 12px 10px 26px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 12.2px;
+  color: #e2e8f0;
+  line-height: 1.55;
+}
+
+.dc-bundle-list li {
+  margin-bottom: 4px;
+}
+
+.dc-bundle-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Bundle Guidelines Reference Modal */
+.bundle-intro {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 12px;
+}
+
+.bundle-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bundle-card {
+  background: rgba(19, 32, 52, 0.78);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.bundle-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.bundle-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  letter-spacing: 0.05em;
+}
+
+.bundle-stage-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: var(--accent-teal);
+}
+
+.bundle-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.bundle-card .bundle-summary {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.bundle-checklist {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 12.8px;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.bundle-checklist li {
+  margin-bottom: 4px;
+}
+
+.bundle-update-note {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.bundle-ref {
+  font-size: 11.5px;
+  color: var(--accent-teal);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 7px;
+}
+
+.bundle-stage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.bundle-stage-table th,
+.bundle-stage-table td {
+  border: 1px solid var(--border-subtle);
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bundle-stage-table th {
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--accent-teal);
+  font-weight: 700;
+}
+
+.bundle-stage-table td {
+  background: rgba(19, 32, 52, 0.55);
+  color: #e2e8f0;
+  line-height: 1.5;
 }
 
 .debrief-violations {

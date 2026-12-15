@@ -8,7 +8,7 @@
 - **장르 / 방식**: 시각적 포인트앤클릭 방탈출 + 임상 시나리오 추리 (전문 의료 시뮬레이션 톤)
 - **스테이지 난이도 구조 (5 Stages)**:
   1. **Stage 1 — 일반 병실 (Ward 702)** ✅ *구현 완료*
-  2. **Stage 2 — 외래 진료·처치실 (Outpatient Clinic)** ⏳ *예정*
+  2. **Stage 2 — 외래 진료·처치실 (Clinic 204)** ✅ *구현 완료*
   3. **Stage 3 — 응급실 (Emergency Department)** ⏳ *예정*
   4. **Stage 4 — 중환자실 (Intensive Care Unit)** ⏳ *예정*
   5. **Stage 5 — 수술실 (Operating Room)** ⏳ *예정*
@@ -16,17 +16,24 @@
 
 ## 2. 현재 진행 상태
 - [x] GitHub 비공개 저장소 생성 및 직장/집 PC 동기화 환경 구축 (`erinus00/hospital-safety-escape`)
-- [x] 5단계 임상 교육 기획서 작성 (`docs/GAME_DESIGN.md`)
+- [x] 최신 HAI·환자안전 케어 번들 레퍼런스 구축 (`docs/BUNDLE_GUIDELINES.md`, `js/bundles.js` 앱 내 번들 지침 도감 모달)
+- [x] 5단계 임상 교육 기획서 작성 및 최신 번들 지침 반영 (`docs/GAME_DESIGN.md`)
 - [x] 전문 의료 시뮬레이션 UI 및 포인트앤클릭 코어 엔진 구현 (`index.html`, `css/styles.css`, `js/engine.js`)
 - [x] **Stage 1: 일반 병실 (Ward 702)** 전체 플레이 가능 구현 (`js/stages/stage1-ward.js`)
-  - 9개 인터랙티브 핫스팟 + 실시간 SVG 시각 변화 + 실시간 ECG 바이탈 모니터
-  - 동명이인 환자 확인(2지표) & 베타락탐 알레르기 오투약 차단
-  - WHO 손위생 Moment 2 실시간 감시 & 말초정맥관 정맥염 제거·2% CHG 자연건조 원칙
-  - CRE(KPC) 접촉주의 격리 설정 & 손상성 폐기물 3/4 밀봉 교체·Recapping 금지
-  - Morse 낙상 고위험군(65점) 병상 4대 환경 직접 교정 & SBAR 보고
-  - 4자리 임상 승인 코드(`7235`) 출입문 단말기 해제 & 근거 기반 임상 디브리핑 화면
-- [ ] Stage 1 실제 플레이 피드백 반영 (난이도·비주얼·임상 문구 미세 조정)
-- [ ] Stage 2 (외래 진료·처치실) 설계 및 구현
+  - 9개 인터랙티브 핫스팟 + 실시간 SVG 시각 변화 + 벽면 바이탈/의료가스 정상 장비 탐색
+  - IPSG 1 동명이인 환자 확인(2지표) & 베타락탐 알레르기 오투약 차단
+  - WHO 손위생 Moment 2 실시간 감시 & **WHO 2024 PVC 번들** (정맥염 즉시 제거 · ANTT · 2% CHG 자연건조 · **Scrub the Hub**)
+  - **KDCA CRE/CPE(카바페넴내성장내세균목)** 제2급 법정감염병 24시간 신고·접촉주의 번들 & 손상성 폐기물 3/4 밀봉·Recapping 금지
+  - **4주기 급성기병원 인증기준 낙상 예방 번들(IPSG 6)** (Morse 65점 24h 초기/약물 재평가·4대 환경 교정·교육) & SBAR 보고(IPSG 2)
+  - 4자리 임상 승인 코드(`7235`) 출입문 단말기 해제 & 번들 체크리스트 기반 임상 디브리핑 화면
+- [x] **Stage 2: 외래 진료·처치실 (Clinic 204)** 전체 플레이 가능 구현 (`js/stages/stage2-outpatient.js`)
+  - 실사 외래 처치실 씬(`stage2-clinic204.jpg`), 미라벨 혈액 튜브 클로즈업(`stage2-tubes-closeup.jpg`), 오염 바이알·노출 채혈침 클로즈업(`stage2-vials-closeup.jpg`) 3종 생성 및 무스포일러 정밀 핫스팟 매핑
+  - 활동성 폐결핵(TB) 의심 환자 공기주의 트리아지(환자 수술용 마스크·음압격리실 AIIR·의료진 N95 밀착점검·제2급 법정감염병 24h 신고)
+  - IPSG 1 유사 성명 외래 환자(박정훈 vs 박정현) 미라벨 검체 즉시 폐기·2지표 Chairside 재채혈
+  - WHO 손위생 Moment 2 실시간 감시 + CDC 안전한 주사실무(One & Only) & 주사침 자상(NSI, HBsAg+ 노출) 즉시 세척·PEP 대응
+  - IPSG 2 중요검사결과(K+ 6.4) & 전화처방 Read-back(인슐린 금지 약어 'U' 회피·2인 이중확인) 및 SBAR 4단계 인계
+  - 4자리 임상 승인 코드(`9214`) 출입문 단말기 해제 & 번들 체크리스트 기반 디브리핑
+- [ ] Stage 1~2 실제 플레이 피드백 반영 (난이도·비주얼·임상 문구 미세 조정)
 - [ ] Stage 3~5 (응급실 → 중환자실 → 수술실) 순차 구현
 
 ## 3. 결정된 사항
@@ -34,12 +41,14 @@
 - 각 스테이지는 `js/stages/stageN-*.js` 독립 모듈로 관리하며, `window.SafeWardStages`에 등록하는 방식 사용.
 
 ## 4. 다음 할 일 (Next Steps)
-1. 사용자가 `index.html`을 열어 **Stage 1 (Ward 702)**을 직접 플레이해 본 뒤 톤·난이도·연출 피드백 수렴
-2. 피드백을 반영해 공통 UI/연출 개선 (필요 시 사운드 효과, 아이템 인벤토리, 제한 시간/긴장감 요소 추가)
-3. **Stage 2: 외래 진료·처치실** (`js/stages/stage2-outpatient.js`) 구현 (결핵 공기주의 트리아지, 검체 라벨 오류, 주사침 자상 NSI 대응, 구두처방 Read-back)
+1. 사용자가 `index.html`을 열어 **Stage 1 (Ward 702)** 및 **Stage 2 (Clinic 204)**를 직접 플레이해 본 뒤 톤·난이도·연출 피드백 수렴
+2. 피드백을 반영해 공통 UI/연출 개선 (필요 시 사운드 효과, 스테이지 간 이어하기 버튼, 제한 시간/긴장감 요소 추가)
+3. **Stage 3: 응급실 (Emergency Department)** (`js/stages/stage3-er.js`) 구현 (SSC 2021 패혈증 Hour-1 번들, 혈액배양 2쌍 무균 채취, IPSG 3 고위험의약품 KCl·인슐린 이중확인, 응급 격리·SBAR)
 
 ## 5. 작업 기록
 - **2026-12-11 (1차)**: GitHub 비공개 저장소 초기화, 동기화 가이드(`README.md`), 워크플로우 규칙(`.agents/rules/project-workflow.md`) 생성.
 - **2026-12-11 (2차)**: 5단계 게임 기획서(`docs/GAME_DESIGN.md`), 코어 엔진(`index.html`, `css/styles.css`, `js/engine.js`), 플레이 가능한 Stage 1(`js/stages/stage1-ward.js`) 구현 및 동기화 완료.
 - **2026-12-11 (3차)**: 실사급 시네마틱 병원 시뮬레이션 화풍 확정 — Stage 1 메인 병실 씬(`stage1-ward702.jpg`), 말초정맥관 정맥염 클로즈업(`stage1-iv-closeup.jpg`), 손상성 폐기물 초과 적재 클로즈업(`stage1-sharps-closeup.jpg`) 3종 실사 이미지 생성 및 정밀 AR 핫스팟 오버레이로 전면 업그레이드 완료.
 - **2026-12-11 (4차)**: 방탈출 몰입감 및 임상 관찰력 강화를 위해 병실 위 모든 핀·라벨·경고 표시 및 체크리스트/단말기 스포일러 전면 제거(순수 실사 탐색 + 중립 미세 호버), 벽면 바이탈 모니터·의료가스 패널 등 정상 장비 탐색 추가.
+- **2026-12-12 (5차)**: 최신 국내외 HAI·환자안전 케어 번들 지침 조사 및 전면 반영 — `docs/BUNDLE_GUIDELINES.md` 및 앱 내 **임상 번들 지침 도감(`js/bundles.js`)** 추가(HAI 7대 번들 + IPSG 6대 번들 + 5단계 매핑), `docs/GAME_DESIGN.md` 5단계 로드맵 최신화(WHO 2024 PVC, SHEA/IDSA/APIC 2022–2023 CLABSI·CAUTI·VAP[칫솔질 구강간호/CHG 비권장]·SSI, SSC 2021 패혈증 Hour-1, KDCA CRE 제2급 24h/CPE 추가신고, 4주기 인증기준 낙상·고위험의약품), Stage 1에 WHO 2024 PVC 3단계(Scrub the Hub 포함)·CRE 용어 최신화 및 법정신고·침대 가이드레일 핫스팟 확장·디브리핑 번들 체크리스트 반영.
+- **2026-12-15 (6차)**: **Stage 2: 외래 진료·처치실 (Clinic 204)** 전체 구현 완료 — 실사 이미지 3종(`stage2-clinic204.jpg`, `stage2-tubes-closeup.jpg`, `stage2-vials-closeup.jpg`) 생성 및 무스포일러 정밀 핫스팟 매핑, `js/stages/stage2-outpatient.js` 구현(결핵 공기주의 트리아지·IPSG 1 미라벨 검체·WHO Moment 2/CDC One & Only 안전주사·NSI PEP·IPSG 2 Read-back & SBAR, 탈출 코드 `9214`), `engine.js`·`index.html`·`bundles.js`·`GAME_DESIGN.md` 연동 완료.
