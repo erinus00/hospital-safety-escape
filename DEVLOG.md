@@ -11,7 +11,7 @@
   2. **Stage 2 — 외래 진료·처치실 (Clinic 204)** ✅ *구현 완료*
   3. **Stage 3 — 응급실 (ER Bay 3)** ✅ *구현 완료*
   4. **Stage 4 — 중환자실 (MICU Bed 4)** ✅ *구현 완료*
-  5. **Stage 5 — 수술실 (Operating Room 7)** ✅ *구현 완료 (실사 씬·트레이 2종 추후 교체 가능 구조)*
+  5. **Stage 5 — 수술실 (Operating Room 7)** ✅ *구현 완료 (실사 4종 완비)*
 - **기술 스택**: Zero-Build Vanilla HTML5 / CSS3 / JavaScript + 인터랙티브 SVG 씬 (`index.html` 더블클릭만으로 직장·집 어디서나 즉시 실행)
 
 ## 2. 현재 진행 상태
@@ -45,17 +45,17 @@
   - SHEA 2022 CLABSI 번들(WHO Moment 2·7일 드레싱·매일 필요성 검토·Scrub the Hub·MSB/CHG), SHEA 2022 VAP 번들(두부 30~45°·매일 칫솔질[일상 CHG 비권장]·SSD·SAT/SBT), SHEA 2023 CAUTI 번들(방광 아래·바닥 금지·폐쇄배액·조기 제거·CA-ASB 스튜어드십), ISO 80369-3 ENFit·알람 피로·CRAB 접촉주의 구현(탈출 코드 `7328`)
   - 전 문항 직종별(간호사 vs 의사) 실질 분리·입문 3지선다 축소·NBME 길이 균형 검증(`13문항 중 가장 긴 보기 1`)·라이브 브라우저 콘솔 오류 0건 검증 완료
 - [x] **Stage 5: 수술실 (Operating Room 7)** 전체 플레이 가능 구현 (`js/stages/stage5-or.js`)
-  - 멸균 방포 습윤 침투 실사 클로즈업(`stage5-sterile-closeup.jpg`) 및 투명 10칸 거즈 카운터 백 불일치 실사 클로즈업(`stage5-count-closeup.jpg`) 2종 적용 + 무스포일러 시네마틱 수술실 OR 7 인터랙티브 씬(10개 핫스팟) 및 양압·흡인·SpO2 수술실 사운드스케이프(`audio.js`) 연동
+  - 실사 수술실 전경(`stage5-or7.jpg`) 및 3종 임상 클로즈업(`stage5-site-closeup.jpg`, `stage5-sterile-closeup.jpg`, `stage5-count-closeup.jpg`) 4종 완비 + 무스포일러 11개 정밀 핫스팟 매핑 및 양압·흡인·SpO2 수술실 사운드스케이프(`audio.js`) 연동
   - IPSG 4 좌우 오방포 Hard-Stop 타임아웃·WHO 3단계 체크리스트, SHEA 2023 SSI 번들(절개 전 60분 Cefazolin·클리퍼 제모·알코올 건조·≥36.0°C 가온·혈당 110–150·종료 후 항생제 중단), WHO 외과적 손소독 + 멸균영역 습윤 침투 재구성·이중장갑, 거즈 1장 불일치 봉합 중단/재탐색/폐쇄 전 X-ray·3회 2인 계수 & Sign Out 구현(탈출 코드 `4623`)
-  - 전 문항 직종별(간호사 vs 의사) 실질 분리·입문 3지선다 축소·NBME 길이 균형 검증 완료 (AI 이미지 할당량 소진으로 미생성된 메인 OR 씬·트레이 2종은 할당량 초기화 또는 사용자 사진 제공 시 즉시 교체 예정)
+  - 전 문항 직종별(간호사 vs 의사) 실질 분리·입문 3지선다 축소·NBME 길이 균형 및 라이브 브라우저 0-오류 검증 완료
 
 ## 3. 결정된 사항
 - 직장·집 PC 및 병원 교육 환경 호환성을 위해 빌드 도구·외부 패키지 없는 순수 웹 정적 구조 채택 (`file://` 및 `http://` 모두 정상 작동).
 - 각 스테이지는 `js/stages/stageN-*.js` 독립 모듈로 관리하며, `window.SafeWardStages`에 등록하는 방식 사용.
 
 ## 4. 다음 할 일 (Next Steps)
-1. AI 이미지 생성 할당량 초기화 후(또는 사용자 수술실 사진 제공 시) Stage 5 메인 OR 7 실사 씬(`stage5-or7.jpg`) 및 피부준비 트레이 클로즈업(`stage5-site-closeup.jpg`) 2종 업그레이드
-2. 사용자 피드백 반영 및 전 5단계 완주 통합 엔딩·공유용 배포 ZIP 업데이트(요청 시)
+1. 사용자 전 5단계 통합 플레이 피드백 수렴 및 세부 폴리싱
+2. 요청 시 Stage 1~5 전체 포함 공유용 ZIP 패키지 업데이트 및 전 5단계 완주 통합 성적 보드 추가 검토
 
 ## 5. 작업 기록
 - **2026-12-11 (1차)**: GitHub 비공개 저장소 초기화, 동기화 가이드(`README.md`), 워크플로우 규칙(`.agents/rules/project-workflow.md`) 생성.
@@ -69,4 +69,4 @@
 - **2026-12-16 (9차)**: **현장 오디오 사운드스케이프(`js/audio.js`) & 직종·경력 맞춤형 난이도·문항 분기 시스템 구축** — 스테이지별 병원 배경 소음·모니터 비프/알람·환자 기침/불편감 한국어 음성·4음 차임벨 원내 방송·효과음 및 HUD 음소거/볼륨 컨트롤 추가. 시작 화면에서 직종(간호사/의사)·경력(입문/경력/시니어) 선택 시 감점 배율(`0.7×/1.0×/1.4×`)·힌트 제한·입문 가이드가 자동 적용되며, Stage 3 응급실 간호 실무 맞춤 분기 및 Stage 1~3 각 의사 전용 심화 임상 판단 문항 추가 완료.
 - **2026-12-16 (10차)**: **환자 오디오 리얼리즘 개선 & 직종·경력 실질 차별화** — 기계적·발랄하던 환자 TTS를 전면 제거하고 비언어적 생리 효과음(기침·산소마스크 빈호흡·병상 뒤척임) + 화면 환자 자막(`💬 환자`)으로 교체(TTS는 원내 방송 전용). 입문 모드 4지선다→3지선다 자동 축소(`engine.js`), Stage 3 간호사 트랙 전 문항(수액 모니터링·Norepinephrine 말초 혈관외유출·채혈 지연 보고·삽관 보조 PPE·간호 SBAR)과 의사 트랙(결핵 AFB/Xpert 진단 처방·고칼륨혈증 Calcium gluconate·수막염 LP 전 항생제/Dexamethasone·HES/승압제 약리·I-PASS 5단계)의 임상 범위·난이도를 실질적으로 분리 완료.
 - **2026-12-16 (11차)**: **Stage 4: 중환자실 (MICU Bed 4)** 전체 구현 완료 — 실사 이미지 4종(`stage4-icu-bed4.jpg`, `stage4-clabsi-closeup.jpg`, `stage4-cauti-closeup.jpg`, `stage4-lines-closeup.jpg`) 생성 및 무스포일러 13개 핫스팟 매핑, `js/stages/stage4-icu.js` 구현(SHEA 2022–2023 CLABSI·VAP[2022 칫솔질/CHG 비권장]·CAUTI·ENFit·알람 피로·CRAB 접촉주의, 탈출 코드 `7328`), 인공호흡기·ICU 사운드스케이프(`audio.js`), 직종·경력별 문항 분기 및 라이브 브라우저 0-오류·NBME 균형 검증 완료.
-- **2026-12-16 (12차)**: **공식 이대서울병원(EUMC Seoul) 격리표지판 3종 교체 & Stage 5: 수술실 (Operating Room 7) 구현 완료** — Stage 1~4 출입문 격리 안내판을 공식 EUMC 표지(`sign-airborne.jpg`, `sign-droplet.jpg`, `sign-contact.jpg`)로 실사 합성 업그레이드. 이어서 Stage 5(`js/stages/stage5-or.js`, 코드 `4623`, IPSG 4 WHO 체크리스트·SHEA 2023 SSI 번들·멸균영역 습윤 침투·거즈 계수 불일치/X-ray) 및 수술실 오디오(`audio.js`) 구현, 실사 클로즈업 2종(`stage5-sterile-closeup.jpg`, `stage5-count-closeup.jpg`) 적용, 전 12문항 NBME 길이 균등화 및 라이브 브라우저 검증 완료.
+- **2026-12-16 (12차)**: **공식 이대서울병원(EUMC Seoul) 격리표지판 3종 교체 & Stage 5: 수술실 (Operating Room 7) 구현 완료** — Stage 1~4 출입문 격리 안내판을 공식 EUMC 표지(`sign-airborne.jpg`, `sign-droplet.jpg`, `sign-contact.jpg`)로 실사 합성 업그레이드. 이어서 Stage 5(`js/stages/stage5-or.js`, 코드 `4623`, IPSG 4 WHO 체크리스트·SHEA 2023 SSI 번들·멸균영역 습윤 침투·거즈 계수 불일치/X-ray) 및 수술실 오디오(`audio.js`) 구현, 실사 4종(`stage5-or7.jpg`, `stage5-site-closeup.jpg`, `stage5-sterile-closeup.jpg`, `stage5-count-closeup.jpg`) 정밀 핫스팟 매핑, 전 12문항 NBME 길이 균등화 및 라이브 브라우저 검증 완료.

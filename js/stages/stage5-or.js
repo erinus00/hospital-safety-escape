@@ -177,333 +177,90 @@
     renderSceneSvg() {
       const hoverBox = (x, y, w, h, rx = 6) => `
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="transparent"/>
-        <rect class="hs-hover-outline" x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="${rx}" fill="rgba(226, 232, 240, 0.06)" stroke="rgba(226, 232, 240, 0.78)" stroke-width="1.5" stroke-dasharray="7 5"/>
+        <rect class="hs-hover-outline" x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="${rx}" fill="rgba(226, 232, 240, 0.05)" stroke="rgba(226, 232, 240, 0.75)" stroke-width="1.5" stroke-dasharray="7 5"/>
       `;
 
       return `
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="본관 중앙수술실 7번 방(OR 7) 인터랙티브 임상 씬">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="본관 중앙수술실 7번 방(OR 7) 실사 인터랙티브 씬">
           <defs>
-            <linearGradient id="s5-wall-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1b2636"/>
-              <stop offset="55%" stop-color="#223142"/>
-              <stop offset="100%" stop-color="#151f2d"/>
-            </linearGradient>
-            <linearGradient id="s5-floor-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1d2b38"/>
-              <stop offset="100%" stop-color="#0f1722"/>
-            </linearGradient>
-            <radialGradient id="s5-lamp-glow" cx="50%" cy="22%" r="48%">
-              <stop offset="0%" stop-color="rgba(224, 244, 255, 0.42)"/>
-              <stop offset="45%" stop-color="rgba(125, 211, 252, 0.12)"/>
-              <stop offset="100%" stop-color="rgba(15, 23, 42, 0)"/>
-            </radialGradient>
-            <linearGradient id="s5-steel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#cbd5e1"/>
-              <stop offset="45%" stop-color="#94a3b8"/>
-              <stop offset="100%" stop-color="#475569"/>
-            </linearGradient>
-            <linearGradient id="s5-steel-dark" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#64748b"/>
-              <stop offset="100%" stop-color="#334155"/>
-            </linearGradient>
-            <linearGradient id="s5-drape" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#256f9e"/>
-              <stop offset="55%" stop-color="#1c567d"/>
-              <stop offset="100%" stop-color="#123a56"/>
-            </linearGradient>
-            <linearGradient id="s5-drape-light" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#3b8fc2"/>
-              <stop offset="100%" stop-color="#1e5e87"/>
-            </linearGradient>
-            <linearGradient id="s5-glass-door" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="rgba(148, 197, 230, 0.16)"/>
-              <stop offset="50%" stop-color="rgba(30, 58, 84, 0.34)"/>
-              <stop offset="100%" stop-color="rgba(15, 23, 42, 0.56)"/>
-            </linearGradient>
             <linearGradient id="s5-vignette" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="rgba(4,9,18,0.34)"/>
-              <stop offset="18%" stop-color="rgba(4,9,18,0)"/>
-              <stop offset="82%" stop-color="rgba(4,9,18,0)"/>
-              <stop offset="100%" stop-color="rgba(4,9,18,0.45)"/>
+              <stop offset="0%" stop-color="rgba(4,9,18,0.28)"/>
+              <stop offset="16%" stop-color="rgba(4,9,18,0)"/>
+              <stop offset="86%" stop-color="rgba(4,9,18,0)"/>
+              <stop offset="100%" stop-color="rgba(4,9,18,0.36)"/>
             </linearGradient>
-            <filter id="s5-soft-shadow" x="-10%" y="-10%" width="120%" height="125%">
-              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity="0.58"/>
-            </filter>
           </defs>
 
-          <!-- ARCHITECTURAL OPERATING ROOM 7 BACKGROUND (Zero Visual Spoilers) -->
-          <rect id="s5-bg-room-hit" x="0" y="0" width="1600" height="900" fill="url(#s5-wall-grad)"/>
-
-          <!-- Wall Panel Seams & Laminar Airflow Ceiling Diffuser -->
-          <g stroke="rgba(148,163,184,0.12)" stroke-width="1.5" pointer-events="none">
-            <line x1="320" y1="0" x2="320" y2="565"/>
-            <line x1="640" y1="0" x2="640" y2="565"/>
-            <line x1="960" y1="0" x2="960" y2="565"/>
-            <line x1="1280" y1="0" x2="1280" y2="565"/>
-          </g>
-          <!-- Ceiling HEPA Laminar Plenum -->
-          <g pointer-events="none">
-            <rect x="460" y="0" width="680" height="44" fill="#111b28" stroke="#334155" stroke-width="1.5"/>
-            <rect x="490" y="8" width="620" height="24" rx="2" fill="#1e2d3f" stroke="rgba(148,163,184,0.25)"/>
-            <line x1="505" y1="16" x2="1095" y2="16" stroke="rgba(148,163,184,0.18)" stroke-dasharray="14 6"/>
-            <line x1="505" y1="24" x2="1095" y2="24" stroke="rgba(148,163,184,0.18)" stroke-dasharray="14 6"/>
-          </g>
-
-          <!-- Anti-Static Seamless Vinyl OR Floor -->
-          <polygon points="0,565 1600,565 1600,900 0,900" fill="url(#s5-floor-grad)" pointer-events="none"/>
-          <line x1="0" y1="565" x2="1600" y2="565" stroke="#334155" stroke-width="3" pointer-events="none"/>
-          <!-- Subtle Floor Perspective Tile Lines -->
-          <g stroke="rgba(148,163,184,0.06)" stroke-width="1" pointer-events="none">
-            <line x1="0" y1="640" x2="1600" y2="640"/>
-            <line x1="0" y1="735" x2="1600" y2="735"/>
-            <line x1="0" y1="840" x2="1600" y2="840"/>
-            <line x1="280" y1="565" x2="110" y2="900"/>
-            <line x1="580" y1="565" x2="500" y2="900"/>
-            <line x1="1020" y1="565" x2="1100" y2="900"/>
-            <line x1="1320" y1="565" x2="1490" y2="900"/>
-          </g>
-
-          <!-- Overhead Dual Surgical LED Lamps + Soft Light Cone -->
-          <ellipse cx="800" cy="480" rx="540" ry="340" fill="url(#s5-lamp-glow)" pointer-events="none"/>
-          <g id="s5-hs-orlamp" class="hotspot" data-hotspot="orlamp">
-            <!-- Ceiling Mount Arm -->
-            <rect x="786" y="44" width="28" height="58" rx="4" fill="#475569"/>
-            <path d="M800 92 L645 142 L645 178" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
-            <path d="M800 92 L960 132 L960 166" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
-            <!-- Main LED Head Left -->
-            <ellipse cx="645" cy="186" rx="108" ry="30" fill="#cbd5e1" stroke="#475569" stroke-width="3" filter="url(#s5-soft-shadow)"/>
-            <ellipse cx="645" cy="192" rx="90" ry="20" fill="#e0f2fe"/>
-            <circle cx="605" cy="192" r="7" fill="#ffffff"/>
-            <circle cx="630" cy="192" r="7" fill="#ffffff"/>
-            <circle cx="660" cy="192" r="7" fill="#ffffff"/>
-            <circle cx="685" cy="192" r="7" fill="#ffffff"/>
-            <rect x="640" y="198" width="10" height="22" rx="4" fill="#14b8a6"/>
-            <!-- Secondary LED Head Right -->
-            <ellipse cx="960" cy="174" rx="90" ry="24" fill="#cbd5e1" stroke="#475569" stroke-width="3" filter="url(#s5-soft-shadow)"/>
-            <ellipse cx="960" cy="179" rx="74" ry="16" fill="#e0f2fe"/>
-            <rect x="956" y="184" width="8" height="19" rx="3" fill="#14b8a6"/>
-            ${hoverBox(525, 138, 540, 92, 10)}
-          </g>
-
-          <!-- LEFT: AUTOMATIC SLIDING OR POSITIVE-PRESSURE GLASS DOOR -->
-          <g pointer-events="none">
-            <rect x="38" y="128" width="218" height="437" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="6"/>
-            <rect x="52" y="146" width="190" height="250" rx="2" fill="url(#s5-glass-door)" stroke="#475569" stroke-width="2"/>
-            <!-- Subtle Corridor Glow Behind Glass -->
-            <rect x="74" y="182" width="146" height="14" rx="3" fill="rgba(186,230,253,0.14)"/>
-            <rect x="52" y="408" width="190" height="150" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-            <!-- Stainless Push Bar & Positive Pressure Gauge -->
-            <rect x="216" y="346" width="12" height="86" rx="4" fill="url(#s5-steel)"/>
-            <rect x="78" y="88" width="138" height="28" rx="4" fill="#0b1320" stroke="#334155"/>
-            <text x="147" y="106" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="monospace" font-weight="700">OR 7 · +15 Pa</text>
-          </g>
-
-          <!-- HOTSPOT 1: ELECTRONIC DOOR SECURITY TERMINAL -->
-          <g id="s5-hs-door-lock" class="hotspot" data-hotspot="door">
-            <rect x="266" y="346" width="46" height="80" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2" filter="url(#s5-soft-shadow)"/>
-            <rect x="273" y="355" width="32" height="16" rx="2" fill="#0f172a"/>
-            <circle id="s5-door-led" cx="289" cy="363" r="3" fill="#ef4444"/>
-            <g fill="#475569">
-              <rect x="275" y="378" width="7" height="6" rx="1"/><rect x="285" y="378" width="7" height="6" rx="1"/><rect x="295" y="378" width="7" height="6" rx="1"/>
-              <rect x="275" y="388" width="7" height="6" rx="1"/><rect x="285" y="388" width="7" height="6" rx="1"/><rect x="295" y="388" width="7" height="6" rx="1"/>
-              <rect x="275" y="398" width="7" height="6" rx="1"/><rect x="285" y="398" width="7" height="6" rx="1"/><rect x="295" y="398" width="7" height="6" rx="1"/>
-              <rect x="275" y="408" width="27" height="7" rx="1" fill="#38bdf8" opacity="0.6"/>
-            </g>
-            ${hoverBox(258, 338, 62, 96, 8)}
-          </g>
-
-          <!-- HOTSPOT 2: WALL SURGICAL HAND RUB / SCRUB STATION (WHO MOMENT 2) -->
-          <g id="s5-hs-scrub" class="hotspot" data-hotspot="scrub">
-            <rect x="268" y="218" width="54" height="104" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2" filter="url(#s5-soft-shadow)"/>
-            <rect x="278" y="232" width="34" height="44" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
-            <rect x="286" y="284" width="18" height="24" rx="3" fill="#94a3b8"/>
-            <rect x="272" y="314" width="46" height="8" rx="3" fill="#64748b"/>
-            <circle cx="295" cy="254" r="7" fill="#0284c7" opacity="0.35"/>
-            ${hoverBox(260, 210, 70, 120, 8)}
-          </g>
-
-          <!-- HOTSPOT 3: ANESTHESIA MACHINE, VENTILATOR & WARMING MONITOR -->
-          <g id="s5-hs-anesthesia" class="hotspot" data-hotspot="anesthesia" filter="url(#s5-soft-shadow)">
-            <!-- Anesthesia Workstation Body -->
-            <rect x="350" y="274" width="178" height="310" rx="8" fill="#334155" stroke="#64748b" stroke-width="2"/>
-            <rect x="362" y="420" width="154" height="148" rx="4" fill="#1e293b" stroke="#475569"/>
-            <!-- Drawers & Vaporizers -->
-            <rect x="372" y="432" width="134" height="28" rx="2" fill="#475569"/>
-            <rect x="372" y="468" width="134" height="28" rx="2" fill="#475569"/>
-            <rect x="372" y="504" width="134" height="32" rx="2" fill="#475569"/>
-            <!-- Sevoflurane Yellow Vaporizer & O2 Flowmeters -->
-            <rect x="366" y="352" width="38" height="58" rx="4" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
-            <rect x="412" y="352" width="34" height="58" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
-            <rect x="454" y="350" width="54" height="60" rx="3" fill="#0f172a" stroke="#475569"/>
-            <line x1="468" y1="358" x2="468" y2="404" stroke="#22c55e" stroke-width="3"/>
-            <line x1="482" y1="358" x2="482" y2="404" stroke="#38bdf8" stroke-width="3"/>
-            <line x1="496" y1="358" x2="496" y2="404" stroke="#e2e8f0" stroke-width="3"/>
-            <!-- Upper Multi-Parameter Monitor Screen -->
-            <rect x="356" y="182" width="168" height="122" rx="6" fill="#060c16" stroke="#64748b" stroke-width="3"/>
-            <!-- Live Waveforms (ECG Green, SpO2 Cyan, EtCO2 Amber, Temp 35.1°C) -->
-            <polyline points="366,214 384,214 390,198 396,222 402,214 426,214 432,198 438,222 444,214 468,214" fill="none" stroke="#22c55e" stroke-width="2"/>
-            <text x="480" y="216" fill="#22c55e" font-size="15" font-family="monospace" font-weight="700">72</text>
-            <polyline points="366,242 382,235 398,244 414,235 430,244 446,235 466,243" fill="none" stroke="#38bdf8" stroke-width="2"/>
-            <text x="478" y="246" fill="#38bdf8" font-size="14" font-family="monospace" font-weight="700">99%</text>
-            <text x="368" y="272" fill="#e2e8f0" font-size="11" font-family="monospace">BP 126/74  EtCO2 36</text>
-            <text x="368" y="292" fill="#60a5fa" font-size="11.5" font-family="monospace" font-weight="700">CORE T: 35.1°C · BAIR OFF</text>
-            <!-- IV Pole with Uninfused Cefazolin Bag -->
-            <line x1="548" y1="166" x2="548" y2="565" stroke="#94a3b8" stroke-width="5"/>
-            <path d="M524 186 L572 186" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-            <rect x="524" y="196" width="34" height="58" rx="7" fill="rgba(224,242,254,0.75)" stroke="#94a3b8" stroke-width="1.5"/>
-            <rect x="528" y="214" width="26" height="32" rx="3" fill="rgba(253,224,71,0.45)"/>
-            <rect x="538" y="256" width="8" height="14" rx="2" fill="#ef4444"/>
-            ${hoverBox(342, 174, 236, 418, 10)}
-          </g>
-
-          <!-- HOTSPOT 4: CENTRAL OPERATING TABLE — DRAPED PATIENT (WRONG-SITE / TIME OUT) -->
-          <g id="s5-hs-patient-site" class="hotspot" data-hotspot="patient" filter="url(#s5-soft-shadow)">
-            <!-- Operating Table Pedestal -->
-            <rect x="752" y="556" width="96" height="118" rx="6" fill="url(#s5-steel-dark)"/>
-            <rect x="706" y="664" width="188" height="24" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
-            <!-- Operating Table Frame & Sterile Blue Drape Sheet -->
-            <path d="M558 430 L1054 430 L1076 588 L536 588 Z" fill="url(#s5-drape)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2"/>
-            <!-- Anesthesia Ether Screen Bar & Head Drape -->
-            <path d="M578 352 L578 430 L640 430" fill="none" stroke="#94a3b8" stroke-width="6"/>
-            <path d="M564 366 Q618 354 666 376 L666 462 L560 462 Z" fill="url(#s5-drape-light)"/>
-            <!-- Torso Contour Under Blue Sterile Drapes -->
-            <path d="M640 410 Q738 386 842 406 L842 486 L640 486 Z" fill="#1f618d"/>
-            <!-- Two Draped Lower Extremities: Right Leg (Upper/Far side, Covered) vs Left Leg (Lower/Near side, Prepped Window!) -->
-            <!-- Right Leg (Covered in blue drape, unmarked) -->
-            <rect x="838" y="404" width="204" height="40" rx="16" fill="#194e73" stroke="#0f344f" stroke-width="1.5"/>
-            <!-- Left Leg (Fenestrated Prep Window Exposed — Wrong Side!) -->
-            <rect x="836" y="454" width="212" height="46" rx="18" fill="#236b99" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
-            <!-- Exposed Knee Skin Fenestration on Left Leg -->
-            <ellipse cx="940" cy="477" rx="46" ry="18" fill="#dfb598" stroke="#0c4a6e" stroke-width="3"/>
-            <!-- Orange-tinted CHG-Alcohol Prep Sheen Still Wet -->
-            <ellipse cx="940" cy="477" rx="34" ry="12" fill="rgba(234, 88, 12, 0.28)"/>
-            <ellipse cx="932" cy="473" rx="16" ry="4" fill="rgba(255, 255, 255, 0.32)"/>
-            <!-- Subtle Foot-end Orientation Indicator (L / R on drape edge, realistic surgical drape hem) -->
-            <text x="1032" y="429" fill="rgba(226,232,240,0.65)" font-size="11" font-family="monospace" font-weight="700">R</text>
-            <text x="1032" y="481" fill="rgba(226,232,240,0.85)" font-size="11" font-family="monospace" font-weight="700">L</text>
-            <!-- Subtle Green Time-Out Verification Badge (Appears only AFTER solving m-timeout) -->
-            <g id="s5-timeout-cleared-mark" opacity="0" pointer-events="none">
-              <rect x="876" y="408" width="118" height="28" rx="6" fill="rgba(16, 185, 129, 0.92)" stroke="#ecfdf5" stroke-width="1.5"/>
-              <text x="935" y="426" text-anchor="middle" fill="#022c22" font-size="11.5" font-weight="800">✓ RIGHT SITE OK</text>
-            </g>
-            ${hoverBox(548, 362, 524, 232, 12)}
-          </g>
-
-          <!-- HOTSPOT 5: SKIN PREP & SAP TRAY (RAZOR + PREP SWABS + PURPLE MARKER) -->
-          <g id="s5-hs-preptray" class="hotspot" data-hotspot="preptray" filter="url(#s5-soft-shadow)">
-            <!-- Stainless Steel Rolling Prep Stand -->
-            <rect x="1086" y="476" width="168" height="24" rx="5" fill="url(#s5-steel)" stroke="#475569" stroke-width="1.5"/>
-            <line x1="1102" y1="500" x2="1102" y2="664" stroke="#64748b" stroke-width="6"/>
-            <line x1="1238" y1="500" x2="1238" y2="664" stroke="#64748b" stroke-width="6"/>
-            <rect x="1096" y="576" width="148" height="10" rx="3" fill="#475569"/>
-            <!-- Stainless Tray Rim -->
-            <polygon points="1094,476 1246,476 1236,448 1104,448" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
-            <!-- Disposable Manual Razor Silhouette -->
-            <rect x="1118" y="458" width="44" height="6" rx="2" fill="#38bdf8"/>
-            <rect x="1158" y="453" width="10" height="16" rx="2" fill="#e2e8f0" stroke="#475569"/>
-            <!-- Orange Antiseptic Prep Sponge Sticks -->
-            <line x1="1182" y1="468" x2="1212" y2="454" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="1215" cy="453" r="6" fill="#ea580c"/>
-            <line x1="1194" y1="471" x2="1224" y2="458" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="1227" cy="457" r="6" fill="#ea580c"/>
-            <!-- Purple Surgical Skin Marker -->
-            <rect x="1126" y="468" width="42" height="5" rx="2" fill="#7c3aed"/>
-            ${hoverBox(1078, 434, 186, 170, 8)}
-          </g>
-
-          <!-- HOTSPOT 6: STERILE BACK TABLE (FOREGROUND LEFT — STRIKE-THROUGH) -->
-          <g id="s5-hs-sterile" class="hotspot" data-hotspot="sterile" filter="url(#s5-soft-shadow)">
-            <!-- Blue Sterile Draped Back Table -->
-            <polygon points="116,652 574,652 608,876 82,876" fill="url(#s5-drape)" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="2"/>
-            <polygon points="116,652 574,652 554,606 144,606" fill="url(#s5-drape-light)" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1.5"/>
-            <!-- Stainless Surgical Instruments Row -->
-            <g stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round">
-              <line x1="176" y1="622" x2="256" y2="638"/>
-              <line x1="208" y1="618" x2="288" y2="636"/>
-              <line x1="244" y1="616" x2="320" y2="634"/>
-            </g>
-            <!-- Kidney Basin & Darkened Moisture Strike-Through Patch on Drape -->
-            <ellipse cx="452" cy="628" rx="48" ry="16" fill="url(#s5-steel)" stroke="#475569" stroke-width="2"/>
-            <ellipse cx="452" cy="626" rx="36" ry="10" fill="#64748b"/>
-            <ellipse id="s5-wet-patch" cx="378" cy="638" rx="44" ry="12" fill="rgba(7, 26, 46, 0.62)"/>
-            <ellipse cx="372" cy="637" rx="24" ry="5" fill="rgba(186, 230, 253, 0.2)"/>
-            ${hoverBox(104, 594, 496, 276, 10)}
-          </g>
-
-          <!-- HOTSPOT 7: SURGICAL SPONGE COUNTER BAG STAND (FOREGROUND RIGHT — 9 OF 10) -->
-          <g id="s5-hs-count" class="hotspot" data-hotspot="count" filter="url(#s5-soft-shadow)">
-            <!-- Stainless IV Counter Stand -->
-            <line x1="1420" y1="454" x2="1420" y2="858" stroke="#94a3b8" stroke-width="8"/>
-            <line x1="1334" y1="484" x2="1506" y2="484" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
-            <line x1="1364" y1="858" x2="1476" y2="858" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
-            <!-- Clear 10-Pocket Hanging Sponge Counter Bag -->
-            <rect x="1312" y="492" width="216" height="176" rx="6" fill="rgba(226, 232, 240, 0.14)" stroke="rgba(226, 232, 240, 0.55)" stroke-width="2"/>
-            <!-- Pocket Grid Lines -->
-            <g stroke="rgba(226,232,240,0.3)" stroke-width="1.2">
-              <line x1="1312" y1="580" x2="1528" y2="580"/>
-              <line x1="1355" y1="492" x2="1355" y2="668"/>
-              <line x1="1398" y1="492" x2="1398" y2="668"/>
-              <line x1="1441" y1="492" x2="1441" y2="668"/>
-              <line x1="1484" y1="492" x2="1484" y2="668"/>
-            </g>
-            <!-- Top Row: 5 Radiopaque Gauze Sponges (white + blue thread) -->
-            <g>
-              <rect x="1319" y="504" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1321" y1="536" x2="1347" y2="536" stroke="#2563eb" stroke-width="2"/>
-              <rect x="1362" y="504" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1364" y1="536" x2="1390" y2="536" stroke="#2563eb" stroke-width="2"/>
-              <rect x="1405" y="504" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1407" y1="536" x2="1433" y2="536" stroke="#2563eb" stroke-width="2"/>
-              <rect x="1448" y="504" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1450" y1="536" x2="1476" y2="536" stroke="#2563eb" stroke-width="2"/>
-              <rect x="1491" y="504" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1493" y1="536" x2="1519" y2="536" stroke="#2563eb" stroke-width="2"/>
-            </g>
-            <!-- Bottom Row: 4 Sponges + 10th Pocket Empty! -->
-            <g>
-              <rect x="1319" y="592" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1321" y1="624" x2="1347" y2="624" stroke="#2563eb" stroke-width="2"/>
-              <rect x="1362" y="592" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1364" y1="624" x2="1390" y2="624" stroke="#2563eb" stroke-width="2"/>
-              <rect x="1405" y="592" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1407" y1="624" x2="1433" y2="624" stroke="#2563eb" stroke-width="2"/>
-              <rect x="1448" y="592" width="30" height="64" rx="4" fill="#f1f5f9"/><line x1="1450" y1="624" x2="1476" y2="624" stroke="#2563eb" stroke-width="2"/>
-              <!-- 10th Pocket Filled Automatically After Solving m-count -->
-              <g id="s5-tenth-sponge" opacity="0">
-                <rect x="1491" y="592" width="30" height="64" rx="4" fill="#dcfce7"/><line x1="1493" y1="624" x2="1519" y2="624" stroke="#16a34a" stroke-width="2"/>
-              </g>
-            </g>
-            <!-- Stainless Kick Bucket Beside Stand -->
-            <polygon points="1264,774 1344,774 1334,844 1274,844" fill="url(#s5-steel)" stroke="#475569" stroke-width="2"/>
-            ${hoverBox(1296, 474, 248, 224, 10)}
-          </g>
-
-          <!-- HOTSPOT 8: WALL-MOUNTED OR EMR SCHEDULE, X-RAY & COUNT WHITEBOARD -->
-          <g id="s5-hs-emr" class="hotspot" data-hotspot="emr" filter="url(#s5-soft-shadow)">
-            <!-- Dual Wall Display Frame -->
-            <rect x="1156" y="138" width="386" height="232" rx="8" fill="#0b1320" stroke="#64748b" stroke-width="3"/>
-            <!-- Left Panel: OR Schedule & Patient Consent -->
-            <rect x="1168" y="150" width="212" height="208" rx="4" fill="#0f1c2e" stroke="#1e3a5f"/>
-            <text x="1180" y="172" fill="#38bdf8" font-size="12" font-family="monospace" font-weight="700">OR 7 · SURGICAL EMR</text>
-            <line x1="1180" y1="180" x2="1368" y2="180" stroke="#1e3a5f"/>
-            <text x="1180" y="200" fill="#e2e8f0" font-size="12" font-family="sans-serif" font-weight="700">정민호 (M/58) #26-092411</text>
-            <text x="1180" y="220" fill="#7dd3fc" font-size="11.5" font-family="monospace" font-weight="700">OP: RIGHT TKA (우측)</text>
-            <text x="1180" y="242" fill="#cbd5e1" font-size="10.5" font-family="monospace">SAP: Cefazolin 2g (대기)</text>
-            <text x="1180" y="262" fill="#cbd5e1" font-size="10.5" font-family="monospace">BST: 198 mg/dL (DM)</text>
-            <text x="1180" y="282" fill="#cbd5e1" font-size="10.5" font-family="monospace">GAUZE: 20+10 = 30</text>
-            <text x="1180" y="302" fill="#94a3b8" font-size="10.5" font-family="monospace">COUNT: 29 / 30</text>
-            <rect x="1180" y="318" width="184" height="26" rx="4" fill="#1e293b"/>
-            <text x="1192" y="335" fill="#94a3b8" font-size="10.5" font-family="monospace">TIME OUT: PENDING</text>
-            <!-- Right Panel: Knee Radiograph (Right OA) -->
-            <rect x="1390" y="150" width="140" height="208" rx="4" fill="#05080f" stroke="#334155"/>
-            <text x="1400" y="168" fill="#cbd5e1" font-size="11" font-family="monospace" font-weight="700">R-KNEE AP</text>
-            <!-- Stylized Radiograph Bone Silhouettes -->
-            <path d="M1448 182 L1472 182 L1478 242 Q1460 250 1442 242 Z" fill="rgba(226,232,240,0.45)"/>
-            <path d="M1440 256 Q1460 250 1480 256 L1472 332 L1448 332 Z" fill="rgba(226,232,240,0.42)"/>
-            <ellipse cx="1460" cy="249" rx="18" ry="6" fill="rgba(148,163,184,0.22)"/>
-            ${hoverBox(1148, 130, 402, 248, 10)}
-          </g>
-
-          <!-- Vignette Frame -->
+          <!-- Clean Photorealistic OR 7 Background (Zero visual spoilers) -->
+          <image id="s5-bg-room-hit" href="assets/images/stage5-or7.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
           <rect x="0" y="0" width="1600" height="900" fill="url(#s5-vignette)" pointer-events="none"/>
 
           <!-- Subtle Top-Left Diegetic OR Telemetry Stamp -->
-          <g pointer-events="none" opacity="0.86">
-            <rect x="20" y="18" width="290" height="32" rx="6" fill="rgba(7, 13, 22, 0.72)" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1"/>
+          <g pointer-events="none" opacity="0.84">
+            <rect x="20" y="18" width="292" height="32" rx="6" fill="rgba(7, 13, 22, 0.70)" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1"/>
             <circle cx="36" cy="34" r="4.5" fill="#14b8a6"/>
             <text x="49" y="39" fill="#e2e8f0" font-size="12.5" font-family="monospace" font-weight="700">OR 7 · 09:10 · PRE-INCISION</text>
+          </g>
+
+          <!-- NORMAL CONTEXTUAL OBJECT: OVERHEAD DUAL SURGICAL LED LAMPS -->
+          <g id="s5-hs-orlamp" class="hotspot" data-hotspot="orlamp">
+            ${hoverBox(612, 148, 452, 124, 10)}
+          </g>
+
+          <!-- NORMAL CONTEXTUAL OBJECT: WALL MEDICAL GAS PANEL -->
+          <g id="s5-hs-medgas" class="hotspot" data-hotspot="medgas">
+            ${hoverBox(662, 336, 274, 42, 6)}
+          </g>
+
+          <!-- HOTSPOT 1: ELECTRONIC DOOR SECURITY KEYPAD (FAR LEFT) -->
+          <g id="s5-hs-door-lock" class="hotspot" data-hotspot="door">
+            ${hoverBox(48, 336, 48, 70, 6)}
+            <circle id="s5-door-led" cx="72" cy="350" r="2.1" fill="#ef4444" opacity="0.85"/>
+          </g>
+
+          <!-- HOTSPOT 2: WALL SURGICAL HAND RUB DISPENSER (WHO MOMENT 2) -->
+          <g id="s5-hs-scrub" class="hotspot" data-hotspot="scrub">
+            ${hoverBox(305, 324, 54, 86, 8)}
+          </g>
+
+          <!-- HOTSPOT 3A: ANESTHESIA MACHINE & VITAL SIGNS MONITOR -->
+          <g id="s5-hs-anesthesia" class="hotspot" data-hotspot="anesthesia">
+            ${hoverBox(408, 292, 194, 338, 8)}
+          </g>
+
+          <!-- HOTSPOT 3B: IV POLE WITH HANGING PROPHYLACTIC ANTIBIOTIC BAG -->
+          <g id="s5-hs-ivpole" class="hotspot" data-hotspot="ivpole">
+            ${hoverBox(602, 254, 54, 192, 8)}
+          </g>
+
+          <!-- HOTSPOT 4: CENTRAL OPERATING TABLE — DRAPED PATIENT (WRONG-SITE / TIME OUT) -->
+          <g id="s5-hs-patient-site" class="hotspot" data-hotspot="patient">
+            ${hoverBox(612, 418, 520, 188, 12)}
+            <!-- Subtle Green Time-Out Verification Badge (Appears only AFTER solving m-timeout) -->
+            <g id="s5-timeout-cleared-mark" opacity="0" pointer-events="none">
+              <rect x="822" y="424" width="128" height="28" rx="6" fill="rgba(16, 185, 129, 0.92)" stroke="#ecfdf5" stroke-width="1.5"/>
+              <text x="886" y="442" text-anchor="middle" fill="#022c22" font-size="11.5" font-weight="800">✓ RIGHT SITE OK</text>
+            </g>
+          </g>
+
+          <!-- HOTSPOT 5: ROLLING SKIN PREP TRAY (RAZOR + PREP SWABS + PURPLE MARKER) -->
+          <g id="s5-hs-preptray" class="hotspot" data-hotspot="preptray">
+            ${hoverBox(880, 536, 288, 336, 10)}
+          </g>
+
+          <!-- HOTSPOT 6: STERILE BACK TABLE (FOREGROUND LEFT — STRIKE-THROUGH) -->
+          <g id="s5-hs-sterile" class="hotspot" data-hotspot="sterile">
+            ${hoverBox(8, 600, 638, 292, 12)}
+          </g>
+
+          <!-- HOTSPOT 7: SURGICAL SPONGE COUNTER RACK & KICK BUCKET (FOREGROUND RIGHT) -->
+          <g id="s5-hs-count" class="hotspot" data-hotspot="count">
+            ${hoverBox(1182, 436, 346, 444, 10)}
+          </g>
+
+          <!-- HOTSPOT 8: WALL-MOUNTED KNEE X-RAY & SURGICAL EMR MONITOR (FAR RIGHT) -->
+          <g id="s5-hs-emr" class="hotspot" data-hotspot="emr">
+            ${hoverBox(1222, 214, 336, 222, 8)}
           </g>
         </svg>
       `;
@@ -518,6 +275,7 @@
       }
       if (api.getFlag("anesthesiaChecked")) {
         document.getElementById("s5-hs-anesthesia")?.classList.add("resolved");
+        document.getElementById("s5-hs-ivpole")?.classList.add("resolved");
       }
       if (api.isMissionDone("m-timeout")) {
         document.getElementById("s5-timeout-cleared-mark")?.setAttribute("opacity", "1");
@@ -527,11 +285,9 @@
         document.getElementById("s5-hs-preptray")?.classList.add("resolved");
       }
       if (api.isMissionDone("m-sterile")) {
-        document.getElementById("s5-wet-patch")?.setAttribute("opacity", "0");
         document.getElementById("s5-hs-sterile")?.classList.add("resolved");
       }
       if (api.isMissionDone("m-count")) {
-        document.getElementById("s5-tenth-sponge")?.setAttribute("opacity", "1");
         document.getElementById("s5-hs-count")?.classList.add("resolved");
       }
       if (api.allMissionsDone()) {
@@ -548,9 +304,14 @@
       const bg = svgRoot.querySelector("#s5-bg-room-hit");
       if (bg) {
         bg.addEventListener("click", () => {
-          api.setObservation("중앙수술실 OR 7의 양압 벽면입니다. 수술실 EMR 보드, 마취기 모니터, 수술대 방포 부위, 피부준비 트레이, 멸균 기구 테이블, 거즈 카운터 백, 손소독 스테이션을 클릭해 조사하십시오.");
+          api.setObservation("중앙수술실 OR 7의 양압 벽면입니다. 수술실 EMR·X-ray 화면, 마취기·항생제 수액, 수술대 방포 부위, 피부준비 트레이, 멸균 기구 테이블, 거즈 카운터 백, 손소독 스테이션을 클릭해 조사하십시오.");
         });
       }
+
+      // Normal contextual object: Wall Medical Gas Panel
+      bind("s5-hs-medgas", () => {
+        api.setObservation("벽면 의료가스(O2·N2O·압축공기·벽면 흡인기) 패널을 확인했습니다. 모든 가스 압력과 진공 흡인 라인은 정상 범위입니다.");
+      });
 
       // Normal contextual object: Overhead Surgical LED Lamp
       bind("s5-hs-orlamp", () => {
@@ -569,6 +330,7 @@
       bind("s5-hs-scrub", () => openSurgicalScrubModal(api));
       bind("s5-hs-emr", () => openEmrModal(api));
       bind("s5-hs-anesthesia", () => openAnesthesiaModal(api));
+      bind("s5-hs-ivpole", () => openAnesthesiaModal(api));
       bind("s5-hs-patient-site", () => openTimeoutModal(api, svgRoot));
       bind("s5-hs-preptray", () => openSsiBundleModal(api));
       bind("s5-hs-sterile", () => openSterileFieldModal(api, svgRoot));
@@ -576,22 +338,7 @@
       bind("s5-hs-door-lock", () => openDoorLockModal(api));
 
       // Sync visual states if re-rendered
-      if (api.isMissionDone("m-timeout")) {
-        const mark = svgRoot.querySelector("#s5-timeout-cleared-mark");
-        if (mark) mark.setAttribute("opacity", "1");
-      }
-      if (api.isMissionDone("m-sterile")) {
-        const wet = svgRoot.querySelector("#s5-wet-patch");
-        if (wet) wet.setAttribute("opacity", "0");
-      }
-      if (api.isMissionDone("m-count")) {
-        const tenth = svgRoot.querySelector("#s5-tenth-sponge");
-        if (tenth) tenth.setAttribute("opacity", "1");
-      }
-      if (api.allMissionsDone()) {
-        const led = svgRoot.querySelector("#s5-door-led");
-        if (led) led.setAttribute("fill", "#22c55e");
-      }
+      stage5.syncSceneVisuals(api);
     }
   };
 
@@ -853,6 +600,12 @@
 
       function render() {
         const traySummaryHtml = `
+          <div class="clinical-photo-card">
+            <img src="assets/images/stage5-site-closeup.jpg" alt="수술실 피부준비 트레이 — 일회용 면도날, CHG-알코올 스왑, 보라색 부위 표식 펜" />
+            <div class="clinical-photo-caption">
+              <div><strong>수술 피부준비 트레이 근접 관찰</strong> · 일회용 수동 면도날(Razor), CHG-알코올 소독 스왑, 보라색 부위 표식 펜 &amp; 젖은 피부 소독면</div>
+            </div>
+          </div>
           <div class="clinical-doc" style="margin-bottom:12px;">
             <div class="clinical-doc-header">
               <h4>피부준비 트레이 &amp; 주술기 SSI 위험요인 점검</h4>
@@ -990,10 +743,10 @@
 
       function render() {
         const photoHtml = `
-          <div class="inspection-photo-wrap" style="margin-bottom:12px;">
-            <img src="assets/images/stage5-sterile-closeup.jpg" alt="멸균 기구 테이블 방포 습윤 침투 근접 관찰" class="inspection-photo"/>
-            <div class="inspection-photo-caption">
-              <span><strong>멸균 기구 테이블(Back Table) 근접 관찰</strong> · 청색 부직포 방포 위 생리식염수 습윤 침투(Strike-through)</span>
+          <div class="clinical-photo-card">
+            <img src="assets/images/stage5-sterile-closeup.jpg" alt="멸균 기구 테이블 방포 습윤 침투 근접 관찰" />
+            <div class="clinical-photo-caption">
+              <div><strong>멸균 기구 테이블(Back Table) 근접 관찰</strong> · 청색 부직포 방포 위 생리식염수 습윤 침투(Strike-through)</div>
             </div>
           </div>
           ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 가이드:</strong> 멸균 방포가 젖으면 아래쪽 비멸균면의 균이 모세관 현상으로 올라오는 <strong>습윤 침투(Strike-through)</strong>가 발생해 즉시 오염으로 판정합니다.</div>` : ""}
@@ -1151,10 +904,10 @@
 
       function render() {
         const photoHtml = `
-          <div class="inspection-photo-wrap" style="margin-bottom:12px;">
-            <img src="assets/images/stage5-count-closeup.jpg" alt="수술실 투명 10칸 거즈 카운터 백 — 10번째 칸 비어 있음" class="inspection-photo"/>
-            <div class="inspection-photo-caption">
-              <span><strong>투명 10칸 거즈 카운터 백 근접 관찰</strong> · 파란 방사선 비투과성 실 거즈 9장 확인 / 마지막 1칸 공백 (총 29/30)</span>
+          <div class="clinical-photo-card">
+            <img src="assets/images/stage5-count-closeup.jpg" alt="수술실 투명 10칸 거즈 카운터 백 — 10번째 칸 비어 있음" />
+            <div class="clinical-photo-caption">
+              <div><strong>투명 10칸 거즈 카운터 백 근접 관찰</strong> · 파란 방사선 비투과성 실 거즈 9장 확인 / 마지막 1칸 공백 (총 29/30)</div>
             </div>
           </div>
           ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 가이드:</strong> 거즈가 1장이라도 맞지 않으면 <strong>즉시 봉합을 멈추고 재탐색</strong>하며, 찾지 못하면 <strong>봉합 완료 전 수술실 내 이동식 X-ray</strong>로 잔류 여부를 반드시 확인해야 합니다.</div>` : ""}
