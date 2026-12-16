@@ -36,11 +36,11 @@
     {
       id: "stage4-icu",
       num: "04",
-      title: "중환자실 · Intensive Care Unit",
+      title: "중환자실 · MICU Bed 4",
       difficulty: "★★★★☆",
-      playable: false,
-      summary: "SHEA/IDSA/APIC 2022–2023 3대 기구관련감염 번들(CLABSI·CAUTI·VAP 칫솔질 구강간호/SAT·SBT)과 CRAB/VRE 접촉주의, 알람·라인(ENFit) 안전 검증.",
-      topics: ["CLABSI 번들(MSB)", "CAUTI 번들", "VAP 번들(2022 개정)", "알람·ENFit 라인 안전"]
+      playable: true,
+      summary: "SHEA/IDSA/APIC 2022–2023 3대 기구관련감염 번들(CLABSI·CAUTI·VAP 칫솔질 구강간호/SAT·SBT)과 CRAB 접촉주의, 알람 피로·ENFit 라인 안전 검증.",
+      topics: ["CLABSI 번들(MSB)", "VAP 번들(2022 개정)", "CAUTI 번들", "ENFit·알람·CRAB"]
     },
     {
       id: "stage5-or",

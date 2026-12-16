@@ -225,10 +225,10 @@
         safety: "IPSG 3 고위험의약품(고농도 KCl 원액 분리·Premix·LASA·2인 이중확인) · IPSG 2 응급→ICU I-PASS 5단계 인수인계"
       },
       {
-        stage: "Stage 04 · 중환자실 (ICU)",
-        status: "개발 예정",
-        hai: "SHEA 2022–2023 CLABSI · CAUTI · VAP(30~45°·SAT/SBT·칫솔질 구강간호[CHG 비권장]) 번들 · CRAB/VRE 접촉주의",
-        safety: "알람 피로(Alarm Fatigue) 관리 · 튜브/라인 오연결 방지(ENFit/Luer-lock) · ICU 다약제 이중확인"
+        stage: "Stage 04 · 중환자실 (MICU Bed 4)",
+        status: "플레이 가능",
+        hai: "SHEA 2022–2023 CLABSI(7일 드레싱·MSB·CHG) · VAP(30~45°·칫솔질[CHG 비권장]·SAT/SBT·SSD) · CAUTI(폐쇄배액·조기제거·CA-ASB) · CRAB 접촉주의",
+        safety: "알람 피로(개별 한계치) 관리 · ISO 80369-3 ENFit 튜브 오연결 방지 & 라인 추적 · ICU 다약제 이중확인"
       },
       {
         stage: "Stage 05 · 수술실 (OR)",

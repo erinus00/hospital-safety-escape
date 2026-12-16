@@ -10,7 +10,7 @@
   1. **Stage 1 — 일반 병실 (Ward 702)** ✅ *구현 완료*
   2. **Stage 2 — 외래 진료·처치실 (Clinic 204)** ✅ *구현 완료*
   3. **Stage 3 — 응급실 (ER Bay 3)** ✅ *구현 완료*
-  4. **Stage 4 — 중환자실 (Intensive Care Unit)** ⏳ *예정*
+  4. **Stage 4 — 중환자실 (MICU Bed 4)** ✅ *구현 완료*
   5. **Stage 5 — 수술실 (Operating Room)** ⏳ *예정*
 - **기술 스택**: Zero-Build Vanilla HTML5 / CSS3 / JavaScript + 인터랙티브 SVG 씬 (`index.html` 더블클릭만으로 직장·집 어디서나 즉시 실행)
 
@@ -40,17 +40,20 @@
   - IPSG 3 고위험의약품 안전(고농도 KCl 원액 분리·IV Push 금지·Premix ≤10 mEq/hr·LASA 물리적 분리·Tall Man 표기·2인 독립적 이중확인)
   - 비말→AGP(기관내삽관) 공기주의 수준 PPE 격상(N95·보안경·가운·장갑, 수막구균 24h 항생제 격리) & 응급실→ICU I-PASS 5단계 인수인계
   - 4자리 임상 승인 코드(`1635`) 출입문 단말기 해제 & 번들 체크리스트 기반 디브리핑 (전 문항 NBME 길이 균등화·임상 오답지 원칙 적용)
-- [ ] Stage 1~3 실제 플레이 피드백 반영
-- [ ] Stage 4~5 (중환자실 → 수술실) 순차 구현
+- [x] **Stage 4: 중환자실 (MICU Bed 4)** 전체 플레이 가능 구현 (`js/stages/stage4-icu.js`)
+  - 실사 중환자실 씬(`stage4-icu-bed4.jpg`) 및 3종 임상 클로즈업(`stage4-clabsi-closeup.jpg`, `stage4-cauti-closeup.jpg`, `stage4-lines-closeup.jpg`) 생성, 무스포일러 13개 정밀 핫스팟 매핑 및 인공호흡기·중환자실 사운드스케이프(`audio.js`) 연동
+  - SHEA 2022 CLABSI 번들(WHO Moment 2·7일 드레싱·매일 필요성 검토·Scrub the Hub·MSB/CHG), SHEA 2022 VAP 번들(두부 30~45°·매일 칫솔질[일상 CHG 비권장]·SSD·SAT/SBT), SHEA 2023 CAUTI 번들(방광 아래·바닥 금지·폐쇄배액·조기 제거·CA-ASB 스튜어드십), ISO 80369-3 ENFit·알람 피로·CRAB 접촉주의 구현(탈출 코드 `7328`)
+  - 전 문항 직종별(간호사 vs 의사) 실질 분리·입문 3지선다 축소·NBME 길이 균형 검증(`13문항 중 가장 긴 보기 1`)·라이브 브라우저 콘솔 오류 0건 검증 완료
+- [ ] Stage 5 (수술실 · Operating Room) 설계 및 구현 (최종 스테이지)
 
 ## 3. 결정된 사항
 - 직장·집 PC 및 병원 교육 환경 호환성을 위해 빌드 도구·외부 패키지 없는 순수 웹 정적 구조 채택 (`file://` 및 `http://` 모두 정상 작동).
 - 각 스테이지는 `js/stages/stageN-*.js` 독립 모듈로 관리하며, `window.SafeWardStages`에 등록하는 방식 사용.
 
 ## 4. 다음 할 일 (Next Steps)
-1. 사용자가 `index.html`을 열어 **Stage 3 (ER Bay 3)**를 플레이해 본 뒤 난이도·연출·문항 피드백 수렴
-2. 피드백을 반영해 필요 시 공통 기능 개선(사운드 효과, 스테이지 완료 배지/저장 기능 등)
-3. **Stage 4: 중환자실 (Intensive Care Unit)** (`js/stages/stage4-icu.js`) 구현 (SHEA/IDSA/APIC 2022–2023 CLABSI·CAUTI·VAP[칫솔질 구강간호/CHG 비권장] 번들, CRAB/VRE 접촉주의, 알람 피로 & ENFit/Luer-lock 라인 안전)
+1. 사용자가 **Stage 4 (MICU Bed 4)**를 플레이해 본 뒤 피드백 수렴
+2. 최종 **Stage 5: 수술실 (Operating Room)** (`js/stages/stage5-or.js`) 구현 (IPSG 4 WHO 수술안전 체크리스트 Sign In/Time Out/Sign Out · 수술부위 표식 · SHEA 2023 SSI 예방 번들[절개 전 60분 항생제·클리퍼 제모·알코올 소독·정상체온·혈당] · 멸균영역 오염 판별 · 거즈/기구 계수 불일치 추리)
+3. 전 5단계 완주 통합 엔딩·성적 요약 보드 및 최종 폴리싱
 
 ## 5. 작업 기록
 - **2026-12-11 (1차)**: GitHub 비공개 저장소 초기화, 동기화 가이드(`README.md`), 워크플로우 규칙(`.agents/rules/project-workflow.md`) 생성.
@@ -63,3 +66,4 @@
 - **2026-12-16 (8차)**: **Stage 3: 응급실 (ER Bay 3)** 전체 구현 완료 — 실사 이미지 3종(`stage3-er-bay3.jpg`, `stage3-bloodculture-closeup.jpg`, `stage3-kcl-closeup.jpg`) 생성 및 무스포일러 12개 정밀 핫스팟 매핑, `js/stages/stage3-er.js` 구현(SSC 2021 패혈증 Hour-1·혈액배양 2쌍·균형 정질액 30mL/kg·Norepinephrine MAP≥65·IPSG 3 고농도 KCl/LASA 이중확인·AGP 격리 전환·ICU I-PASS 5단계, 탈출 코드 `1635`, NBME 길이 균등화 100% 적용), `index.html`·`engine.js`·`bundles.js`·`GAME_DESIGN.md` 연동 완료.
 - **2026-12-16 (9차)**: **현장 오디오 사운드스케이프(`js/audio.js`) & 직종·경력 맞춤형 난이도·문항 분기 시스템 구축** — 스테이지별 병원 배경 소음·모니터 비프/알람·환자 기침/불편감 한국어 음성·4음 차임벨 원내 방송·효과음 및 HUD 음소거/볼륨 컨트롤 추가. 시작 화면에서 직종(간호사/의사)·경력(입문/경력/시니어) 선택 시 감점 배율(`0.7×/1.0×/1.4×`)·힌트 제한·입문 가이드가 자동 적용되며, Stage 3 응급실 간호 실무 맞춤 분기 및 Stage 1~3 각 의사 전용 심화 임상 판단 문항 추가 완료.
 - **2026-12-16 (10차)**: **환자 오디오 리얼리즘 개선 & 직종·경력 실질 차별화** — 기계적·발랄하던 환자 TTS를 전면 제거하고 비언어적 생리 효과음(기침·산소마스크 빈호흡·병상 뒤척임) + 화면 환자 자막(`💬 환자`)으로 교체(TTS는 원내 방송 전용). 입문 모드 4지선다→3지선다 자동 축소(`engine.js`), Stage 3 간호사 트랙 전 문항(수액 모니터링·Norepinephrine 말초 혈관외유출·채혈 지연 보고·삽관 보조 PPE·간호 SBAR)과 의사 트랙(결핵 AFB/Xpert 진단 처방·고칼륨혈증 Calcium gluconate·수막염 LP 전 항생제/Dexamethasone·HES/승압제 약리·I-PASS 5단계)의 임상 범위·난이도를 실질적으로 분리 완료.
+- **2026-12-16 (11차)**: **Stage 4: 중환자실 (MICU Bed 4)** 전체 구현 완료 — 실사 이미지 4종(`stage4-icu-bed4.jpg`, `stage4-clabsi-closeup.jpg`, `stage4-cauti-closeup.jpg`, `stage4-lines-closeup.jpg`) 생성 및 무스포일러 13개 핫스팟 매핑, `js/stages/stage4-icu.js` 구현(SHEA 2022–2023 CLABSI·VAP[2022 칫솔질/CHG 비권장]·CAUTI·ENFit·알람 피로·CRAB 접촉주의, 탈출 코드 `7328`), 인공호흡기·ICU 사운드스케이프(`audio.js`), 직종·경력별 문항 분기 및 라이브 브라우저 0-오류·NBME 균형 검증 완료.

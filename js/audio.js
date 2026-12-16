@@ -74,6 +74,24 @@
         "💬 환자 (ER Bay 3): (거친 숨소리 · 오한) \"숨이... 너무 차고... 어지러워요...\"",
         "💬 환자 (ER Bay 3): (가쁜 호흡) \"온몸이 떨리고... 목이 뻣뻣해서 움직이기가 힘들어요...\""
       ]
+    },
+    "stage4-icu": {
+      bpm: 94,
+      spo2Pitch: 705,
+      hasAlarm: false,
+      hasVentilator: true,
+      noiseLevel: 0.065,
+      noiseFreq: 540,
+      patientSoundType: "icu_vent",
+      paLines: [
+        "중환자실 안내 말씀드립니다. 내과계 중환자실 4번 베드 기구관련감염 데일리 번들 감사가 진행 중입니다.",
+        "감염관리실 알림. 중환자실 다제내성균 배양 결과를 확인하신 부서는 즉시 접촉주의를 적용해 주십시오.",
+        "중환자실 안전 안내. 경장영양 튜브 연결 전 전용 규격과 라인 추적을 반드시 확인해 주시기 바랍니다."
+      ],
+      patientCaptions: [
+        "💬 현장 관찰 (MICU Bed 4): (인공호흡기 주기적 호흡음 · 모니터 'ALARMS SILENCED' 경고 점멸)",
+        "💬 현장 관찰 (MICU Bed 4): (환자 RASS -4 깊은 진정 유지 중 · 침상 두부 각도 저하 확인)"
+      ]
     }
   };
 
@@ -186,6 +204,12 @@
     playBurstNoise(0.65, 620, 1.5, 0.11, 0.35);
   }
 
+  function playVentilatorCycle() {
+    // Soft mechanical ICU ventilator pneumatic inhale + exhale valve hiss
+    playBurstNoise(0.75, 580, 1.2, 0.075, 0.0);
+    playBurstNoise(0.95, 920, 1.6, 0.055, 0.85);
+  }
+
   // Korean TTS reserved ONLY for calm overhead Hospital PA Announcements
   function speakPaAnnouncement(text) {
     if (muted || !window.speechSynthesis || !text) return;
@@ -225,6 +249,7 @@
     if (!muted) {
       if (cfg.patientSoundType === "tb_cough") playCoughBurst();
       else if (cfg.patientSoundType === "er_dyspnea") playLaboredBreathing();
+      else if (cfg.patientSoundType === "icu_vent") playVentilatorCycle();
       else playWardRestlessSigh();
     }
 
@@ -313,6 +338,12 @@
         if (Math.random() < 0.45) {
           playTone(1320, 0.08, "square", 0.022, 0.1);
           playTone(1320, 0.08, "square", 0.022, 0.24);
+        }
+      } else if (stageId === "stage4-icu") {
+        // Rhythmic ICU mechanical ventilator cycle + occasional soft infusion pump ping
+        playVentilatorCycle();
+        if (Math.random() < 0.4) {
+          playTone(1046, 0.09, "sine", 0.032, 1.8);
         }
       } else {
         playBurstNoise(0.55, 340, 0.8, 0.035, 0);
