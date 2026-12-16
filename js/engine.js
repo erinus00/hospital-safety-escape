@@ -199,7 +199,7 @@
   }
 
   function applyNoviceChoiceSimplification(container) {
-    if (!getProfileInfo().isNovice() || !container) return;
+    if (!getProfileInfo().isNovice || !container) return;
     container.querySelectorAll(".choice-list").forEach((list) => {
       if (list.dataset.noviceTrimmed === "1") return;
       list.dataset.noviceTrimmed = "1";
