@@ -45,9 +45,9 @@
     {
       id: "stage5-or",
       num: "05",
-      title: "수술실 · Operating Room",
+      title: "수술실 · Operating Room 7",
       difficulty: "★★★★★",
-      playable: false,
+      playable: true,
       summary: "IPSG 4 WHO 수술안전 체크리스트(Sign In/Time Out/Sign Out), SHEA 2023 SSI 예방 번들(항생제 60분·클리퍼 제모·정상체온·혈당), 멸균영역 및 거즈·기구 계수.",
       topics: ["WHO 수술 체크리스트", "SSI 예방 번들", "멸균영역 유지", "거즈·기구 계수"]
     }

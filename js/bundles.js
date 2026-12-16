@@ -231,9 +231,9 @@
         safety: "알람 피로(개별 한계치) 관리 · ISO 80369-3 ENFit 튜브 오연결 방지 & 라인 추적 · ICU 다약제 이중확인"
       },
       {
-        stage: "Stage 05 · 수술실 (OR)",
-        status: "개발 예정",
-        hai: "WHO 2018 / SHEA 2023 SSI 번들(절개 전 60분 항생제·클리퍼 제모·알코올 피부소독·정상체온 ≥36°C·혈당관리) · 멸균영역",
+        stage: "Stage 05 · 수술실 (OR 7)",
+        status: "플레이 가능",
+        hai: "WHO 2018 / SHEA 2023 SSI 번들(절개 전 60분 항생제·클리퍼 제모·알코올 피부소독·정상체온 ≥36°C·혈당관리) · 멸균영역(습윤 침투·이중장갑)",
         safety: "IPSG 4 수술부위 표식 · WHO 수술안전 체크리스트(Sign In/Time Out/Sign Out) · 거즈/바늘/기구 계수(Surgical Count)"
       }
     ]
