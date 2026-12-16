@@ -96,7 +96,13 @@
     missionsDone: {},
     codeDigits: {},
     flags: {},
-    hintsUsed: 0
+    hintsUsed: 0,
+    emergencyTriggered: false,
+    pendingEmergency: false,
+    emergencyTimerHandle: null,
+    activeEmergencyLock: false,
+    resolvedEmergencies: [],
+    seenEmergencyIds: new Set()
   };
 
   function loadSavedProfile() {
@@ -169,6 +175,156 @@
       clearInterval(state.timerHandle);
       state.timerHandle = null;
     }
+    clearEmergencyTimer();
+  }
+
+  function clearEmergencyTimer() {
+    if (state.emergencyTimerHandle) {
+      clearTimeout(state.emergencyTimerHandle);
+      state.emergencyTimerHandle = null;
+    }
+    state.pendingEmergency = false;
+  }
+
+  function isModalOpen() {
+    const ov = $("modal-overlay");
+    return ov && !ov.classList.contains("hidden");
+  }
+
+  function isOnGameScreen() {
+    const scr = $("screen-game");
+    return scr && scr.classList.contains("active");
+  }
+
+  function scheduleRandomEmergency() {
+    clearEmergencyTimer();
+    if (!window.SafeWardEmergencies || state.emergencyTriggered) return;
+    // Random delay between 32s and 64s after stage start (fires right after closing any open modal)
+    const delayMs = (32 + Math.floor(Math.random() * 33)) * 1000;
+    state.emergencyTimerHandle = setTimeout(() => {
+      state.emergencyTimerHandle = null;
+      if (!state.activeStage || !isOnGameScreen() || state.emergencyTriggered) return;
+      if (isModalOpen()) {
+        state.pendingEmergency = true;
+      } else {
+        triggerEmergencyEvent(false);
+      }
+    }, delayMs);
+  }
+
+  function flashEmergencyOverlay() {
+    const el = $("emergency-flash-overlay");
+    if (!el) return;
+    el.classList.remove("hidden");
+    // Restart animation cleanly
+    void el.offsetWidth;
+    setTimeout(() => el.classList.add("hidden"), 1750);
+  }
+
+  function triggerEmergencyEvent(isManualDrill = false) {
+    if (!state.activeStage || !window.SafeWardEmergencies) return;
+    if (state.activeEmergencyLock) return;
+
+    const stage = state.activeStage;
+    const ev = window.SafeWardEmergencies.pickForStage(stage.id, state.seenEmergencyIds);
+    if (!ev) return;
+
+    state.emergencyTriggered = true;
+    state.pendingEmergency = false;
+    state.activeEmergencyLock = true;
+    state.seenEmergencyIds.add(ev.id);
+
+    const isDoc = api.isDoctorTrack();
+    const track = isDoc ? ev.doctor : ev.nurse;
+    let hadWrongAttempt = false;
+    let stabilized = false;
+
+    flashEmergencyOverlay();
+    window.SafeWardAudio?.playEmergencyAlert(ev.paText);
+    showToast(ev.sceneAlertToast, "danger");
+    setObservation(`🚨 [돌발 위급 상황] ${ev.title} — 즉시 올바른 응급 대처 방안을 선택해 상황을 안정화하십시오!`);
+
+    const modalBox = $("modal-box");
+    const closeBtn = $("btn-modal-close");
+    if (modalBox) modalBox.classList.add("emergency-mode");
+    if (closeBtn) closeBtn.classList.add("locked");
+
+    openModal(`🚨 ${ev.codeBadge}`, `${ev.icon} ${ev.title}`, (body) => {
+      const scopeLabel = ev.scope === "stage4-icu"
+        ? "중환자실(ICU) 전용 돌발 상황"
+        : "전 부서 공통 돌발 위급 상황";
+      body.innerHTML = `
+        <div class="emg-meta-strip">
+          <span class="emg-scope-badge">${scopeLabel}${isManualDrill ? " · 수동 훈련" : " · 무작위 발생"}</span>
+          <span>상황을 안정화해야 현장으로 복귀할 수 있습니다</span>
+        </div>
+        ${ev.buildSituationHtml(stage)}
+        ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 응급 가이드:</strong> ${ev.noviceTip}</div>` : ""}
+        <div class="action-section">
+          <h4>${track.questionTitle} ${isDoc ? '<span class="md-track-badge">의사 심화 문항</span>' : ""}</h4>
+          <p>${track.prompt}</p>
+          <div class="choice-list" id="emg-choices">
+            ${track.choices.map((c) => `<button class="choice-btn" data-ans="${c.ans}">${c.text}</button>`).join("")}
+          </div>
+          <div id="emg-feedback" style="margin-top:12px;"></div>
+          <div id="emg-resume-wrap" style="text-align:right; margin-top:12px; display:none;">
+            <button id="btn-emg-resume" class="primary-btn">✓ 위급 상황 안정화 완료 — 현장으로 복귀</button>
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll("#emg-choices .choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (stabilized) return;
+          const fb = body.querySelector("#emg-feedback");
+          if (btn.dataset.ans === "correct") {
+            stabilized = true;
+            state.activeEmergencyLock = false;
+            if (closeBtn) closeBtn.classList.remove("locked");
+            btn.classList.add("correct");
+            body.querySelectorAll("#emg-choices .choice-btn").forEach((b) => (b.disabled = true));
+
+            let bonusNote = "";
+            if (!hadWrongAttempt) {
+              const prev = state.score;
+              state.score = Math.min(100, state.score + 5);
+              renderHUD();
+              bonusNote = state.score > prev
+                ? ` <span style="color:#6ee7b7;">(+${state.score - prev}점 신속 대응 보너스!)</span>`
+                : ` <span style="color:#6ee7b7;">(1차 시도 완벽 안정화!)</span>`;
+            }
+
+            if (!state.resolvedEmergencies.some((r) => r.id === ev.id)) {
+              state.resolvedEmergencies.push(ev);
+            }
+            window.SafeWardAudio?.playSfx("correct");
+            api.addClue(
+              `clue-${ev.id}`,
+              `🚨 돌발 위급 대응 완료: ${ev.codeBadge}`,
+              `${track.questionTitle} — 1차 응급 프로토콜로 현장 안정화 완료.`
+            );
+
+            fb.innerHTML = `
+              <div class="feedback-box safe">
+                ${track.correctFeedback}${bonusNote}
+              </div>
+            `;
+            const resumeWrap = body.querySelector("#emg-resume-wrap");
+            if (resumeWrap) resumeWrap.style.display = "block";
+            body.querySelector("#btn-emg-resume")?.addEventListener("click", () => {
+              closeModal(true);
+              setObservation(`✓ 돌발 위급 상황(${ev.codeBadge})을 성공적으로 안정화했습니다. 원래 임상 감사를 이어서 진행하십시오.`);
+              showToast(`✓ ${ev.codeBadge} 안정화 완료! 원래 미션을 계속 진행하십시오.`, "safe");
+            });
+          } else {
+            hadWrongAttempt = true;
+            btn.classList.add("wrong");
+            api.penalize(15, `돌발 위급 상황(${ev.codeBadge}) 대처 오류`);
+            fb.innerHTML = `<div class="feedback-box danger">${track.wrongFeedback}</div>`;
+          }
+        });
+      });
+    });
   }
 
   function startTimer() {
@@ -225,8 +381,25 @@
     $("modal-overlay").classList.remove("hidden");
   }
 
-  function closeModal() {
+  function closeModal(force) {
+    if (state.activeEmergencyLock && force !== true) {
+      showToast("⚠️ 돌발 위급 상황을 먼저 안정화해야 창을 닫을 수 있습니다!", "danger");
+      window.SafeWardAudio?.playSfx("error");
+      return;
+    }
+    state.activeEmergencyLock = false;
+    $("modal-box")?.classList.remove("emergency-mode");
+    $("btn-modal-close")?.classList.remove("locked");
     $("modal-overlay").classList.add("hidden");
+
+    if (state.pendingEmergency && state.activeStage && isOnGameScreen() && !state.emergencyTriggered) {
+      state.pendingEmergency = false;
+      setTimeout(() => {
+        if (state.activeStage && isOnGameScreen() && !isModalOpen() && !state.emergencyTriggered) {
+          triggerEmergencyEvent(false);
+        }
+      }, 1100);
+    }
   }
 
   // Stage API exposed to individual stage modules
@@ -293,7 +466,7 @@
       stopTimer();
       window.SafeWardAudio?.stopStageAmbience();
       window.SafeWardAudio?.playSfx("unlock");
-      closeModal();
+      closeModal(true);
       renderDebrief();
       showScreen("screen-debrief");
     }
@@ -409,6 +582,25 @@
     stage.debriefCards.forEach((card) => {
       const el = document.createElement("article");
       el.className = "debrief-card";
+      const bundleListHtml = Array.isArray(card.bundleItems) && card.bundleItems.length > 0
+        ? `<ul class="dc-bundle-list">${card.bundleItems.map((item) => `<li>${item}</li>`).join("")}</ul>`
+        : "";
+      el.innerHTML = `
+        <span class="dc-tag">${card.tag}</span>
+        <h3>${card.title}</h3>
+        <p>${card.body}</p>
+        ${bundleListHtml}
+        <div class="dc-ref">근거 지침: ${card.reference}</div>
+      `;
+      cardsWrap.appendChild(el);
+    });
+
+    // Append any resolved Random Emergency Interrupt debriefing cards
+    state.resolvedEmergencies.forEach((ev) => {
+      if (!ev.debriefCard) return;
+      const card = ev.debriefCard;
+      const el = document.createElement("article");
+      el.className = "debrief-card emergency-card";
       const bundleListHtml = Array.isArray(card.bundleItems) && card.bundleItems.length > 0
         ? `<ul class="dc-bundle-list">${card.bundleItems.map((item) => `<li>${item}</li>`).join("")}</ul>`
         : "";
@@ -580,6 +772,11 @@
     state.missionsDone = {};
     state.codeDigits = {};
     state.hintsUsed = 0;
+    state.emergencyTriggered = false;
+    state.pendingEmergency = false;
+    state.activeEmergencyLock = false;
+    state.resolvedEmergencies = [];
+    clearEmergencyTimer();
     state.flags = stageModule.initialFlags
       ? JSON.parse(JSON.stringify(stageModule.initialFlags))
       : {};
@@ -593,6 +790,7 @@
     setObservation(stageModule.initialObservation);
     showScreen("screen-game");
     startTimer();
+    scheduleRandomEmergency();
     window.SafeWardAudio?.startStageAmbience(stageId);
     showIntroBriefing();
   }
@@ -678,8 +876,13 @@
     $("btn-back-menu").addEventListener("click", () => {
       stopTimer();
       window.SafeWardAudio?.stopStageAmbience();
-      closeModal();
+      closeModal(true);
       showScreen("screen-menu");
+    });
+    $("btn-emergency-drill")?.addEventListener("click", () => {
+      if (state.activeStage && isOnGameScreen()) {
+        triggerEmergencyEvent(true);
+      }
     });
     $("btn-hint").addEventListener("click", showNextHint);
     $("btn-intro-brief").addEventListener("click", showIntroBriefing);

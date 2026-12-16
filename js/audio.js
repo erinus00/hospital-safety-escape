@@ -431,8 +431,33 @@
       case "patient":
         triggerPatientDiscomfort(activeStageId);
         break;
+      case "emergency":
+        playEmergencyKlaxon();
+        break;
       default:
         break;
+    }
+  }
+
+  function playEmergencyKlaxon() {
+    if (muted) return;
+    ensureContext();
+    // Urgent triple-pulse hospital Code Red / Code Blue alert
+    [0.0, 0.34, 0.68].forEach((offset) => {
+      playTone(920, 0.14, "sawtooth", 0.085, offset);
+      playTone(660, 0.15, "sawtooth", 0.085, offset + 0.15);
+    });
+  }
+
+  function playEmergencyAlert(paText) {
+    if (muted) return;
+    playEmergencyKlaxon();
+    if (paText) {
+      setTimeout(() => {
+        if (!muted && activeStageId) {
+          speakPaAnnouncement(paText);
+        }
+      }, 1050);
     }
   }
 
@@ -440,6 +465,7 @@
     startStageAmbience,
     stopStageAmbience,
     playSfx,
+    playEmergencyAlert,
     triggerPaBroadcast,
     triggerPatientDiscomfort,
     setCaptionCallback(fn) {

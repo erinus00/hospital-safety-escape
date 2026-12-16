@@ -142,6 +142,7 @@
             <button id="btn-audio-toggle" class="hud-btn ghost audio-btn" type="button">🔊 소리</button>
             <input id="audio-volume-slider" class="volume-slider" type="range" min="0" max="100" value="55" aria-label="볼륨 조절" />
           </div>
+          <button id="btn-emergency-drill" class="hud-btn danger-outline" title="랜덤 돌발 위급 상황 즉시 훈련 (플레이 중에도 무작위 발생)">🚨 돌발 상황</button>
           <button id="btn-bundles" class="hud-btn ghost" title="의료관련감염 및 환자안전 번들 지침 열람">번들 지침</button>
           <button id="btn-hint" class="hud-btn accent-outline">힌트</button>
           <button id="btn-intro-brief" class="hud-btn ghost">브리핑</button>
@@ -248,6 +249,9 @@
       </div>
     </section>
 
+    <!-- ================= EMERGENCY FLASH OVERLAY ================= -->
+    <div id="emergency-flash-overlay" class="emergency-flash-overlay hidden" aria-hidden="true"></div>
+
     <!-- ================= INSPECTION MODAL ================= -->
     <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
       <div id="modal-box" class="modal-box">
@@ -266,6 +270,7 @@
   <!-- Stage registry & engine (works cleanly on file:// and http:// without bundler) -->
   <script defer src="js/audio.js"></script>
   <script defer src="js/bundles.js"></script>
+  <script defer src="js/emergencies.js"></script>
   <script defer src="js/stages/stage1-ward.js"></script>
   <script defer src="js/stages/stage2-outpatient.js"></script>
   <script defer src="js/stages/stage3-er.js"></script>
