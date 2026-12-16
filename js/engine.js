@@ -53,8 +53,41 @@
     }
   ];
 
+  const ROLE_META = {
+    nurse: { label: "간호사 · 간호학생", short: "간호사" },
+    doctor: { label: "의사 · 의과대학생", short: "의사" }
+  };
+
+  const LEVEL_META = {
+    novice: {
+      label: "학생 · 신규 (입문)",
+      short: "입문",
+      penaltyScale: 0.7,
+      maxHints: 99,
+      desc: "감점 30% 완화 · 입문 임상 가이드 제공 · 힌트 무제한"
+    },
+    intermediate: {
+      label: "실무 경력 (표준)",
+      short: "경력",
+      penaltyScale: 1.0,
+      maxHints: 99,
+      desc: "표준 감점(100%) · 표준 임상 난이도"
+    },
+    expert: {
+      label: "시니어 · 전문가 (고난도)",
+      short: "고난도",
+      penaltyScale: 1.4,
+      maxHints: 2,
+      desc: "감점 강화(140%) · 힌트 최대 2회 제한 · 엄격 감사 모드"
+    }
+  };
+
   const state = {
     activeStage: null,
+    profile: {
+      role: "nurse",
+      level: "novice"
+    },
     score: 100,
     elapsedSec: 0,
     timerHandle: null,
@@ -63,8 +96,59 @@
     missionsDone: {},
     codeDigits: {},
     flags: {},
-    hintIndex: 0
+    hintsUsed: 0
   };
+
+  function loadSavedProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("safeward_profile") || "null");
+      if (saved && ROLE_META[saved.role] && LEVEL_META[saved.level]) {
+        state.profile = { role: saved.role, level: saved.level };
+      }
+    } catch (_) {}
+  }
+
+  function saveProfile() {
+    try {
+      localStorage.setItem("safeward_profile", JSON.stringify(state.profile));
+    } catch (_) {}
+  }
+
+  function getProfileInfo() {
+    const r = ROLE_META[state.profile.role] || ROLE_META.nurse;
+    const l = LEVEL_META[state.profile.level] || LEVEL_META.novice;
+    return {
+      role: state.profile.role,
+      level: state.profile.level,
+      roleLabel: r.label,
+      roleShort: r.short,
+      levelLabel: l.label,
+      levelShort: l.short,
+      penaltyScale: l.penaltyScale,
+      maxHints: l.maxHints,
+      isDoctor: state.profile.role === "doctor",
+      isNurse: state.profile.role === "nurse",
+      isNovice: state.profile.level === "novice",
+      isExpert: state.profile.level === "expert"
+    };
+  }
+
+  function renderProfileSelector() {
+    const p = getProfileInfo();
+    document.querySelectorAll("#role-selector .seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.role === p.role);
+    });
+    document.querySelectorAll("#level-selector .seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.level === p.level);
+    });
+    const strip = $("profile-summary-strip");
+    if (strip) {
+      const trackDesc = p.isDoctor
+        ? "공통 감염관리·환자안전 + <strong>의사 전용 심화 임상·처방 판단 문항 추가</strong>"
+        : "<strong>간호 실무·무균술·이중확인·모니터링 중심 문항</strong>으로 최적화";
+      strip.innerHTML = `선택된 트랙: <strong>${p.roleShort} · ${p.levelShort}</strong> — ${trackDesc} · ${LEVEL_META[p.level].desc}`;
+    }
+  }
 
   // DOM helpers
   const $ = (id) => document.getElementById(id);
@@ -130,6 +214,13 @@
   // Stage API exposed to individual stage modules
   const api = {
     getState: () => state,
+    getProfile: getProfileInfo,
+    isDoctorTrack: () => state.profile.role === "doctor",
+    isNurseTrack: () => state.profile.role === "nurse",
+    isNovice: () => state.profile.level === "novice",
+    playSfx(name) {
+      window.SafeWardAudio?.playSfx(name);
+    },
     setFlag(key, value) {
       state.flags[key] = value;
       renderHUD();
@@ -146,10 +237,13 @@
       renderSidebar();
       return true;
     },
-    penalize(points, reason) {
+    penalize(basePoints, reason) {
+      const p = getProfileInfo();
+      const points = Math.max(1, Math.round(basePoints * p.penaltyScale));
       state.score = Math.max(0, state.score - points);
       state.violations.push(`${formatTime(state.elapsedSec)} · ${reason} (-${points}점)`);
       renderHUD();
+      window.SafeWardAudio?.playSfx("error");
       showToast(`⚠️ 프로토콜 위반 (-${points}점): ${reason}`, "danger");
     },
     completeMission(missionId, digitSlotIndex, digitValue, toastMsg) {
@@ -163,6 +257,7 @@
       if (state.activeStage && state.activeStage.syncSceneVisuals) {
         state.activeStage.syncSceneVisuals(api);
       }
+      window.SafeWardAudio?.playSfx("correct");
       if (toastMsg) showToast(toastMsg, "safe");
     },
     isMissionDone(missionId) {
@@ -178,6 +273,8 @@
     closeModal,
     triggerVictory() {
       stopTimer();
+      window.SafeWardAudio?.stopStageAmbience();
+      window.SafeWardAudio?.playSfx("unlock");
       closeModal();
       renderDebrief();
       showScreen("screen-debrief");
@@ -186,8 +283,11 @@
 
   function renderHUD() {
     if (!state.activeStage) return;
+    const p = getProfileInfo();
     $("hud-stage-code").textContent = state.activeStage.code;
     $("hud-stage-title").textContent = state.activeStage.title;
+    const pPill = $("hud-profile-pill");
+    if (pPill) pPill.textContent = `${p.roleShort} · ${p.levelShort}`;
 
     $("hud-score-value").textContent = state.score;
     const bar = $("hud-score-bar");
@@ -267,9 +367,14 @@
 
   function renderDebrief() {
     const stage = state.activeStage;
+    const p = getProfileInfo();
     $("debrief-title").textContent = `${stage.code} — ${stage.title} 탈출 완료`;
     $("debrief-subtitle").textContent = stage.debriefSubtitle;
     $("btn-replay-stage").textContent = `${stage.code} 다시 도전`;
+    const pTag = $("debrief-profile-tag");
+    if (pTag) {
+      pTag.textContent = `응시 트랙: ${p.roleLabel} · ${p.levelLabel}`;
+    }
 
     let grade = "C";
     if (state.score >= 95 && state.violations.length === 0) grade = "S";
@@ -416,10 +521,27 @@
   function showNextHint() {
     const stage = state.activeStage;
     if (!stage || !stage.getHint) return;
+    const p = getProfileInfo();
+    if (state.hintsUsed >= p.maxHints) {
+      openModal("EXPERT AUDIT MODE", "힌트 횟수 초과 (시니어·전문가 모드)", (body) => {
+        body.innerHTML = `
+          <div class="feedback-box danger">
+            <strong>시니어·전문가(고난도) 모드</strong>에서는 스테이지당 힌트가 최대 <strong>${p.maxHints}회</strong>로 제한됩니다. 확보한 임상 단서와 번들 지침 도감을 활용해 직접 추리해 보십시오!
+          </div>
+          <div style="text-align:right;">
+            <button id="btn-close-hint" class="primary-btn">확인</button>
+          </div>
+        `;
+        body.querySelector("#btn-close-hint").addEventListener("click", closeModal);
+      });
+      return;
+    }
+    state.hintsUsed += 1;
     const hint = stage.getHint(api);
+    const remainNote = p.maxHints < 50 ? `<div style="margin-top:8px; font-size:12px; color:#94a3b8;">남은 힌트: ${p.maxHints - state.hintsUsed}회 / ${p.maxHints}회</div>` : "";
     openModal("CLINICAL SUPERVISOR HINT", "임상 지도교수 힌트", (body) => {
       body.innerHTML = `
-        <div class="feedback-box info">${hint}</div>
+        <div class="feedback-box info">${hint}${remainNote}</div>
         <div style="text-align:right;">
           <button id="btn-close-hint" class="primary-btn">확인</button>
         </div>
@@ -439,6 +561,7 @@
     state.clues = [];
     state.missionsDone = {};
     state.codeDigits = {};
+    state.hintsUsed = 0;
     state.flags = stageModule.initialFlags
       ? JSON.parse(JSON.stringify(stageModule.initialFlags))
       : {};
@@ -452,6 +575,7 @@
     setObservation(stageModule.initialObservation);
     showScreen("screen-game");
     startTimer();
+    window.SafeWardAudio?.startStageAmbience(stageId);
     showIntroBriefing();
   }
 
@@ -489,9 +613,43 @@
     });
   }
 
+  function syncAudioControls() {
+    const btn = $("btn-audio-toggle");
+    const slider = $("audio-volume-slider");
+    if (!btn || !window.SafeWardAudio) return;
+    const isMuted = window.SafeWardAudio.isMuted();
+    btn.textContent = isMuted ? "🔇 음소거" : "🔊 소리";
+    if (slider) slider.value = Math.round(window.SafeWardAudio.getVolume() * 100);
+  }
+
   function bindGlobalEvents() {
+    document.querySelectorAll("#role-selector .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.profile.role = btn.dataset.role;
+        saveProfile();
+        renderProfileSelector();
+        window.SafeWardAudio?.playSfx("click");
+      });
+    });
+    document.querySelectorAll("#level-selector .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.profile.level = btn.dataset.level;
+        saveProfile();
+        renderProfileSelector();
+        window.SafeWardAudio?.playSfx("click");
+      });
+    });
+    $("btn-audio-toggle")?.addEventListener("click", () => {
+      window.SafeWardAudio?.toggleMute();
+      syncAudioControls();
+    });
+    $("audio-volume-slider")?.addEventListener("input", (e) => {
+      window.SafeWardAudio?.setVolume(Number(e.target.value) / 100);
+      syncAudioControls();
+    });
     $("btn-back-menu").addEventListener("click", () => {
       stopTimer();
+      window.SafeWardAudio?.stopStageAmbience();
       closeModal();
       showScreen("screen-menu");
     });
@@ -511,12 +669,16 @@
       if (state.activeStage) startStage(state.activeStage.id);
     });
     $("btn-debrief-menu").addEventListener("click", () => {
+      window.SafeWardAudio?.stopStageAmbience();
       showScreen("screen-menu");
     });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    loadSavedProfile();
+    renderProfileSelector();
     renderMenu();
+    syncAudioControls();
     bindGlobalEvents();
   });
 })();

@@ -344,6 +344,7 @@
   }
 
   function handleAbhr(api) {
+    api.playSfx("abhr");
     api.setFlag("handHygieneDone", true);
     api.setObservation("알코올 기반 손소독제(ABHR)로 20~30초간 손위생(WHO Moment 2)을 완료했습니다. 이제 주사 트레이 등 무균 처치 구역을 안전하게 점검할 수 있습니다.");
     api.showToast("✓ WHO 손위생 완료 (ABHR 20~30초) — 무균 처치 구역 접근 준비 완료.", "safe");
@@ -407,6 +408,7 @@
   }
 
   function openPatientModal(api) {
+    api.playSfx("patient");
     api.setFlag("patientChecked", true);
     api.setObservation("204호 의자에 앉아 있는 환자를 문진했습니다: 박정훈(M/54, #25-114208). 3주 이상 기침·객혈이 있는데 마스크 없이 휴지만 대고 기침 중입니다!");
     api.addClue(
@@ -822,6 +824,7 @@
         return;
       }
 
+      const isDoc = api.isDoctorTrack();
       let step = api.getFlag("phoneStep1Done") ? 2 : 1;
 
       function render() {
@@ -878,9 +881,9 @@
         if (step === 2) {
           body.innerHTML = `
             ${callDoc}
-            <div class="feedback-box safe">✓ Step 1/2 완료: Write-down &amp; Read-back('Regular Insulin 10 Units') · 2인 이중확인 · 전산 서명 절차 확인</div>
+            <div class="feedback-box safe">✓ Step 1/${isDoc ? "3" : "2"} 완료: Write-down &amp; Read-back('Regular Insulin 10 Units') · 2인 이중확인 · 전산 서명 절차 확인</div>
             <div class="action-section">
-              <h4>Step 2/2 · 응급실 음압격리구역 구조화 SBAR(4단계) 인계</h4>
+              <h4>Step 2/${isDoc ? "3" : "2"} · 응급실 음압격리구역 구조화 SBAR(4단계) 인계</h4>
               <p>박정훈 환자를 응급실 음압격리구역으로 이송하며 인계할 때, SBAR 4단계(Situation-Background-Assessment-Recommendation) 원칙에 가장 부합하는 보고는?</p>
               <div class="choice-list" id="s2-ph2-choices">
                 <button class="choice-btn" data-ans="correct">1. "[S] 외래 204호 박정훈(#25-114208) 결핵 의심·고칼륨혈증(K+ 6.4)으로 음압구역 이송합니다. [B] 54세 CKD 3기, CXR 우상엽 공동 병변, 미라벨 검체는 폐기했습니다. [A] 공기전파·부정맥 고위험입니다. [R] 음압격리·수술용 마스크 유지, Read-back 완료된 Regular Insulin 10 Units+50% DW 투여 및 2지표 재채혈·제2급 신고 연계 부탁드립니다."</button>
@@ -893,6 +896,11 @@
           body.querySelectorAll("#s2-ph2-choices .choice-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
               if (btn.dataset.ans === "correct") {
+                if (isDoc) {
+                  step = 3;
+                  render();
+                  return;
+                }
                 btn.classList.add("correct");
                 body.querySelectorAll("#s2-ph2-choices .choice-btn").forEach((b) => (b.disabled = true));
                 body.querySelector("#s2-ph2-fb").innerHTML = `
@@ -914,6 +922,53 @@
                 body.querySelector("#s2-ph2-fb").innerHTML = `
                   <div class="feedback-box danger">
                     환자 2지표(성명+MRN), 공기주의 격리 여부, Critical Value 수치 및 구체적 권고(R)가 빠진 인계는 부서 이동 중 치명적 격리 누락과 치료 지연으로 이어집니다.
+                  </div>
+                `;
+              }
+            });
+          });
+          return;
+        }
+
+        if (step === 3) {
+          body.innerHTML = `
+            ${callDoc}
+            <div class="feedback-box safe">✓ Step 2/3 완료: 응급실 음압격리구역 SBAR 4단계 인계 완료</div>
+            <div class="action-section">
+              <h4>Step 3/3 · 중증 고칼륨혈증 응급 약물 기전 <span class="md-track-badge">의사 심화 문항</span></h4>
+              <p>박정훈 환자(K+ 6.4 mEq/L, CKD 3기)의 12유도 심전도에서 뾰족한 T파(Peaked T)와 QRS 연장이 관찰됩니다. 치명적 심정지를 막기 위해 가장 먼저 투여할 1차 약제와 기전은?</p>
+              <div class="choice-list" id="s2-md-choices">
+                <button class="choice-btn" data-ans="wrong1">1. 경구 양이온교환수지(Sodium polystyrene sulfonate)를 즉시 투여해 위장관 칼륨 배설을 5분 이내에 유도한다.</button>
+                <button class="choice-btn" data-ans="wrong2">2. Furosemide 40 mg IV를 단독 정주해 신장 칼륨 배설을 촉진하며, 칼슘 제제는 혈청 칼륨을 낮추지 않으므로 보류한다.</button>
+                <button class="choice-btn" data-ans="correct">3. 10% Calcium gluconate를 즉시 정주해 심근 세포막 전위를 안정화하고, 인슐린·포도당으로 세포 내 이동을 병행한다.</button>
+              </div>
+              <div id="s2-md-fb" style="margin-top:10px;"></div>
+            </div>
+          `;
+          body.querySelectorAll("#s2-md-choices .choice-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (btn.dataset.ans === "correct") {
+                btn.classList.add("correct");
+                body.querySelectorAll("#s2-md-choices .choice-btn").forEach((b) => (b.disabled = true));
+                body.querySelector("#s2-md-fb").innerHTML = `
+                  <div class="feedback-box safe">
+                    <strong>정확한 응급 내과 판단입니다!</strong><br/>
+                    • 심전도 변화가 동반된 고칼륨혈증에서는 <strong>10% Calcium gluconate IV</strong>가 1~3분 내 심근 세포막 흥분성을 안정화시키는 최우선 1차 약제이며, 이어서 Insulin+Dextrose로 세포 내 이동을 유도합니다.<br/>
+                    • 구조화 임상 의사소통 도구 <strong>SBAR 4단계</strong>에서 네 번째 승인 코드 숫자 <strong>[ 4 ]</strong>가 도출되었습니다!
+                  </div>
+                `;
+                api.completeMission(
+                  "m-readback",
+                  3,
+                  "4",
+                  "✓ 미션 완료 [IPSG 2 Read-back · 고칼륨혈증 심화] — 승인 코드 4th 자리 '4' 확보!"
+                );
+              } else {
+                btn.classList.add("wrong");
+                api.penalize(15, "고칼륨혈증 심전도 변화 시 1차 심근안정제(Calcium gluconate) 선택 오류");
+                body.querySelector("#s2-md-fb").innerHTML = `
+                  <div class="feedback-box danger">
+                    경구 교환수지나 이뇨제는 효과가 늦어 심전도 변화가 있는 응급 고칼륨혈증의 1차 심정지 예방 약제가 될 수 없습니다. 즉각적인 심근막 안정화(IV Calcium gluconate)가 최우선입니다.
                   </div>
                 `;
               }
@@ -975,6 +1030,7 @@
 
         body.querySelectorAll(".key-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
+            api.playSfx("keypad");
             const k = btn.dataset.key;
             const fb = body.querySelector("#s2-door-feedback");
             if (k === "CLR") {

@@ -24,6 +24,31 @@
           </p>
         </header>
 
+        <!-- Role & Experience Profile Selector -->
+        <section class="profile-setup-bar" aria-label="직종 및 경력 선택">
+          <div class="profile-controls-row">
+            <div class="profile-field">
+              <span class="profile-field-label">1. 직종 선택 (문항 구성 조정)</span>
+              <div class="seg-group" id="role-selector">
+                <button type="button" class="seg-btn active" data-role="nurse">💉 간호사 · 간호학생</button>
+                <button type="button" class="seg-btn" data-role="doctor">🩺 의사 · 의과대학생 (+심화 임상문항)</button>
+              </div>
+            </div>
+
+            <div class="profile-field">
+              <span class="profile-field-label">2. 경력 · 숙련도 선택 (난이도 조정)</span>
+              <div class="seg-group" id="level-selector">
+                <button type="button" class="seg-btn active" data-level="novice">학생 · 신규 (입문)</button>
+                <button type="button" class="seg-btn" data-level="intermediate">실무 경력 (표준)</button>
+                <button type="button" class="seg-btn" data-level="expert">시니어 · 전문가 (고난도)</button>
+              </div>
+            </div>
+          </div>
+          <div id="profile-summary-strip" class="profile-summary-strip">
+            선택된 트랙: <strong>간호사 · 학생/신규</strong> — 간호 실무·감염관리 중심 문항 · 감점 30% 완화 · 입문 임상 가이드 제공
+          </div>
+        </section>
+
         <div class="menu-grid">
           <div class="stages-panel">
             <div class="panel-heading">
@@ -87,6 +112,7 @@
           <div class="stage-indicator">
             <span id="hud-stage-code" class="stage-code">STAGE 01</span>
             <span id="hud-stage-title" class="stage-name">일반 병실 · Ward 702</span>
+            <span id="hud-profile-pill" class="profile-hud-pill">간호사 · 입문</span>
           </div>
         </div>
 
@@ -112,6 +138,10 @@
 
         <div class="hud-right">
           <div id="hud-status-pills" class="status-pills"></div>
+          <div class="hud-audio-wrap" title="현장 사운드·모니터음·원내 방송 조절">
+            <button id="btn-audio-toggle" class="hud-btn ghost audio-btn" type="button">🔊 소리</button>
+            <input id="audio-volume-slider" class="volume-slider" type="range" min="0" max="100" value="55" aria-label="볼륨 조절" />
+          </div>
           <button id="btn-bundles" class="hud-btn ghost" title="의료관련감염 및 환자안전 번들 지침 열람">번들 지침</button>
           <button id="btn-hint" class="hud-btn accent-outline">힌트</button>
           <button id="btn-intro-brief" class="hud-btn ghost">브리핑</button>
@@ -177,6 +207,7 @@
         <header class="debrief-header">
           <div class="debrief-badge">SIMULATION CLEARED · AUDIT PASSED</div>
           <h1 id="debrief-title">STAGE 01 — 일반 병실(Ward 702) 탈출 완료</h1>
+          <div id="debrief-profile-tag" class="debrief-profile-tag"></div>
           <p id="debrief-subtitle" class="debrief-subtitle"></p>
         </header>
 
@@ -233,6 +264,7 @@
   </div>
 
   <!-- Stage registry & engine (works cleanly on file:// and http:// without bundler) -->
+  <script defer src="js/audio.js"></script>
   <script defer src="js/bundles.js"></script>
   <script defer src="js/stages/stage1-ward.js"></script>
   <script defer src="js/stages/stage2-outpatient.js"></script>

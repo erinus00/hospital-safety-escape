@@ -343,6 +343,7 @@
   /* =================== INTERACTION HANDLERS =================== */
 
   function handleAbhr(api) {
+    api.playSfx("abhr");
     api.setFlag("handHygieneDone", true);
     api.setObservation("알코올 기반 손소독제(ABHR)로 20~30초간 손위생(WHO Moment 2)을 완료했습니다. 이제 채혈 트레이와 무균 처치 구역을 안전하게 점검할 수 있습니다.");
     api.showToast("✓ WHO 손위생 완료 (ABHR 20~30초) — 무균 채혈·처치 준비 완료.", "safe");
@@ -379,6 +380,7 @@
   }
 
   function openPatientModal(api) {
+    api.playSfx("patient");
     api.setFlag("patientChecked", true);
     api.setObservation("이서연 환자(F/71, #26-041892, 60kg)를 직접 진찰했습니다. 의식 혼미(GCS 13), 사지 얼룩반점(mottling), 경부강직 및 호흡곤란 악화 소견이 보입니다.");
     api.addClue(
@@ -490,6 +492,7 @@
       }
 
       const hhDone = api.getFlag("handHygieneDone");
+      const isDoc = api.isDoctorTrack();
       let step = !hhDone ? 0 : api.getFlag("bcStep1Done") ? 2 : 1;
 
       function render() {
@@ -573,9 +576,9 @@
         if (step === 2) {
           body.innerHTML = `
             ${photoHtml}
-            <div class="feedback-box safe">✓ Step 1/2 완료: 2% CHG-알코올 건조 · 배양병 마개 소독 · 2부위 정맥 천자 최소 2쌍 채취 확인</div>
+            <div class="feedback-box safe">✓ Step 1/${isDoc ? "3" : "2"} 완료: 2% CHG-알코올 건조 · 배양병 마개 소독 · 2부위 정맥 천자 최소 2쌍 채취 확인</div>
             <div class="action-section">
-              <h4>Step 2/2 · SSC 2021 패혈증 Hour-1 — 혈액배양과 광범위 항생제 투여 타이밍</h4>
+              <h4>Step 2/${isDoc ? "3" : "2"} · SSC 2021 패혈증 Hour-1 — 혈액배양과 광범위 항생제 투여 타이밍</h4>
               <p>패혈성 쇼크 환자에서 혈액배양 채취와 광범위 정맥 항생제 투여의 순서 및 시간 원칙으로 가장 옳은 것은?</p>
               <div class="choice-list" id="s3-bc2-choices">
                 <button class="choice-btn" data-ans="wrong1">1. 원인균 동정이 최우선이므로 혈액배양 2쌍 채취가 지연되더라도 배양이 완전히 끝날 때까지 광범위 항생제 투여를 보류한다.</button>
@@ -588,6 +591,11 @@
           body.querySelectorAll("#s3-bc2-choices .choice-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
               if (btn.dataset.ans === "correct") {
+                if (isDoc) {
+                  step = 3;
+                  render();
+                  return;
+                }
                 btn.classList.add("correct");
                 body.querySelectorAll("#s3-bc2-choices .choice-btn").forEach((b) => (b.disabled = true));
                 body.querySelector("#s3-bc2-fb").innerHTML = `
@@ -614,6 +622,53 @@
               }
             });
           });
+          return;
+        }
+
+        if (step === 3) {
+          body.innerHTML = `
+            ${photoHtml}
+            <div class="feedback-box safe">✓ Step 2/3 완료: 혈액배양 45분 초과 지연 금지 및 패혈성 쇼크 1시간 내 항생제 투여 확인</div>
+            <div class="action-section">
+              <h4>Step 3/3 · 세균성 수막염 의심 시 LP vs 항생제·스테로이드 순서 <span class="md-track-badge">의사 심화 문항</span></h4>
+              <p>이 환자는 의식 저하(GCS 13)·고열·경부강직으로 급성 세균성 수막염이 강하게 의심되어 뇌 CT 후 요추천자(LP)가 예정되어 있습니다. 처치 순서로 가장 옳은 것은?</p>
+              <div class="choice-list" id="s3-md-choices">
+                <button class="choice-btn" data-ans="wrong1">1. 뇌척수액 배양 민감도를 최대로 유지하기 위해 뇌 CT와 요추천자가 모두 끝날 때까지 경험적 항생제 투여를 보류한다.</button>
+                <button class="choice-btn" data-ans="correct">2. 혈액배양 직후 요추천자를 기다리지 말고 경험적 항생제와 Dexamethasone을 즉시 정주한 뒤 뇌 영상·LP를 진행한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 스테로이드는 패혈증 감염을 악화시키므로 금기이며, 항생제 투여 6시간 후 뇌척수액 결과에 따라 추가 여부를 결정한다.</button>
+              </div>
+              <div id="s3-md-fb" style="margin-top:10px;"></div>
+            </div>
+          `;
+          body.querySelectorAll("#s3-md-choices .choice-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (btn.dataset.ans === "correct") {
+                btn.classList.add("correct");
+                body.querySelectorAll("#s3-md-choices .choice-btn").forEach((b) => (b.disabled = true));
+                body.querySelector("#s3-md-fb").innerHTML = `
+                  <div class="feedback-box safe">
+                    <strong>완벽한 응급 신경감염 임상 판단입니다!</strong><br/>
+                    • 의식 저하 등으로 뇌 CT 후 LP가 지연될 때는 혈액배양 직후 <strong>경험적 항생제 + Dexamethasone</strong>(항생제 직전 또는 동시)을 절대 지연하지 말고 즉시 투여해야 합니다.<br/>
+                    • SSC 패혈증 <strong>Hour-1</strong> 번들 골든타임(<strong>1</strong>시간)에서 첫 번째 승인 코드 숫자 <strong>[ 1 ]</strong>이 도출되었습니다!
+                  </div>
+                `;
+                api.completeMission(
+                  "m-culture",
+                  0,
+                  "1",
+                  "✓ 미션 완료 [혈액배양 · 수막염/패혈증 Hour-1] — 승인 코드 1st 자리 '1' 확보!"
+                );
+              } else {
+                btn.classList.add("wrong");
+                api.penalize(15, "세균성 수막염 의심 시 뇌 CT/LP로 인한 항생제·Dexamethasone 지연");
+                body.querySelector("#s3-md-fb").innerHTML = `
+                  <div class="feedback-box danger">
+                    뇌 CT나 요추천자를 기다리며 항생제를 지연하면 세균성 수막염·패혈성 쇼크 사망률이 급증합니다. 혈액배양 직후 항생제와 Dexamethasone을 즉시 투여해야 합니다.
+                  </div>
+                `;
+              }
+            });
+          });
         }
       }
 
@@ -634,6 +689,7 @@
         return;
       }
 
+      const isNurse = api.isNurseTrack();
       let step = api.getFlag("sepsisStep1Done") ? 2 : 1;
 
       function render() {
@@ -645,21 +701,28 @@
             </div>
             <div class="doc-grid">
               <div class="doc-field"><label>Pump A (수액)</label><strong style="color:#dc2626;">0.9% Normal Saline 500 mL — 100 mL/hr 주입 중</strong></div>
-              <div class="doc-field"><label>Pump B (승압제 대기)</label><strong style="color:#dc2626;">Dopamine (대기 중 · CVC 확보까지 보류 표시)</strong></div>
+              <div class="doc-field"><label>Pump B (승압제 대기)</label><strong style="color:#dc2626;">${isNurse ? "Norepinephrine 처방 대기 중 (말초 라인 연결 검토)" : "Dopamine (대기 중 · CVC 확보까지 보류 표시)"}</strong></div>
             </div>
           </div>
+          ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 가이드:</strong> SSC 패혈증 소생 수액은 체중당 30 mL/kg (60kg × 30 = 1,800 mL)이며, 승압제 목표 평균동맥압은 MAP ≥65 mmHg입니다.</div>` : ""}
         `;
 
         if (step === 1) {
           body.innerHTML = `
             ${pumpStatus}
             <div class="action-section">
-              <h4>Step 1/2 · 초기 수액 소생 및 젖산 추적 원칙 (SSC 2021)</h4>
-              <p>체중 60 kg 환자에서 패혈증 유도 저혈압(MAP 57)과 고젖산혈증(4.8 mmol/L)이 확인되었습니다. 가장 적절한 초기 수액 소생 및 젖산 추적 전략은?</p>
+              <h4>Step 1/2 · ${isNurse ? "응급실 패혈증 수액 주입 및 젖산 추적 간호 (간호 실무)" : "초기 수액 소생 및 젖산 추적 원칙 (SSC 2021)"}</h4>
+              <p>${isNurse ? "체중 60 kg 패혈성 쇼크 환자(MAP 57, Lactate 4.8)의 초기 수액 소생과 검사 추적에 대한 올바른 간호 실무는?" : "체중 60 kg 환자에서 패혈증 유도 저혈압(MAP 57)과 고젖산혈증(4.8 mmol/L)이 확인되었습니다. 가장 적절한 초기 수액 소생 및 젖산 추적 전략은?"}</p>
               <div class="choice-list" id="s3-sep1-choices">
-                <button class="choice-btn" data-ans="correct">1. 균형 정질액 30 mL/kg(1,800 mL)을 신속 투여하고, 젖산 >2 mmol/L이므로 2~4시간 내 재측정한다.</button>
-                <button class="choice-btn" data-ans="wrong1">2. 71세 고령 환자의 폐부종 위험이 크므로 0.9% 생리식염수 500 mL만 시간당 100 mL로 유지하고 12시간 뒤 젖산을 재검한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 혈관 내 용적 확장 효과가 빠른 전분 교질액(HES) 1,000 mL를 1차로 주입하고 재검은 생략한다.</button>
+                ${isNurse ? `
+                  <button class="choice-btn" data-ans="correct">1. 체중 60kg 기준 처방 균형 정질액 1,800 mL(30 mL/kg)를 신속 주입하고 2~4시간 내 젖산 재검을 확인한다.</button>
+                  <button class="choice-btn" data-ans="wrong1">2. 71세 고령 환자의 수액 과부하 우려가 있으므로 0.9% 생리식염수 500 mL만 시간당 100 mL로 유지하며 경과를 본다.</button>
+                  <button class="choice-btn" data-ans="wrong2">3. 수액 소생은 중심정맥관 확보 후로 보류하고 현재 걸려 있는 수액만 시간당 50 mL로 유지하며 관찰한다.</button>
+                ` : `
+                  <button class="choice-btn" data-ans="correct">1. 균형 정질액 30 mL/kg(1,800 mL)을 신속 투여하고, 젖산 >2 mmol/L이므로 2~4시간 내 재측정한다.</button>
+                  <button class="choice-btn" data-ans="wrong1">2. 71세 고령 환자의 폐부종 위험이 크므로 0.9% 생리식염수 500 mL만 시간당 100 mL로 유지하고 12시간 뒤 젖산을 재검한다.</button>
+                  <button class="choice-btn" data-ans="wrong2">3. 혈관 내 용적 확장 효과가 빠른 전분 교질액(HES) 1,000 mL를 1차로 주입하고 재검은 생략한다.</button>
+                `}
               </div>
               <div id="s3-sep1-fb" style="margin-top:10px;"></div>
             </div>
@@ -675,7 +738,7 @@
                 api.penalize(15, "SSC 2021 패혈증 수액 소생(30 mL/kg 균형 정질액) 또는 젖산 재측정 위반");
                 body.querySelector("#s3-sep1-fb").innerHTML = `
                   <div class="feedback-box danger">
-                    <strong>부적절한 수액 소생!</strong> SSC 2021은 저혈압·젖산 ≥4 mmol/L 시 <strong>균형 정질액 ≥30 mL/kg</strong>(60kg = 1,800 mL) 투여 및 2~4시간 내 젖산 재측정을 권고하며, HES(전분 교질액)는 신손상·사망 위험으로 강력 비권장합니다.
+                    <strong>부적절한 수액 소생!</strong> SSC 2021은 저혈압·젖산 ≥4 mmol/L 시 <strong>균형 정질액 ≥30 mL/kg</strong>(60kg = 1,800 mL) 신속 주입 및 2~4시간 내 젖산 재측정을 권고합니다.
                   </div>
                 `;
               }
@@ -689,12 +752,18 @@
             ${pumpStatus}
             <div class="feedback-box safe">✓ Step 1/2 완료: 균형 정질액 30 mL/kg(1,800 mL) 신속 투여 및 2~4시간 내 젖산 재측정 설정</div>
             <div class="action-section">
-              <h4>Step 2/2 · 1차 승압제 선택, 목표 혈압 및 투여 경로</h4>
-              <p>수액 소생 중에도 MAP가 58 mmHg로 저혈압이 지속되며 중심정맥관(CVC) 삽입은 15분 이상 지연되고 있습니다. 가장 올바른 승압제 전략은?</p>
+              <h4>Step 2/2 · ${isNurse ? "승압제(Norepinephrine) 안전 주입 및 말초 라인 모니터링 (간호 실무)" : "1차 승압제 선택, 목표 혈압 및 투여 경로"}</h4>
+              <p>${isNurse ? "저혈압(MAP 58)이 지속되어 담당의가 Norepinephrine 주입을 처방했으나 중심정맥관(CVC) 삽입이 지연되고 있습니다. 가장 안전한 응급 간호 수행은?" : "수액 소생 중에도 MAP가 58 mmHg로 저혈압이 지속되며 중심정맥관(CVC) 삽입은 15분 이상 지연되고 있습니다. 가장 올바른 승압제 전략은?"}</p>
               <div class="choice-list" id="s3-sep2-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 신장 관류 보호를 위해 저용량 Dopamine을 1차 승압제로 시작하고, 중심정맥관 삽입 전까지 승압제 말초 투여는 절대 금지한다.</button>
-                <button class="choice-btn" data-ans="wrong2">2. Phenylephrine을 1차 약제로 선택해 수축기 혈압 140 mmHg 이상을 목표로 조절하며, 동맥관 확보 전까지 수액만 유지한다.</button>
-                <button class="choice-btn" data-ans="correct">3. Norepinephrine을 1차 승압제로 MAP ≥65 mmHg를 유지하며, 중심정맥관 지연 시 근위부 말초정맥 단기 투여를 개시한다.</button>
+                ${isNurse ? `
+                  <button class="choice-btn" data-ans="wrong1">1. 승압제는 중심정맥관 확보 전까지 말초 투여를 전면 중단하고, 수축기 혈압 140 이상을 목표로 단독 증량한다.</button>
+                  <button class="choice-btn" data-ans="correct">2. Norepinephrine 전용 라인으로 MAP ≥65를 추적하며, 근위부 말초 단기 주입 시 혈관외유출·국소 허혈을 집중 관찰한다.</button>
+                  <button class="choice-btn" data-ans="wrong2">3. 승압제와 항생제를 같은 말초정맥관 3-way로 동시 급속 주입하고 혈압은 1시간 간격으로 확인한다.</button>
+                ` : `
+                  <button class="choice-btn" data-ans="wrong1">1. 신장 관류 보호를 위해 저용량 Dopamine을 1차 승압제로 시작하고, 중심정맥관 삽입 전까지 승압제 말초 투여는 절대 금지한다.</button>
+                  <button class="choice-btn" data-ans="wrong2">2. Phenylephrine을 1차 약제로 선택해 수축기 혈압 140 mmHg 이상을 목표로 조절하며, 동맥관 확보 전까지 수액만 유지한다.</button>
+                  <button class="choice-btn" data-ans="correct">3. Norepinephrine을 1차 승압제로 MAP ≥65 mmHg를 유지하며, 중심정맥관 지연 시 근위부 말초정맥 단기 투여를 개시한다.</button>
+                `}
               </div>
               <div id="s3-sep2-fb" style="margin-top:10px;"></div>
             </div>
@@ -1037,6 +1106,7 @@
 
         body.querySelectorAll(".key-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
+            api.playSfx("keypad");
             const k = btn.dataset.key;
             const fb = body.querySelector("#s3-door-feedback");
             if (k === "CLR") {

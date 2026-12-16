@@ -155,6 +155,147 @@ button {
   align-items: start;
 }
 
+/* Role & Experience Profile Selector */
+.profile-setup-bar {
+  background: rgba(14, 23, 38, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.profile-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.profile-field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-teal);
+  letter-spacing: 0.02em;
+}
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: rgba(45, 212, 191, 0.16);
+  border-color: var(--accent-teal);
+  color: #ccfbf1;
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.14);
+}
+
+.profile-summary-strip {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  font-size: 12.5px;
+  color: #bae6fd;
+}
+
+.profile-hud-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+}
+
+.hud-audio-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 3px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.hud-audio-wrap .audio-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+}
+
+.volume-slider {
+  width: 58px;
+  accent-color: var(--accent-teal);
+  cursor: pointer;
+}
+
+.debrief-profile-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #bae6fd;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.novice-tip-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.10);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #fde68a;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+
+.md-track-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 800;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
 .stages-panel, .briefing-panel {
   background: rgba(14, 23, 38, 0.88);
   border: 1px solid var(--border-subtle);

@@ -352,6 +352,7 @@
   }
 
   function handleAbhr(api) {
+    api.playSfx("abhr");
     api.setFlag("handHygieneDone", true);
     api.setObservation("알코올 기반 손소독제(ABHR)로 20~30초간 손바닥·손등·손가락 사이·엄지·손톱 밑까지 문질러 손위생을 완료했습니다.");
     api.showToast("✓ WHO 손위생 완료 (ABHR 20~30초) — 이제 무균 처치 부위를 안전하게 점검할 수 있습니다.", "safe");
@@ -419,6 +420,7 @@
   }
 
   function openWristbandModal(api) {
+    api.playSfx("patient");
     api.setFlag("wristbandChecked", true);
     api.setObservation("702-A 침상 환자의 손목밴드를 직접 확인했습니다: 김민수 (M/68, 등록번호 24-089142) · 적색 알레르기 밴드 착용 중.");
     api.addClue(
@@ -461,70 +463,136 @@
       }
 
       const readyToDeduce = api.getFlag("emrChecked") && api.getFlag("wristbandChecked");
+      const isDoc = api.isDoctorTrack();
+      let step = 1;
 
-      body.innerHTML = `
-        <div class="clinical-doc">
-          <div class="clinical-doc-header">
-            <h4>투약 트레이에 준비된 정맥 항생제 라벨</h4>
-            <span class="critical-stamp" style="background:#f59e0b; color:#1e293b;">VERIFY BEFORE ADMIN</span>
+      function render() {
+        const trayDoc = `
+          <div class="clinical-doc">
+            <div class="clinical-doc-header">
+              <h4>투약 트레이에 준비된 정맥 항생제 라벨</h4>
+              <span class="critical-stamp" style="background:#f59e0b; color:#1e293b;">VERIFY BEFORE ADMIN</span>
+            </div>
+            <div class="doc-grid">
+              <div class="doc-field"><label>표기된 환자명</label><strong>702호 김민수</strong></div>
+              <div class="doc-field"><label>등록번호 (MRN)</label><strong style="color:#dc2626;">(미기재 — 누락됨)</strong></div>
+              <div class="doc-field"><label>준비된 약품</label><strong style="color:#dc2626;">Cefazolin 1 g IV (1세대 Cephalosporin)</strong></div>
+              <div class="doc-field"><label>예정 시간</label><strong>24:00</strong></div>
+            </div>
           </div>
-          <div class="doc-grid">
-            <div class="doc-field"><label>표기된 환자명</label><strong>702호 김민수</strong></div>
-            <div class="doc-field"><label>등록번호 (MRN)</label><strong style="color:#dc2626;">(미기재 — 누락됨)</strong></div>
-            <div class="doc-field"><label>준비된 약품</label><strong style="color:#dc2626;">Cefazolin 1 g IV (1세대 Cephalosporin)</strong></div>
-            <div class="doc-field"><label>예정 시간</label><strong>24:00</strong></div>
-          </div>
-        </div>
-        ${!readyToDeduce ? `
-          <div class="feedback-box info">
-            <strong>조사 안내:</strong> 정확한 투약 검증을 위해 먼저 <strong>EMR 모니터</strong>와 <strong>환자 손목밴드</strong>를 모두 확인한 뒤 판단하는 것을 권장합니다. (지금 바로 판단할 수도 있습니다.)
-          </div>
-        ` : ""}
-        <div class="action-section">
-          <h4>임상 판단: 이 항생제 트레이에 대해 어떤 조치를 취하시겠습니까?</h4>
-          <p>환자 확인 원칙(5 Rights)과 알레르기·처방 대조 결과를 바탕으로 가장 올바른 조치를 선택하십시오.</p>
-          <div class="choice-list" id="med-choices">
-            <button class="choice-btn" data-ans="wrong1">1. 병실 번호(702호)와 환자 성명이 일치하므로 등록번호를 라벨에 수기 보완한 뒤 Cefazolin 1g을 정시 투여한다.</button>
-            <button class="choice-btn" data-ans="correct">2. 동명이인 오준비 및 알레르기 위험을 차단하고, 성명·등록번호(#24-089142) 재확인 후 Levofloxacin 750mg으로 교체한다.</button>
-            <button class="choice-btn" data-ans="wrong2">3. 페니실린 알레르기 병력이 있으나 1세대 세팔로스포린 교차반응은 낮으므로 Cefazolin 1g을 30분 이상 천천히 정주하며 관찰한다.</button>
-            <button class="choice-btn" data-ans="wrong3">4. 투약 지연을 막기 위해 보호자에게 환자 생년월일을 구두 확인한 뒤 준비된 Cefazolin 1g의 첫 용량만 우선 투여한다.</button>
-          </div>
-          <div id="med-feedback" style="margin-top:12px;"></div>
-        </div>
-      `;
+        `;
 
-      body.querySelectorAll("#med-choices .choice-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const ans = btn.dataset.ans;
-          const fb = body.querySelector("#med-feedback");
-          if (ans === "correct") {
-            btn.classList.add("correct");
-            body.querySelectorAll("#med-choices .choice-btn").forEach((b) => (b.disabled = true));
-            fb.innerHTML = `
-              <div class="feedback-box safe">
-                <strong>정확한 임상 판단입니다!</strong><br/>
-                • 병실 번호는 환자 확인 지표가 아니며, <strong>성명 + 등록번호(24-089142)</strong>로 교차 검증해야 합니다.<br/>
-                • 준비된 Cefazolin 1g은 702-B 동명이인의 처방이며, 702-A 환자는 Penicillin/Beta-lactam 아나필락시스 병력이 있습니다.<br/>
-                • 올바른 처방 <strong>Levofloxacin 750mg</strong>에서 첫 번째 승인 코드 숫자 <strong>[ 7 ]</strong>이 도출되었습니다!
+        if (step === 1) {
+          body.innerHTML = `
+            ${trayDoc}
+            ${!readyToDeduce ? `
+              <div class="feedback-box info">
+                <strong>조사 안내:</strong> 정확한 투약 검증을 위해 먼저 <strong>EMR 모니터</strong>와 <strong>환자 손목밴드</strong>를 모두 확인한 뒤 판단하는 것을 권장합니다.
               </div>
-            `;
-            api.completeMission(
-              "m-med",
-              0,
-              "7",
-              "✓ 미션 완료 [환자 확인·투약 안전] — 승인 코드 1st 자리 '7' 확보!"
-            );
-          } else {
-            btn.classList.add("wrong");
-            api.penalize(15, "동명이인·알레르기 오투약 위험 미차단 (환자 확인 2지표 위반)");
-            fb.innerHTML = `
-              <div class="feedback-box danger">
-                <strong>위험한 판단입니다!</strong> EMR과 환자 손목밴드를 다시 대조해 보십시오. 702호에는 동명이인 김민수 환자가 2명 있으며, 702-A 환자의 정규 처방과 알레르기 병력이 준비된 약품과 전혀 다릅니다.
+            ` : ""}
+            ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 가이드:</strong> 환자 확인 시 병실 번호가 아닌 2가지 독립 지표(성명+MRN)로 EMR의 정규 처방과 알레르기 병력을 대조해 보십시오.</div>` : ""}
+            <div class="action-section">
+              <h4>${isDoc ? "Step 1/2 · " : ""}임상 판단: 이 항생제 트레이에 대해 어떤 조치를 취하시겠습니까?</h4>
+              <p>환자 확인 원칙(5 Rights)과 알레르기·처방 대조 결과를 바탕으로 가장 올바른 조치를 선택하십시오.</p>
+              <div class="choice-list" id="med-choices">
+                <button class="choice-btn" data-ans="wrong1">1. 병실 번호(702호)와 환자 성명이 일치하므로 등록번호를 라벨에 수기 보완한 뒤 Cefazolin 1g을 정시 투여한다.</button>
+                <button class="choice-btn" data-ans="correct">2. 동명이인 오준비 및 알레르기 위험을 차단하고, 성명·등록번호(#24-089142) 재확인 후 Levofloxacin 750mg으로 교체한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 페니실린 알레르기 병력이 있으나 1세대 세팔로스포린 교차반응은 낮으므로 Cefazolin 1g을 30분 이상 천천히 정주하며 관찰한다.</button>
+                <button class="choice-btn" data-ans="wrong3">4. 투약 지연을 막기 위해 보호자에게 환자 생년월일을 구두 확인한 뒤 준비된 Cefazolin 1g의 첫 용량만 우선 투여한다.</button>
               </div>
-            `;
-          }
-        });
-      });
+              <div id="med-feedback" style="margin-top:12px;"></div>
+            </div>
+          `;
+
+          body.querySelectorAll("#med-choices .choice-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const ans = btn.dataset.ans;
+              const fb = body.querySelector("#med-feedback");
+              if (ans === "correct") {
+                if (isDoc) {
+                  step = 2;
+                  render();
+                  return;
+                }
+                btn.classList.add("correct");
+                body.querySelectorAll("#med-choices .choice-btn").forEach((b) => (b.disabled = true));
+                fb.innerHTML = `
+                  <div class="feedback-box safe">
+                    <strong>정확한 임상 판단입니다!</strong><br/>
+                    • 병실 번호는 환자 확인 지표가 아니며, <strong>성명 + 등록번호(24-089142)</strong>로 교차 검증해야 합니다.<br/>
+                    • 준비된 Cefazolin 1g은 702-B 동명이인의 처방이며, 702-A 환자는 Penicillin/Beta-lactam 아나필락시스 병력이 있습니다.<br/>
+                    • 올바른 처방 <strong>Levofloxacin 750mg</strong>에서 첫 번째 승인 코드 숫자 <strong>[ 7 ]</strong>이 도출되었습니다!
+                  </div>
+                `;
+                api.completeMission(
+                  "m-med",
+                  0,
+                  "7",
+                  "✓ 미션 완료 [환자 확인·투약 안전] — 승인 코드 1st 자리 '7' 확보!"
+                );
+              } else {
+                btn.classList.add("wrong");
+                api.penalize(15, "동명이인·알레르기 오투약 위험 미차단 (환자 확인 2지표 위반)");
+                fb.innerHTML = `
+                  <div class="feedback-box danger">
+                    <strong>위험한 판단입니다!</strong> EMR과 환자 손목밴드를 다시 대조해 보십시오. 702호에는 동명이인 김민수 환자가 2명 있으며, 702-A 환자의 정규 처방과 알레르기 병력이 준비된 약품과 전혀 다릅니다.
+                  </div>
+                `;
+              }
+            });
+          });
+          return;
+        }
+
+        if (step === 2) {
+          body.innerHTML = `
+            ${trayDoc}
+            <div class="feedback-box safe">✓ Step 1/2 완료: 동명이인 Cefazolin 오준비 차단 및 Levofloxacin 750mg IV 재확인</div>
+            <div class="action-section">
+              <h4>Step 2/2 · 항생제 스튜어드십 임상 판단 <span class="md-track-badge">의사 심화 문항</span></h4>
+              <p>702-A 환자(지역사회획득 폐렴으로 Levofloxacin 투여 예정)에서 감시 배양 직장도말 CRE(KPC) 양성이 함께 확인되었으나 복강·장염 증상은 없습니다. 항생제 처방 원칙으로 가장 옳은 것은?</p>
+              <div class="choice-list" id="med-md-choices">
+                <button class="choice-btn" data-ans="wrong1">1. 직장도말 CRE 양성은 즉시 제균해야 하므로 증상 여부와 무관하게 Colistin과 Tigecycline 병합 요법을 추가한다.</button>
+                <button class="choice-btn" data-ans="correct">2. 무증상 직장 집락(Colonization) 자체에는 항생제를 추가하지 않고, 폐렴 원인 치료와 접촉주의 격리에 집중한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. KPC 분해효소에 대응하기 위해 현재 Levofloxacin을 중단하고 Meropenem 고용량으로 교체 처방한다.</button>
+              </div>
+              <div id="med-md-fb" style="margin-top:12px;"></div>
+            </div>
+          `;
+          body.querySelectorAll("#med-md-choices .choice-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const fb = body.querySelector("#med-md-fb");
+              if (btn.dataset.ans === "correct") {
+                btn.classList.add("correct");
+                body.querySelectorAll("#med-md-choices .choice-btn").forEach((b) => (b.disabled = true));
+                fb.innerHTML = `
+                  <div class="feedback-box safe">
+                    <strong>탁월한 항생제 스튜어드십 판단입니다!</strong><br/>
+                    • 직장도말 등 무증상 집락(Colonization)에 대한 불필요한 광범위 항생제 투여는 독성과 추가 내성만 유발합니다. 실제 감염원(CAP) 치료와 접촉주의 격리가 원칙입니다.<br/>
+                    • 올바른 처방 <strong>Levofloxacin 750mg</strong>에서 첫 번째 승인 코드 숫자 <strong>[ 7 ]</strong>이 도출되었습니다!
+                  </div>
+                `;
+                api.completeMission(
+                  "m-med",
+                  0,
+                  "7",
+                  "✓ 미션 완료 [환자 확인·항생제 스튜어드십] — 승인 코드 1st 자리 '7' 확보!"
+                );
+              } else {
+                btn.classList.add("wrong");
+                api.penalize(15, "CRE 무증상 집락 과잉 항생제 투여 또는 카바페넴 부적절 처방");
+                fb.innerHTML = `
+                  <div class="feedback-box danger">
+                    <strong>항생제 스튜어드십 위반!</strong> 무증상 직장 집락은 치료 대상이 아니며, KPC 생성 균주는 카바페넴(Meropenem)을 분해하므로 교체 처방 역시 부적절합니다.
+                  </div>
+                `;
+              }
+            });
+          });
+        }
+      }
+
+      render();
     });
   }
 
@@ -1018,6 +1086,7 @@
 
         body.querySelectorAll(".key-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
+            api.playSfx("keypad");
             const k = btn.dataset.key;
             const fb = body.querySelector("#door-feedback");
             if (k === "CLR") {
