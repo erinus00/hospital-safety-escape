@@ -27,11 +27,11 @@
     {
       id: "stage3-er",
       num: "03",
-      title: "응급실 · Emergency Department",
+      title: "응급실 · ER Bay 3",
       difficulty: "★★★☆☆",
-      playable: false,
-      summary: "SSC 2021 패혈증 Hour-1 번들(젖산·혈액배양 2쌍·항생제 1h·균형 정질액 30 mL/kg·Norepinephrine), IPSG 3 고위험의약품(KCl·인슐린) 이중확인 및 긴급 SBAR.",
-      topics: ["패혈증 Hour-1 번들", "혈액배양 2쌍 무균술", "IPSG 3 고위험의약품", "응급 격리·SBAR"]
+      playable: true,
+      summary: "SSC 2021 패혈증 Hour-1 번들(혈액배양 2쌍·항생제 1h·균형 정질액 30 mL/kg·Norepinephrine MAP≥65), IPSG 3 고위험의약품(KCl·LASA) 이중확인, AGP 격리 전환 및 ICU I-PASS 인계.",
+      topics: ["패혈증 Hour-1 번들", "혈액배양 2쌍 무균술", "IPSG 3 KCl·LASA", "AGP 격리·I-PASS"]
     },
     {
       id: "stage4-icu",

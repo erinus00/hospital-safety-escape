@@ -219,10 +219,10 @@
         safety: "IPSG 1 채혈 검체 2지표 라벨링(미라벨 폐기·재채혈) · IPSG 2 구두/전화처방 Read-back(인슐린 'U' 금지) · SBAR 4단계 인계"
       },
       {
-        stage: "Stage 03 · 응급실 (ED)",
-        status: "개발 예정",
-        hai: "SSC 2021 패혈증 Hour-1 번들(젖산·혈액배양 2쌍·항생제 1h·균형 정질액 30 mL/kg·Norepinephrine) · 비말/공기 복합 격리",
-        safety: "IPSG 3 고위험의약품(KCl 원액·인슐린) 분리·이중확인 · IPSG 2 응급 SBAR/I-PASS 인수인계"
+        stage: "Stage 03 · 응급실 (ER Bay 3)",
+        status: "플레이 가능",
+        hai: "SSC 2021 패혈증 Hour-1 번들(젖산·혈액배양 2쌍·항생제 1h·균형 정질액 30 mL/kg·Norepinephrine MAP≥65) · 비말→AGP(기관내삽관) 공기주의 PPE 전환",
+        safety: "IPSG 3 고위험의약품(고농도 KCl 원액 분리·Premix·LASA·2인 이중확인) · IPSG 2 응급→ICU I-PASS 5단계 인수인계"
       },
       {
         stage: "Stage 04 · 중환자실 (ICU)",
