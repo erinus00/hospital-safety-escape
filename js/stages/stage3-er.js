@@ -187,6 +187,12 @@
               <stop offset="86%" stop-color="rgba(4,9,18,0)"/>
               <stop offset="100%" stop-color="rgba(4,9,18,0.36)"/>
             </linearGradient>
+            <linearGradient id="s3-acrylic-sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+              <stop offset="44%" stop-color="rgba(255,255,255,0.02)"/>
+              <stop offset="60%" stop-color="rgba(255,255,255,0.09)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.20)"/>
+            </linearGradient>
           </defs>
 
           <!-- Clean Photorealistic ER Bay 3 Background (Zero visual spoilers) -->
@@ -208,20 +214,16 @@
           <!-- HOTSPOT 1: ELECTRONIC DOOR LOCK KEYPAD -->
           <g id="s3-hs-door-lock" class="hotspot" data-hotspot="door">
             ${hoverBox(64, 402, 62, 104, 6)}
-            <circle id="s3-door-led" cx="94" cy="418" r="3.5" fill="#ef4444"/>
+            <circle id="s3-door-led" cx="92" cy="422" r="2.2" fill="#ef4444" opacity="0.82"/>
           </g>
 
           <!-- HOTSPOT 2: GLASS DOOR ISOLATION HOLDER + WALL PPE CADDY -->
           <g id="s3-hs-ppe-isolation" class="hotspot" data-hotspot="isolation">
             ${hoverBox(198, 290, 96, 94, 4)}
-            <!-- Diegetic AGP Airborne/Droplet Placard (appears inside the clear door holder once set) -->
-            <g id="s3-iso-placard" opacity="0" pointer-events="none">
-              <rect x="204" y="296" width="84" height="82" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" opacity="0.95"/>
-              <rect x="204" y="296" width="84" height="22" rx="1" fill="#0284c7"/>
-              <text x="246" y="311" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="900">AGP 격리</text>
-              <text x="246" y="331" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="800">N95 · 보안경</text>
-              <text x="246" y="347" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="700">가운 · 장갑</text>
-              <text x="246" y="363" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="700">항생제 24h</text>
+            <!-- Photorealistic Laminated Airborne/AGP Sign tucked inside the glass door acrylic holder -->
+            <g id="s3-iso-placard" opacity="0" pointer-events="none" style="filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));">
+              <image href="assets/images/sign-airborne.jpg" x="204" y="294" width="84" height="86" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.68) contrast(1.06) saturate(0.86);"/>
+              <rect x="204" y="294" width="84" height="86" fill="url(#s3-acrylic-sheen)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
             </g>
 
             ${hoverBox(458, 240, 140, 206, 8)}

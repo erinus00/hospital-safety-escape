@@ -187,6 +187,12 @@
               <stop offset="86%" stop-color="rgba(4,9,18,0)"/>
               <stop offset="100%" stop-color="rgba(4,9,18,0.36)"/>
             </linearGradient>
+            <linearGradient id="s4-acrylic-sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.20)"/>
+              <stop offset="44%" stop-color="rgba(255,255,255,0.02)"/>
+              <stop offset="58%" stop-color="rgba(255,255,255,0.09)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.22)"/>
+            </linearGradient>
           </defs>
 
           <!-- Clean Photorealistic MICU Bed 4 Background (Zero visual spoilers) -->
@@ -208,7 +214,7 @@
           <!-- HOTSPOT 1: ELECTRONIC DOOR LOCK KEYPAD -->
           <g id="s4-hs-door-lock" class="hotspot" data-hotspot="door">
             ${hoverBox(382, 410, 52, 78, 6)}
-            <circle id="s4-door-led" cx="408" cy="424" r="3.5" fill="#ef4444"/>
+            <circle id="s4-door-led" cx="403" cy="432" r="2.0" fill="#ef4444" opacity="0.80"/>
           </g>
 
           <!-- HOTSPOT 2: WALL ABHR HAND RUB DISPENSER -->
@@ -219,15 +225,10 @@
           <!-- HOTSPOT 3A: GLASS DOOR ISOLATION PLACARD HOLDER -->
           <g id="s4-hs-iso-sign" class="hotspot" data-hotspot="isolation">
             ${hoverBox(200, 254, 88, 98, 4)}
-            <!-- Diegetic CRAB Contact Precaution Placard (appears inside the acrylic holder once resolved) -->
-            <g id="s4-iso-placard" opacity="0" pointer-events="none">
-              <rect x="206" y="260" width="76" height="84" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="2" opacity="0.95"/>
-              <rect x="206" y="260" width="76" height="22" rx="1" fill="#ca8a04"/>
-              <text x="244" y="275" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="900">접촉주의</text>
-              <text x="244" y="295" text-anchor="middle" fill="#713f12" font-size="9.5" font-weight="800">CONTACT</text>
-              <text x="244" y="311" text-anchor="middle" fill="#713f12" font-size="9.5" font-weight="700">CRAB 격리</text>
-              <text x="244" y="326" text-anchor="middle" fill="#854d0e" font-size="8.5" font-weight="700">가운·장갑</text>
-              <text x="244" y="338" text-anchor="middle" fill="#854d0e" font-size="8.5" font-weight="700">전용 기구</text>
+            <!-- Photorealistic Laminated Contact Precaution Sign tucked inside the ICU glass door acrylic holder -->
+            <g id="s4-iso-placard" opacity="0" pointer-events="none" transform="matrix(1, 0.035, 0, 1, 0, -8)" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.52));">
+              <image href="assets/images/sign-contact.jpg" x="206" y="259" width="76" height="88" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.66) contrast(1.06) saturate(0.84);"/>
+              <rect x="206" y="259" width="76" height="88" fill="url(#s4-acrylic-sheen)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
             </g>
           </g>
 

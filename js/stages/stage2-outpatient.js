@@ -182,6 +182,12 @@
               <stop offset="86%" stop-color="rgba(4,9,18,0)"/>
               <stop offset="100%" stop-color="rgba(4,9,18,0.34)"/>
             </linearGradient>
+            <linearGradient id="s2-acrylic-sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.24)"/>
+              <stop offset="45%" stop-color="rgba(255,255,255,0.02)"/>
+              <stop offset="60%" stop-color="rgba(255,255,255,0.10)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.14)"/>
+            </linearGradient>
           </defs>
 
           <!-- Clean Photorealistic Outpatient Clinic Room 204 Background (Zero visual spoilers) -->
@@ -203,7 +209,7 @@
           <!-- HOTSPOT 1: ELECTRONIC DOOR LOCK KEYPAD -->
           <g id="s2-hs-door-lock" class="hotspot" data-hotspot="door">
             ${hoverBox(364, 150, 62, 82, 6)}
-            <circle id="s2-door-led" cx="395" cy="164" r="3.5" fill="#ef4444"/>
+            <circle id="s2-door-led" cx="395" cy="166" r="2.2" fill="#ef4444" opacity="0.82"/>
           </g>
 
           <!-- HOTSPOT 2: WALL ABHR HAND RUB DISPENSER -->
@@ -214,15 +220,10 @@
           <!-- HOTSPOT 3: DOOR ISOLATION HOLDER + WALL PPE STATION (AIRBORNE TB TRIAGE) -->
           <g id="s2-hs-ppe-airborne" class="hotspot" data-hotspot="airborne">
             ${hoverBox(96, 222, 118, 130, 4)}
-            <!-- Diegetic Airborne Precautions Placard (appears inside the acrylic door holder once resolved) -->
-            <g id="s2-iso-placard" opacity="0" pointer-events="none">
-              <rect x="104" y="232" width="102" height="110" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" opacity="0.95"/>
-              <rect x="104" y="232" width="102" height="26" rx="1" fill="#0284c7"/>
-              <text x="155" y="250" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">공기주의</text>
-              <text x="155" y="274" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="800">AIRBORNE</text>
-              <text x="155" y="293" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="700">TB 의심 · AIIR</text>
-              <text x="155" y="312" text-anchor="middle" fill="#0369a1" font-size="9.8" font-weight="700">N95 밀착 착용</text>
-              <text x="155" y="328" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">출입문 상시 닫힘</text>
+            <!-- Photorealistic Laminated Airborne Precaution Sign tucked inside the door acrylic holder -->
+            <g id="s2-iso-placard" opacity="0" pointer-events="none" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.42));">
+              <image href="assets/images/sign-airborne.jpg" x="108" y="232" width="94" height="112" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.78) contrast(1.04) saturate(0.90);"/>
+              <rect x="108" y="232" width="94" height="112" fill="url(#s2-acrylic-sheen)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
             </g>
 
             ${hoverBox(442, 268, 104, 132, 8)}

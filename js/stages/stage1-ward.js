@@ -182,6 +182,12 @@
               <stop offset="86%" stop-color="rgba(4,9,18,0)"/>
               <stop offset="100%" stop-color="rgba(4,9,18,0.34)"/>
             </linearGradient>
+            <linearGradient id="s1-acrylic-sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+              <stop offset="42%" stop-color="rgba(255,255,255,0.02)"/>
+              <stop offset="55%" stop-color="rgba(255,255,255,0.10)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.16)"/>
+            </linearGradient>
           </defs>
 
           <!-- Clean Photorealistic Night-Shift Hospital Ward Background (Zero visual spoilers) -->
@@ -208,22 +214,16 @@
           <!-- HOTSPOT 1: ELECTRONIC DOOR LOCK KEYPAD -->
           <g id="hs-door-lock" class="hotspot" data-hotspot="door">
             ${hoverBox(364, 230, 72, 86, 6)}
-            <!-- Realistic tiny keypad status LED -->
-            <circle id="door-led" cx="400" cy="242" r="3.5" fill="#ef4444"/>
+            <circle id="door-led" cx="400" cy="245" r="2.2" fill="#ef4444" opacity="0.82"/>
           </g>
 
           <!-- HOTSPOT 2: ISOLATION PLACARD HOLDER + PPE & SHARPS CART -->
           <g id="hs-isolation-station" class="hotspot" data-hotspot="isolation">
             ${hoverBox(98, 220, 120, 134, 4)}
-            <!-- Diegetic Contact Precaution Placard (appears inside the clear door holder once set) -->
-            <g id="iso-door-placard" opacity="0" pointer-events="none">
-              <rect x="106" y="232" width="102" height="112" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="2" opacity="0.94"/>
-              <rect x="106" y="232" width="102" height="26" rx="1" fill="#ca8a04"/>
-              <text x="157" y="250" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">접촉주의</text>
-              <text x="157" y="276" text-anchor="middle" fill="#713f12" font-size="11" font-weight="800">CONTACT</text>
-              <text x="157" y="296" text-anchor="middle" fill="#713f12" font-size="10.5" font-weight="700">CRE (KPC)</text>
-              <text x="157" y="316" text-anchor="middle" fill="#854d0e" font-size="10" font-weight="700">가운 · 장갑 필수</text>
-              <text x="157" y="332" text-anchor="middle" fill="#854d0e" font-size="9.5" font-weight="700">전용 기구 사용</text>
+            <!-- Photorealistic Laminated Contact Precaution Sign tucked inside the door acrylic holder -->
+            <g id="iso-door-placard" opacity="0" pointer-events="none" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));">
+              <image href="assets/images/sign-contact.jpg" x="108" y="232" width="96" height="114" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.75) contrast(1.04) saturate(0.88);"/>
+              <rect x="108" y="232" width="96" height="114" fill="url(#s1-acrylic-sheen)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
             </g>
 
             ${hoverBox(4, 548, 268, 332, 8)}
