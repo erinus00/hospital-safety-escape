@@ -64,7 +64,7 @@
       short: "입문",
       penaltyScale: 0.7,
       maxHints: 99,
-      desc: "감점 30% 완화 · 입문 임상 가이드 제공 · 힌트 무제한"
+      desc: "감점 30% 완화 · 4지선다→3지선다 축소 · 입문 가이드 · 힌트 무제한"
     },
     intermediate: {
       label: "실무 경력 (표준)",
@@ -198,12 +198,30 @@
     $("obs-text").textContent = text;
   }
 
+  function applyNoviceChoiceSimplification(container) {
+    if (!getProfileInfo().isNovice() || !container) return;
+    container.querySelectorAll(".choice-list").forEach((list) => {
+      if (list.dataset.noviceTrimmed === "1") return;
+      list.dataset.noviceTrimmed = "1";
+      const btns = Array.from(list.querySelectorAll(".choice-btn"));
+      if (btns.length < 4) return;
+      const wrongs = btns.filter((b) => b.dataset.ans && b.dataset.ans !== "correct");
+      if (wrongs.length === 0) return;
+      // Remove one distractor so novice learners focus on 3 core clinical options
+      wrongs[wrongs.length - 1].remove();
+      Array.from(list.querySelectorAll(".choice-btn")).forEach((b, idx) => {
+        b.textContent = b.textContent.replace(/^\s*\d+\.\s*/, `${idx + 1}. `);
+      });
+    });
+  }
+
   function openModal(tag, title, contentBuilder) {
     $("modal-tag").textContent = tag;
     $("modal-title").textContent = title;
     const body = $("modal-body");
     body.innerHTML = "";
     contentBuilder(body);
+    applyNoviceChoiceSimplification(body);
     $("modal-overlay").classList.remove("hidden");
   }
 
@@ -623,6 +641,16 @@
   }
 
   function bindGlobalEvents() {
+    window.SafeWardAudio?.setCaptionCallback((caption) => {
+      showToast(caption, "info");
+    });
+
+    const modalBody = $("modal-body");
+    if (modalBody && window.MutationObserver) {
+      const obs = new MutationObserver(() => applyNoviceChoiceSimplification(modalBody));
+      obs.observe(modalBody, { childList: true, subtree: true });
+    }
+
     document.querySelectorAll("#role-selector .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.profile.role = btn.dataset.role;

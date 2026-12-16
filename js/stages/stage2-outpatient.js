@@ -462,6 +462,7 @@
       }
 
       const emrChecked = api.getFlag("emrChecked");
+      const isDoc = api.isDoctorTrack();
       let step = api.getFlag("tbStep1Done") ? 2 : 1;
 
       function render() {
@@ -502,9 +503,9 @@
 
         if (step === 2) {
           body.innerHTML = `
-            <div class="feedback-box safe">✓ Step 1/2 완료: 환자 수술용 마스크 착용 · 음압격리실(AIIR) 이동 · 의료진 N95 밀착 점검 설정</div>
+            <div class="feedback-box safe">✓ Step 1/${isDoc ? "3" : "2"} 완료: 환자 수술용 마스크 착용 · 음압격리실(AIIR) 이동 · 의료진 N95 밀착 점검 설정</div>
             <div class="action-section">
-              <h4>Step 2/2 · 공기주의 환경 관리 및 법정감염병 신고 기준</h4>
+              <h4>Step 2/${isDoc ? "3" : "2"} · 공기주의 환경 관리 및 법정감염병 신고 기준</h4>
               <p>환자를 음압격리실로 이동한 직후, 외래 처치실 204호 공간 관리와 질병관리청(KDCA) 결핵 법정신고 원칙으로 가장 옳은 것은?</p>
               <div class="choice-list" id="s2-tb2-choices">
                 <button class="choice-btn" data-ans="correct">1. 격리실 문을 상시 닫고 처치실은 환기 횟수(ACH)에 따른 충분한 공기 정화 후 사용하며, 결핵(제2급)은 24시간 내 신고한다.</button>
@@ -517,6 +518,11 @@
           body.querySelectorAll("#s2-tb2-choices .choice-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
               if (btn.dataset.ans === "correct") {
+                if (isDoc) {
+                  step = 3;
+                  render();
+                  return;
+                }
                 btn.classList.add("correct");
                 body.querySelectorAll("#s2-tb2-choices .choice-btn").forEach((b) => (b.disabled = true));
                 body.querySelector("#s2-tb2-fb").innerHTML = `
@@ -538,6 +544,52 @@
                 body.querySelector("#s2-tb2-fb").innerHTML = `
                   <div class="feedback-box danger">
                     공기주의 환자가 머문 공간은 시간당 환기 횟수(ACH)에 따른 충분한 공기 정화 시간이 필요하며, 결핵은 <strong>제2급 법정감염병(24시간 이내 신고)</strong>입니다.
+                  </div>
+                `;
+              }
+            });
+          });
+          return;
+        }
+
+        if (step === 3) {
+          body.innerHTML = `
+            <div class="feedback-box safe">✓ Step 2/3 완료: 공기주의 환경 정화 및 제2급 결핵 24시간 신고 확인</div>
+            <div class="action-section">
+              <h4>Step 3/3 · 활동성 폐결핵 의심 환자 초기 진단 검사 처방 <span class="md-track-badge">의사 심화 문항</span></h4>
+              <p>음압격리실로 이동한 박정훈 환자(우상엽 공동성 병변)에서 활동성 폐결핵 확진 및 다제내성(MDR-TB) 신속 감별을 위한 가장 표준적인 초기 진단 처방은?</p>
+              <div class="choice-list" id="s2-tb-md-choices">
+                <button class="choice-btn" data-ans="correct">1. 객담 AFB 도말·배양 3회와 핵산증폭검사(Xpert MTB/RIF)를 함께 처방해 결핵균과 리팜핀 내성을 신속 확인한다.</button>
+                <button class="choice-btn" data-ans="wrong1">2. 혈액 IGRA(인터페론감마 분비검사)와 투베르쿨린 피부반응검사(TST)만으로 활동성 결핵을 확진하고 항결핵제를 시작한다.</button>
+                <button class="choice-btn" data-ans="wrong2">3. 흉부 CT만 추가 촬영하고, 객담 AFB 배양은 6주 이상 걸리므로 생략한 채 경험적 광범위 항생제(Levofloxacin)를 먼저 투여한다.</button>
+              </div>
+              <div id="s2-tb-md-fb" style="margin-top:10px;"></div>
+            </div>
+          `;
+          body.querySelectorAll("#s2-tb-md-choices .choice-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (btn.dataset.ans === "correct") {
+                btn.classList.add("correct");
+                body.querySelectorAll("#s2-tb-md-choices .choice-btn").forEach((b) => (b.disabled = true));
+                body.querySelector("#s2-tb-md-fb").innerHTML = `
+                  <div class="feedback-box safe">
+                    <strong>정확한 호흡기내과 진단 처방입니다!</strong><br/>
+                    • IGRA/TST는 잠복결핵 검사로 활동성 폐결핵을 확진할 수 없으며, <strong>객담 AFB 도말·배양 + Xpert MTB/RIF</strong>로 결핵균 및 리팜핀 내성을 신속히 확인해야 합니다(퀴놀론 단독 선투여는 결핵 진단 지연 및 내성 유발!).<br/>
+                    • 의료진 필수 호흡기 보호구 <strong>N95</strong>의 핵심 숫자에서 첫 번째 승인 코드 <strong>[ 9 ]</strong>가 도출되었습니다!
+                  </div>
+                `;
+                api.completeMission(
+                  "m-tb",
+                  0,
+                  "9",
+                  "✓ 미션 완료 [결핵 공기주의 · 진단 처방] — 승인 코드 1st 자리 '9' 확보!"
+                );
+              } else {
+                btn.classList.add("wrong");
+                api.penalize(15, "활동성 폐결핵 초기 진단 처방 오류 (IGRA 오용 또는 퀴놀론 단독 선투여)");
+                body.querySelector("#s2-tb-md-fb").innerHTML = `
+                  <div class="feedback-box danger">
+                    IGRA/TST는 잠복결핵 선별용이며, 폐결핵 의심 환자에서 Fluoroquinolone 단독 선투여는 일시적 호전으로 진단을 지연시키고 약제 내성을 유발합니다. AFB 도말·배양과 Xpert MTB/RIF를 병행해야 합니다.
                   </div>
                 `;
               }

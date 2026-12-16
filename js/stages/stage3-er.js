@@ -578,12 +578,18 @@
             ${photoHtml}
             <div class="feedback-box safe">✓ Step 1/${isDoc ? "3" : "2"} 완료: 2% CHG-알코올 건조 · 배양병 마개 소독 · 2부위 정맥 천자 최소 2쌍 채취 확인</div>
             <div class="action-section">
-              <h4>Step 2/${isDoc ? "3" : "2"} · SSC 2021 패혈증 Hour-1 — 혈액배양과 광범위 항생제 투여 타이밍</h4>
-              <p>패혈성 쇼크 환자에서 혈액배양 채취와 광범위 정맥 항생제 투여의 순서 및 시간 원칙으로 가장 옳은 것은?</p>
+              <h4>Step 2/${isDoc ? "3" : "2"} · ${isDoc ? "SSC 2021 패혈증 Hour-1 — 혈액배양과 광범위 항생제 투여 타이밍" : "응급실 간호 실무 — 채혈 지연 시 항생제 1시간 투여 조율"}</h4>
+              <p>${isDoc ? "패혈성 쇼크 환자에서 혈액배양 채취와 광범위 정맥 항생제 투여의 순서 및 시간 원칙으로 가장 옳은 것은?" : "담당의가 광범위 정맥 항생제를 처방했으나 혈액배양 2쌍 채취가 어려워 지연되고 있습니다. 응급실 간호사로서 가장 올바른 실무 조치는?"}</p>
               <div class="choice-list" id="s3-bc2-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 원인균 동정이 최우선이므로 혈액배양 2쌍 채취가 지연되더라도 배양이 완전히 끝날 때까지 광범위 항생제 투여를 보류한다.</button>
-                <button class="choice-btn" data-ans="wrong2">2. 패혈성 쇼크이므로 혈액배양 없이 광범위 항생제를 먼저 정주하고, 투여 완료 2시간 후 혈액배양을 시행한다.</button>
-                <button class="choice-btn" data-ans="correct">3. 항생제 전 혈액배양을 채취하되 45분 이상 지연되지 않게 하며 인지 후 1시간 이내 투여한다.</button>
+                ${isDoc ? `
+                  <button class="choice-btn" data-ans="wrong1">1. 원인균 동정이 최우선이므로 혈액배양 2쌍 채취가 지연되더라도 배양이 완전히 끝날 때까지 광범위 항생제 투여를 보류한다.</button>
+                  <button class="choice-btn" data-ans="wrong2">2. 패혈성 쇼크이므로 혈액배양 없이 광범위 항생제를 먼저 정주하고, 투여 완료 2시간 후 혈액배양을 시행한다.</button>
+                  <button class="choice-btn" data-ans="correct">3. 항생제 전 혈액배양을 채취하되 45분 이상 지연되지 않게 하며 인지 후 1시간 이내 투여한다.</button>
+                ` : `
+                  <button class="choice-btn" data-ans="wrong1">1. 처방된 항생제 지연은 절대 불가하므로 혈액배양 채취를 생략하고 알레르기 확인 없이 처방된 항생제부터 즉시 투여한다.</button>
+                  <button class="choice-btn" data-ans="wrong2">2. 혈액배양이 완전히 끝날 때까지 담당의 보고 없이 대기하며, 2시간이 지나더라도 채혈 완료 후 항생제를 준비한다.</button>
+                  <button class="choice-btn" data-ans="correct">3. 항생제 전 혈액배양을 우선 시도하되 지연 시 즉시 보고해 1시간 내 투여를 지키고 알레르기를 재확인한다.</button>
+                `}
               </div>
               <div id="s3-bc2-fb" style="margin-top:10px;"></div>
             </div>
@@ -711,13 +717,13 @@
           body.innerHTML = `
             ${pumpStatus}
             <div class="action-section">
-              <h4>Step 1/2 · ${isNurse ? "응급실 패혈증 수액 주입 및 젖산 추적 간호 (간호 실무)" : "초기 수액 소생 및 젖산 추적 원칙 (SSC 2021)"}</h4>
-              <p>${isNurse ? "체중 60 kg 패혈성 쇼크 환자(MAP 57, Lactate 4.8)의 초기 수액 소생과 검사 추적에 대한 올바른 간호 실무는?" : "체중 60 kg 환자에서 패혈증 유도 저혈압(MAP 57)과 고젖산혈증(4.8 mmol/L)이 확인되었습니다. 가장 적절한 초기 수액 소생 및 젖산 추적 전략은?"}</p>
+              <h4>Step 1/2 · ${isNurse ? "처방 수액 급속 주입 중 간호 관찰 & 이상 징후 모니터링" : "초기 수액 소생 처방 및 젖산 추적 원칙 (SSC 2021)"}</h4>
+              <p>${isNurse ? "담당의 처방대로 균형 정질액 1,800 mL(30 mL/kg)를 급속 주입하는 중입니다. 71세 패혈성 쇼크 환자에서 간호사가 반드시 병행해야 할 핵심 모니터링은?" : "체중 60 kg 환자에서 패혈증 유도 저혈압(MAP 57)과 고젖산혈증(4.8 mmol/L)이 확인되었습니다. 가장 적절한 초기 수액 소생 및 젖산 추적 전략은?"}</p>
               <div class="choice-list" id="s3-sep1-choices">
                 ${isNurse ? `
-                  <button class="choice-btn" data-ans="correct">1. 체중 60kg 기준 처방 균형 정질액 1,800 mL(30 mL/kg)를 신속 주입하고 2~4시간 내 젖산 재검을 확인한다.</button>
-                  <button class="choice-btn" data-ans="wrong1">2. 71세 고령 환자의 수액 과부하 우려가 있으므로 0.9% 생리식염수 500 mL만 시간당 100 mL로 유지하며 경과를 본다.</button>
-                  <button class="choice-btn" data-ans="wrong2">3. 수액 소생은 중심정맥관 확보 후로 보류하고 현재 걸려 있는 수액만 시간당 50 mL로 유지하며 관찰한다.</button>
+                  <button class="choice-btn" data-ans="correct">1. 주입 중 혈압(MAP)·호흡·SpO2·소변량·폐 수포음을 밀착 관찰하고 2~4시간 내 젖산 재검을 확인한다.</button>
+                  <button class="choice-btn" data-ans="wrong1">2. 수액 주입이 끝날 때까지 혈압·산소포화도 측정은 보류하고, 12시간 뒤 다음 근무조에 소변량과 젖산 추적을 넘긴다.</button>
+                  <button class="choice-btn" data-ans="wrong2">3. 고령 환자이므로 담당의 상의 없이 주입 속도를 임의로 시간당 100 mL로 낮춘 뒤 활력징후만 2시간마다 측정한다.</button>
                 ` : `
                   <button class="choice-btn" data-ans="correct">1. 균형 정질액 30 mL/kg(1,800 mL)을 신속 투여하고, 젖산 >2 mmol/L이므로 2~4시간 내 재측정한다.</button>
                   <button class="choice-btn" data-ans="wrong1">2. 71세 고령 환자의 폐부종 위험이 크므로 0.9% 생리식염수 500 mL만 시간당 100 mL로 유지하고 12시간 뒤 젖산을 재검한다.</button>
@@ -738,7 +744,7 @@
                 api.penalize(15, "SSC 2021 패혈증 수액 소생(30 mL/kg 균형 정질액) 또는 젖산 재측정 위반");
                 body.querySelector("#s3-sep1-fb").innerHTML = `
                   <div class="feedback-box danger">
-                    <strong>부적절한 수액 소생!</strong> SSC 2021은 저혈압·젖산 ≥4 mmol/L 시 <strong>균형 정질액 ≥30 mL/kg</strong>(60kg = 1,800 mL) 신속 주입 및 2~4시간 내 젖산 재측정을 권고합니다.
+                    <strong>부적절한 수액 소생!</strong> SSC 2021은 저혈압·젖산 ≥4 mmol/L 시 <strong>균형 정질액 ≥30 mL/kg</strong>(60kg = 1,800 mL) 신속 주입과 활력징후·폐부종·소변량 밀착 관찰, 2~4시간 내 젖산 재측정을 권고합니다.
                   </div>
                 `;
               }
@@ -750,15 +756,15 @@
         if (step === 2) {
           body.innerHTML = `
             ${pumpStatus}
-            <div class="feedback-box safe">✓ Step 1/2 완료: 균형 정질액 30 mL/kg(1,800 mL) 신속 투여 및 2~4시간 내 젖산 재측정 설정</div>
+            <div class="feedback-box safe">✓ Step 1/2 완료: 균형 정질액 30 mL/kg(1,800 mL) 신속 투여·모니터링 및 2~4시간 내 젖산 재측정 설정</div>
             <div class="action-section">
-              <h4>Step 2/2 · ${isNurse ? "승압제(Norepinephrine) 안전 주입 및 말초 라인 모니터링 (간호 실무)" : "1차 승압제 선택, 목표 혈압 및 투여 경로"}</h4>
-              <p>${isNurse ? "저혈압(MAP 58)이 지속되어 담당의가 Norepinephrine 주입을 처방했으나 중심정맥관(CVC) 삽입이 지연되고 있습니다. 가장 안전한 응급 간호 수행은?" : "수액 소생 중에도 MAP가 58 mmHg로 저혈압이 지속되며 중심정맥관(CVC) 삽입은 15분 이상 지연되고 있습니다. 가장 올바른 승압제 전략은?"}</p>
+              <h4>Step 2/2 · ${isNurse ? "승압제(Norepinephrine) 말초정맥 주입 간호 안전 수칙" : "1차 승압제 약리 선택, 목표 혈압 및 투여 경로"}</h4>
+              <p>${isNurse ? "담당의가 처방한 Norepinephrine을 중심정맥관 확보 전 근위부 말초정맥으로 단기 주입합니다. 간호사가 지켜야 할 가장 중요한 투약 안전 수칙은?" : "수액 소생 중에도 MAP가 58 mmHg로 저혈압이 지속되며 중심정맥관(CVC) 삽입은 15분 이상 지연되고 있습니다. 가장 올바른 승압제 전략은?"}</p>
               <div class="choice-list" id="s3-sep2-choices">
                 ${isNurse ? `
-                  <button class="choice-btn" data-ans="wrong1">1. 승압제는 중심정맥관 확보 전까지 말초 투여를 전면 중단하고, 수축기 혈압 140 이상을 목표로 단독 증량한다.</button>
-                  <button class="choice-btn" data-ans="correct">2. Norepinephrine 전용 라인으로 MAP ≥65를 추적하며, 근위부 말초 단기 주입 시 혈관외유출·국소 허혈을 집중 관찰한다.</button>
-                  <button class="choice-btn" data-ans="wrong2">3. 승압제와 항생제를 같은 말초정맥관 3-way로 동시 급속 주입하고 혈압은 1시간 간격으로 확인한다.</button>
+                  <button class="choice-btn" data-ans="wrong1">1. 승압제 주입 중 같은 말초 라인의 3-way로 항생제와 수액 볼루스를 수시로 동시 주입하며 혈압은 1시간마다 확인한다.</button>
+                  <button class="choice-btn" data-ans="correct">2. Norepinephrine 전용 라인으로 MAP ≥65를 추적하고, 삽입부 창백·냉감·부종 등 혈관외유출을 수시 관찰한다.</button>
+                  <button class="choice-btn" data-ans="wrong2">3. 말초정맥 승압제 주입은 절대 불가하므로 중심정맥관이 끝날 때까지 저혈압 상태로 펌프를 정지해 둔다.</button>
                 ` : `
                   <button class="choice-btn" data-ans="wrong1">1. 신장 관류 보호를 위해 저용량 Dopamine을 1차 승압제로 시작하고, 중심정맥관 삽입 전까지 승압제 말초 투여는 절대 금지한다.</button>
                   <button class="choice-btn" data-ans="wrong2">2. Phenylephrine을 1차 약제로 선택해 수축기 혈압 140 mmHg 이상을 목표로 조절하며, 동맥관 확보 전까지 수액만 유지한다.</button>
@@ -968,6 +974,7 @@
         return;
       }
 
+      const isNurse = api.isNurseTrack();
       let step = api.getFlag("isoStep1Done") ? 2 : 1;
       if (preferredStep === 2 && !api.getFlag("isoStep1Done")) {
         step = 1;
@@ -977,12 +984,18 @@
         if (step === 1) {
           body.innerHTML = `
             <div class="action-section">
-              <h4>Step 1/2 · 비말주의 환자의 에어로졸 발생 시술(AGP) 격리 전환</h4>
-              <p><strong>인플루엔자 A 양성</strong> 및 <strong>수막구균성 수막염 감별 중</strong>인 환자에서 곧 <strong>응급 기관내삽관(AGP)</strong>을 시행합니다. 감염관리 원칙으로 가장 옳은 것은?</p>
+              <h4>Step 1/2 · ${isNurse ? "응급 기도삽관(AGP) 보조 시 간호사 보호구(PPE) 및 환경 수칙" : "비말주의 환자의 에어로졸 발생 시술(AGP) 격리 전환 및 해제 기준"}</h4>
+              <p>${isNurse ? "인플루엔자 A 양성 환자의 응급 기관내삽관(AGP)을 보조합니다. 간호사가 시술 직전 반드시 갖춰야 할 보호구와 환경 조치는?" : "<strong>인플루엔자 A 양성</strong> 및 <strong>수막구균성 수막염 감별 중</strong>인 환자에서 곧 <strong>응급 기관내삽관(AGP)</strong>을 시행합니다. 감염관리 원칙으로 가장 옳은 것은?"}</p>
               <div class="choice-list" id="s3-iso1-choices">
-                <button class="choice-btn" data-ans="wrong1">1. 인플루엔자·수막구균은 비말주의 대상이므로 기관내삽관 시에도 수술용 마스크만 착용하면 충분하며 개방형 처치구역을 유지한다.</button>
-                <button class="choice-btn" data-ans="correct">2. 삽관 등 AGP 시 N95·안면보호구·가운·장갑으로 격상해 밀폐/음압 공간에서 시행하고 유효 항생제 24시간 격리한다.</button>
-                <button class="choice-btn" data-ans="wrong2">3. 수막구균 의심 환자는 공기주의만 적용해 항생제 여부와 무관하게 퇴원 시까지 격리하고 보안경은 생략한다.</button>
+                ${isNurse ? `
+                  <button class="choice-btn" data-ans="wrong1">1. 비말주의 환자이므로 수술용 마스크와 일반 장갑만 착용하고, 빠른 장비 전달을 위해 처치실 출입문을 열어둔다.</button>
+                  <button class="choice-btn" data-ans="wrong2">2. N95 마스크만 착용하면 체액 튐 위험이 없으므로 보안경과 가운은 생략하고 일반 개방 처치구역에서 삽관을 보조한다.</button>
+                  <button class="choice-btn" data-ans="correct">3. 밀착 점검한 N95·보안경·가운·장갑을 착용하고, 출입문을 닫은 상태에서 최소 인원으로 삽관을 보조한다.</button>
+                ` : `
+                  <button class="choice-btn" data-ans="wrong1">1. 인플루엔자·수막구균은 비말주의 대상이므로 기관내삽관 시에도 수술용 마스크만 착용하면 충분하며 개방형 처치구역을 유지한다.</button>
+                  <button class="choice-btn" data-ans="correct">2. 삽관 등 AGP 시 N95·안면보호구·가운·장갑으로 격상해 밀폐/음압 공간에서 시행하고 유효 항생제 24시간 격리한다.</button>
+                  <button class="choice-btn" data-ans="wrong2">3. 수막구균 의심 환자는 공기주의만 적용해 항생제 여부와 무관하게 퇴원 시까지 격리하고 보안경은 생략한다.</button>
+                `}
               </div>
               <div id="s3-iso1-fb" style="margin-top:10px;"></div>
             </div>
@@ -1009,14 +1022,20 @@
 
         if (step === 2) {
           body.innerHTML = `
-            <div class="feedback-box safe">✓ Step 1/2 완료: AGP(기관내삽관) 공기주의 수준 PPE(N95·안면보호구·가운·장갑) 격상 및 수막구균 24시간 항생제 격리 설정</div>
+            <div class="feedback-box safe">✓ Step 1/2 완료: AGP(기관내삽관) 공기주의 수준 PPE(N95·안면보호구·가운·장갑) 격상 및 밀폐 환경 확인</div>
             <div class="action-section">
-              <h4>Step 2/2 · 응급실 → 중환자실(ICU) 구조화 I-PASS (5단계) 인수인계</h4>
-              <p>안정화 처치 후 환자를 중환자실로 이송합니다. <strong>I-PASS(중증도-환자요약-조치목록-상황인지-수신자복창)</strong> 원칙과 임상 사실이 모두 정확한 인계 문안은?</p>
+              <h4>Step 2/2 · ${isNurse ? "응급실 → 중환자실(ICU) 간호 SBAR 핵심 인계" : "응급실 → 중환자실(ICU) 구조화 I-PASS (5단계) 의학적 인수인계"}</h4>
+              <p>${isNurse ? "안정화 후 환자를 중환자실로 이송합니다. 라인 안전·격리·검사 추적이 빠짐없이 정확하게 담긴 간호 SBAR 인계는?" : "안정화 처치 후 환자를 중환자실로 이송합니다. <strong>I-PASS(중증도-환자요약-조치목록-상황인지-수신자복창)</strong> 원칙과 임상 사실이 모두 정확한 인계 문안은?"}</p>
               <div class="choice-list" id="s3-ipass-choices">
-                <button class="choice-btn" data-ans="correct">1. "[I] 중증(Unstable)·패혈성 쇼크. [P] 이서연(F/71, #26-041892, 60kg) Lactate 4.8·MAP 57·K+ 2.8, 인플루엔자 A(+)·수막구균 감별 중. [A] 혈액배양 2쌍·항생제 1h 내 투여, 균형 정질액 1,800mL·Norepinephrine, KCl Premix 이중확인 주입 중. [S] AGP 삽관 N95·보안경 및 2~4h 젖산 재검 필요. [S] ICU 핵심 내용 복창 확인 부탁드립니다."</button>
-                <button class="choice-btn" data-ans="wrong1">2. "[I] 중증(Unstable)·패혈성 쇼크. [P] ER 3번 이서연(71세) Lactate 4.8·저혈압·저칼륨혈증, 호흡기 감염 의심 상태입니다. [A] 기존 IV 허브에서 혈액배양 1쌍 채취 후 생리식염수 500mL와 Dopamine 시작, KCl 원액 정주 완료했습니다. [S] 비말주의이므로 삽관 시에도 수술용 마스크 유지하며 12시간 뒤 젖산 재검 예정입니다. [S] 별도 복창 없이 차트 확인 후 인계 마무리 부탁드립니다."</button>
-                <button class="choice-btn" data-ans="wrong2">3. "[I] 준중증(Watcher)·고열 환자. [P] 이서연(F/71, #26-041892) Lactate 4.8·BP 78/46·K+ 2.8 내원. [A] 혈액배양 지연으로 광범위 항생제는 ICU 도착 후 시작 예정이며 HES 1,000mL 주입 중. [S] KCl은 단독 확인 후 급속 희석 투여 중이고 격리는 퇴원 시까지 유지. [S] 도착 즉시 주요 계획 복창 부탁드립니다."</button>
+                ${isNurse ? `
+                  <button class="choice-btn" data-ans="wrong1">1. "[S] ER 3번 이서연 환자 패혈성 쇼크로 ICU 전원합니다. [B] 71세 고열·저혈압·K+ 2.8, 인플루엔자 양성 확인되었습니다. [A] 현재 말초 라인 1개에 승압제와 항생제를 3-way로 함께 급속 주입 중입니다. [R] 비말주의 1인실 배정과 KCl 원액 신속 보충 및 12시간 뒤 젖산 재검 확인 부탁드립니다."</button>
+                  <button class="choice-btn" data-ans="correct">2. "[S] ER 3번 이서연(#26-041892) 패혈성 쇼크로 ICU 이송합니다. [B] 71세·60kg, MAP 57·Lactate 4.8·K+ 2.8, 인플루엔자 A(+). [A] 혈액배양 2쌍·항생제, Norepinephrine 전용라인·KCl Premix 이중확인 주입 중. [R] AGP N95 격리 유지, 말초 삽입부 관찰 및 2~4h 젖산 재검 인계합니다."</button>
+                  <button class="choice-btn" data-ans="wrong2">3. "[S] ER 3번 이서연(#26-041892) 고열·저혈압으로 ICU 이송합니다. [B] 71세·60kg, Lactate 4.8·K+ 2.8, 인플루엔자 양성 상태입니다. [A] 혈액배양 1쌍 채취 후 수액은 100mL/hr 유지 중이며 말초 승압제는 전면 보류했습니다. [R] 중심정맥관 확보 후 항생제·수액 소생 시작 및 일반 병실 배정 부탁드립니다."</button>
+                ` : `
+                  <button class="choice-btn" data-ans="correct">1. "[I] 중증(Unstable)·패혈성 쇼크. [P] 이서연(F/71, #26-041892, 60kg) Lactate 4.8·MAP 57·K+ 2.8, 인플루엔자 A(+)·수막구균 감별 중. [A] 혈액배양 2쌍·항생제 1h 내 투여, 균형 정질액 1,800mL·Norepinephrine, KCl Premix 이중확인 주입 중. [S] AGP 삽관 N95·보안경 및 2~4h 젖산 재검 필요. [S] ICU 핵심 내용 복창 확인 부탁드립니다."</button>
+                  <button class="choice-btn" data-ans="wrong1">2. "[I] 중증(Unstable)·패혈성 쇼크. [P] ER 3번 이서연(71세) Lactate 4.8·저혈압·저칼륨혈증, 호흡기 감염 의심 상태입니다. [A] 기존 IV 허브에서 혈액배양 1쌍 채취 후 생리식염수 500mL와 Dopamine 시작, KCl 원액 정주 완료했습니다. [S] 비말주의이므로 삽관 시에도 수술용 마스크 유지하며 12시간 뒤 젖산 재검 예정입니다. [S] 별도 복창 없이 차트 확인 후 인계 마무리 부탁드립니다."</button>
+                  <button class="choice-btn" data-ans="wrong2">3. "[I] 준중증(Watcher)·고열 환자. [P] 이서연(F/71, #26-041892) Lactate 4.8·BP 78/46·K+ 2.8 내원. [A] 혈액배양 지연으로 광범위 항생제는 ICU 도착 후 시작 예정이며 HES 1,000mL 주입 중. [S] KCl은 단독 확인 후 급속 희석 투여 중이고 격리는 퇴원 시까지 유지. [S] 도착 즉시 주요 계획 복창 부탁드립니다."</button>
+                `}
               </div>
               <div id="s3-ipass-fb" style="margin-top:10px;"></div>
             </div>
