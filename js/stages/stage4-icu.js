@@ -227,8 +227,8 @@
             ${hoverBox(200, 254, 88, 98, 4)}
             <!-- Photorealistic Laminated Contact Precaution Sign tucked inside the ICU glass door acrylic holder -->
             <g id="s4-iso-placard" opacity="0" pointer-events="none" transform="matrix(1, 0.035, 0, 1, 0, -8)" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.52));">
-              <image href="assets/images/sign-contact.jpg" x="206" y="259" width="76" height="88" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.66) contrast(1.06) saturate(0.84);"/>
-              <rect x="206" y="259" width="76" height="88" fill="url(#s4-acrylic-sheen)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <image href="assets/images/sign-contact.jpg" x="211" y="257" width="66" height="92" preserveAspectRatio="xMidYMid meet" style="filter: brightness(0.68) contrast(1.05) saturate(0.86);"/>
+              <rect x="211" y="257" width="66" height="92" fill="url(#s4-acrylic-sheen)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
             </g>
           </g>
 

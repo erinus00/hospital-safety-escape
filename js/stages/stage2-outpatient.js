@@ -222,8 +222,8 @@
             ${hoverBox(96, 222, 118, 130, 4)}
             <!-- Photorealistic Laminated Airborne Precaution Sign tucked inside the door acrylic holder -->
             <g id="s2-iso-placard" opacity="0" pointer-events="none" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.42));">
-              <image href="assets/images/sign-airborne.jpg" x="108" y="232" width="94" height="112" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.78) contrast(1.04) saturate(0.90);"/>
-              <rect x="108" y="232" width="94" height="112" fill="url(#s2-acrylic-sheen)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+              <image href="assets/images/sign-airborne.jpg" x="115" y="232" width="80" height="112" preserveAspectRatio="xMidYMid meet" style="filter: brightness(0.78) contrast(1.04) saturate(0.92);"/>
+              <rect x="115" y="232" width="80" height="112" fill="url(#s2-acrylic-sheen)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
             </g>
 
             ${hoverBox(442, 268, 104, 132, 8)}

@@ -222,8 +222,8 @@
             ${hoverBox(98, 220, 120, 134, 4)}
             <!-- Photorealistic Laminated Contact Precaution Sign tucked inside the door acrylic holder -->
             <g id="iso-door-placard" opacity="0" pointer-events="none" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));">
-              <image href="assets/images/sign-contact.jpg" x="108" y="232" width="96" height="114" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.75) contrast(1.04) saturate(0.88);"/>
-              <rect x="108" y="232" width="96" height="114" fill="url(#s1-acrylic-sheen)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+              <image href="assets/images/sign-contact.jpg" x="115" y="232" width="82" height="114" preserveAspectRatio="xMidYMid meet" style="filter: brightness(0.76) contrast(1.04) saturate(0.90);"/>
+              <rect x="115" y="232" width="82" height="114" fill="url(#s1-acrylic-sheen)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
             </g>
 
             ${hoverBox(4, 548, 268, 332, 8)}

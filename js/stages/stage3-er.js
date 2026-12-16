@@ -222,8 +222,8 @@
             ${hoverBox(198, 290, 96, 94, 4)}
             <!-- Photorealistic Laminated Airborne/AGP Sign tucked inside the glass door acrylic holder -->
             <g id="s3-iso-placard" opacity="0" pointer-events="none" style="filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));">
-              <image href="assets/images/sign-airborne.jpg" x="204" y="294" width="84" height="86" preserveAspectRatio="xMidYMid slice" style="filter: brightness(0.68) contrast(1.06) saturate(0.86);"/>
-              <rect x="204" y="294" width="84" height="86" fill="url(#s3-acrylic-sheen)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <image href="assets/images/sign-airborne.jpg" x="213" y="292" width="66" height="92" preserveAspectRatio="xMidYMid meet" style="filter: brightness(0.70) contrast(1.05) saturate(0.88);"/>
+              <rect x="213" y="292" width="66" height="92" fill="url(#s3-acrylic-sheen)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
             </g>
 
             ${hoverBox(458, 240, 140, 206, 8)}
