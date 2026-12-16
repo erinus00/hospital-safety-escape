@@ -35,15 +35,15 @@
     startButtonLabel: "수술실 감사 시작",
     introTitle: "중앙수술실 OR 7 — WHO 수술안전 체크리스트 · SSI 번들 · 멸균 · 계수 감사",
     introHtml: `
-      <p style="margin-top:0;"><strong>09:10, 본관 중앙수술실 7번 방 (OR 7).</strong> 정형외과 정규 수술의 마취 유도가 막 완료되고 피부 절개 5분 전 시점, 원내 환자안전·감염관리 최종 감사가 가동되며 <strong>CODE: SAFE WARD (STAGE 05 · FINAL)</strong>가 발령되었습니다.</p>
+      <p style="margin-top:0;"><strong>09:10, 본관 중앙수술실 7번 방 (OR 7).</strong> 정형외과 정규 수술의 전신마취(기관내삽관)가 막 완료되고 피부 절개 5분 전 시점, 원내 환자안전·감염관리 최종 감사가 가동되며 <strong>CODE: SAFE WARD (STAGE 05 · FINAL)</strong>가 발령되었습니다.</p>
       <p><strong>정민호 환자(M/58, #26-092411, 78kg, 당뇨병)</strong>는 <strong>우측 슬관절 전치환술(Right TKA)</strong>을 앞두고 있습니다. 지금 수술실 내부에는 자칫하면 치명적 적신호사건이나 인공관절 감염으로 이어질 <strong>4가지 수술 안전·감염관리 위험요인</strong>이 동시에 포착되고 있습니다.</p>
       <ul style="margin:10px 0 0; padding-left:18px;">
-        <li>화면에는 위험 표식이 제공되지 않습니다. 수술대 환자 방포, 피부준비 트레이, 마취기·가온기, 멸균 기구 테이블, 거즈 카운터 백, 수술실 EMR 보드, 손소독 스테이션을 직접 클릭해 조사하십시오.</li>
+        <li>화면에는 위험 표식이 제공되지 않습니다. 수술대 환자 방포, 피부준비 트레이, 마취기·항생제 수액, 멸균 기구 테이블, 거즈 카운팅 카트·킥버킷, 수술실 EMR·X-ray 화면, 손소독 스테이션을 직접 클릭해 조사하십시오.</li>
         <li>멸균 기구 테이블(Back Table) 접근 전 <strong>외과적 손소독(WHO Moment 2)</strong> 준수 여부가 실시간 감시됩니다.</li>
         <li>4가지 수술 안전·SSI 번들 위험요인을 모두 해결하고, 도출된 <strong>4자리 임상 승인 코드</strong>를 출입문 단말기에 입력하면 최종 통과합니다.</li>
       </ul>
     `,
-    initialObservation: "중앙수술실 OR 7에 진입했습니다. 벽면 수술실 EMR 보드, 마취기 모니터, 수술대 환자 방포 부위, 피부준비 트레이, 멸균 기구 테이블, 거즈 카운터 백, 손소독 스테이션을 직접 확인하십시오.",
+    initialObservation: "중앙수술실 OR 7에 진입했습니다. 벽면 수술실 EMR·X-ray 화면, 마취기·항생제 수액, 수술대 환자 방포 부위, 피부준비 트레이, 멸균 기구 테이블, 거즈 카운팅 카트·킥버킷, 손소독 스테이션을 직접 확인하십시오.",
     codeSlotLabels: ["IPSG", "SSI", "멸균", "계수"],
     initialFlags: {
       surgicalScrubDone: false,
@@ -77,7 +77,7 @@
       {
         id: "m-count",
         title: "거즈·기구 계수 & Sign Out 안전",
-        pendingSummary: "거즈 카운터 백과 수술 계수 현황을 점검해 체내 이물질 잔류 위험을 차단하십시오.",
+        pendingSummary: "거즈 카운팅 카트·킥버킷과 수술 계수 현황을 점검해 체내 이물질 잔류 위험을 차단하십시오.",
         solvedSummary: "거즈 1장 불일치 봉합 중단·재탐색·폐쇄 전 X-ray·3회 2인 계수 및 Sign Out 완료 (코드: 3)"
       }
     ],
@@ -128,7 +128,7 @@
         bundleItems: [
           "최소 3회 2인(소독+순환) 동시·구두 계수: 수술 시작 전(초기) → 체강/근막 폐쇄 전 → 피부 봉합 완료 후(최종)",
           "계수 불일치 시 절차: 즉시 집도의 보고 → 봉합 중단 → 창상·드레이프·바닥·쓰레기통 재탐색 → 미발견 시 폐쇄 전 X-ray 촬영",
-          "수술 거즈는 반드시 방사선 비투과성 실(Radiopaque thread) 부착 제품 사용 및 투명 포켓 카운터 백으로 시각화 관리",
+          "수술 거즈는 반드시 방사선 비투과성 실(Radiopaque thread) 부착 제품 사용 및 카운팅 트레이/방수 시트 위 5장 단위 펼침 정렬·킥버킷 분리 관리",
           "Sign Out: 최종 계수 일치·X-ray 판독 확인, 병리 검체 2지표 라벨링 검증, 마취회복실(PACU) 구조화 인수인계 완료"
         ],
         reference: "AORN Prevention of Unintentionally Retained Surgical Items · WHO Surgical Safety Checklist · KOIHA 4주기"
@@ -169,7 +169,7 @@
         return "외과적 손소독이 완료되었습니다. 전경 왼쪽의 <strong>멸균 기구 테이블(Back Table)</strong>을 클릭해 방포 습윤 침투(Strike-through)와 멸균 무균술을 해결하십시오.";
       }
       if (!api.isMissionDone("m-count")) {
-        return "오른쪽 전경의 <strong>투명 거즈 카운터 백 &amp; 계수 보드</strong>를 클릭해 방사선 비투과성 거즈 1장 불일치 대응과 Sign Out 절차를 완료하십시오.";
+        return "오른쪽 전경의 <strong>거즈 카운팅 카트(5장 단위 배열) &amp; 킥버킷</strong>을 클릭해 방사선 비투과성 거즈 1장 불일치 대응과 Sign Out 절차를 완료하십시오.";
       }
       return "4가지 수술실 안전 감사를 모두 통과했습니다! 왼쪽 양압 출입문 옆 <strong>전자 보안 단말기</strong>를 클릭하고 임상 수첩의 4자리 코드(<code>4623</code>)를 입력하십시오.";
     },
@@ -204,63 +204,68 @@
 
           <!-- NORMAL CONTEXTUAL OBJECT: OVERHEAD DUAL SURGICAL LED LAMPS -->
           <g id="s5-hs-orlamp" class="hotspot" data-hotspot="orlamp">
-            ${hoverBox(612, 148, 452, 124, 10)}
+            ${hoverBox(675, 126, 542, 110, 10)}
           </g>
 
           <!-- NORMAL CONTEXTUAL OBJECT: WALL MEDICAL GAS PANEL -->
           <g id="s5-hs-medgas" class="hotspot" data-hotspot="medgas">
-            ${hoverBox(662, 336, 274, 42, 6)}
+            ${hoverBox(706, 346, 150, 36, 6)}
           </g>
 
           <!-- HOTSPOT 1: ELECTRONIC DOOR SECURITY KEYPAD (FAR LEFT) -->
           <g id="s5-hs-door-lock" class="hotspot" data-hotspot="door">
-            ${hoverBox(48, 336, 48, 70, 6)}
-            <circle id="s5-door-led" cx="72" cy="350" r="2.1" fill="#ef4444" opacity="0.85"/>
+            ${hoverBox(36, 350, 42, 64, 6)}
+            <circle id="s5-door-led" cx="57" cy="364" r="2.1" fill="#ef4444" opacity="0.85"/>
           </g>
 
           <!-- HOTSPOT 2: WALL SURGICAL HAND RUB DISPENSER (WHO MOMENT 2) -->
           <g id="s5-hs-scrub" class="hotspot" data-hotspot="scrub">
-            ${hoverBox(305, 324, 54, 86, 8)}
+            ${hoverBox(274, 322, 50, 92, 8)}
           </g>
 
           <!-- HOTSPOT 3A: ANESTHESIA MACHINE & VITAL SIGNS MONITOR -->
           <g id="s5-hs-anesthesia" class="hotspot" data-hotspot="anesthesia">
-            ${hoverBox(408, 292, 194, 338, 8)}
+            ${hoverBox(332, 274, 234, 376, 8)}
           </g>
 
           <!-- HOTSPOT 3B: IV POLE WITH HANGING PROPHYLACTIC ANTIBIOTIC BAG -->
           <g id="s5-hs-ivpole" class="hotspot" data-hotspot="ivpole">
-            ${hoverBox(602, 254, 54, 192, 8)}
+            ${hoverBox(538, 184, 68, 144, 8)}
           </g>
 
-          <!-- HOTSPOT 4: CENTRAL OPERATING TABLE — DRAPED PATIENT (WRONG-SITE / TIME OUT) -->
+          <!-- HOTSPOT 4: CENTRAL OPERATING TABLE — INTUBATED PATIENT & DRAPED SITE (WRONG-SITE / TIME OUT) -->
           <g id="s5-hs-patient-site" class="hotspot" data-hotspot="patient">
-            ${hoverBox(612, 418, 520, 188, 12)}
+            ${hoverBox(590, 428, 706, 188, 12)}
             <!-- Subtle Green Time-Out Verification Badge (Appears only AFTER solving m-timeout) -->
             <g id="s5-timeout-cleared-mark" opacity="0" pointer-events="none">
-              <rect x="822" y="424" width="128" height="28" rx="6" fill="rgba(16, 185, 129, 0.92)" stroke="#ecfdf5" stroke-width="1.5"/>
-              <text x="886" y="442" text-anchor="middle" fill="#022c22" font-size="11.5" font-weight="800">✓ RIGHT SITE OK</text>
+              <rect x="974" y="444" width="128" height="28" rx="6" fill="rgba(16, 185, 129, 0.92)" stroke="#ecfdf5" stroke-width="1.5"/>
+              <text x="1038" y="462" text-anchor="middle" fill="#022c22" font-size="11.5" font-weight="800">✓ RIGHT SITE OK</text>
             </g>
           </g>
 
           <!-- HOTSPOT 5: ROLLING SKIN PREP TRAY (RAZOR + PREP SWABS + PURPLE MARKER) -->
           <g id="s5-hs-preptray" class="hotspot" data-hotspot="preptray">
-            ${hoverBox(880, 536, 288, 336, 10)}
+            ${hoverBox(838, 584, 264, 308, 10)}
           </g>
 
           <!-- HOTSPOT 6: STERILE BACK TABLE (FOREGROUND LEFT — STRIKE-THROUGH) -->
           <g id="s5-hs-sterile" class="hotspot" data-hotspot="sterile">
-            ${hoverBox(8, 600, 638, 292, 12)}
+            ${hoverBox(92, 614, 724, 282, 12)}
           </g>
 
-          <!-- HOTSPOT 7: SURGICAL SPONGE COUNTER RACK & KICK BUCKET (FOREGROUND RIGHT) -->
+          <!-- HOTSPOT 7A: SURGICAL GAUZE COUNTING CART (FOREGROUND RIGHT — 5+4 FLAT RAYTEC GAUZE) -->
           <g id="s5-hs-count" class="hotspot" data-hotspot="count">
-            ${hoverBox(1182, 436, 346, 444, 10)}
+            ${hoverBox(1118, 556, 424, 338, 10)}
+          </g>
+
+          <!-- HOTSPOT 7B: STAINLESS KICK BUCKET (BESIDE COUNTING CART) -->
+          <g id="s5-hs-kickbucket" class="hotspot" data-hotspot="kickbucket">
+            ${hoverBox(1020, 714, 168, 176, 10)}
           </g>
 
           <!-- HOTSPOT 8: WALL-MOUNTED KNEE X-RAY & SURGICAL EMR MONITOR (FAR RIGHT) -->
           <g id="s5-hs-emr" class="hotspot" data-hotspot="emr">
-            ${hoverBox(1222, 214, 336, 222, 8)}
+            ${hoverBox(1308, 236, 288, 184, 8)}
           </g>
         </svg>
       `;
@@ -289,6 +294,7 @@
       }
       if (api.isMissionDone("m-count")) {
         document.getElementById("s5-hs-count")?.classList.add("resolved");
+        document.getElementById("s5-hs-kickbucket")?.classList.add("resolved");
       }
       if (api.allMissionsDone()) {
         document.getElementById("s5-door-led")?.setAttribute("fill", "#22c55e");
@@ -335,6 +341,7 @@
       bind("s5-hs-preptray", () => openSsiBundleModal(api));
       bind("s5-hs-sterile", () => openSterileFieldModal(api, svgRoot));
       bind("s5-hs-count", () => openSurgicalCountModal(api, svgRoot));
+      bind("s5-hs-kickbucket", () => openSurgicalCountModal(api, svgRoot));
       bind("s5-hs-door-lock", () => openDoorLockModal(api));
 
       // Sync visual states if re-rendered
@@ -883,10 +890,10 @@
     const isDoc = api.isDoctorTrack();
     api.addClue(
       "s5-count",
-      "거즈 카운터 백 불일치 (29 / 30)",
-      "개봉 총 거즈 30장(초기 20 + 추가 10) 중 투명 10칸 카운터 백에 9장만 확인(마지막 10번째 칸 비어 있음) — 방사선 비투과성 거즈 1장 행방불명."
+      "거즈 카운팅 카트 불일치 (29 / 30)",
+      "개봉 총 거즈 30장(초기 20 + 추가 10) 중 카운팅 시트 위 5장 단위 정렬에서 9장만 확인(아랫줄 5번째 자리 공백) — 방사선 비투과성 거즈 1장 행방불명."
     );
-    api.setObservation("투명 10칸 거즈 카운터 백을 근접 확인했습니다. 총 30장 중 29장만 확인되고 10번째 칸이 비어 있습니다(1장 불일치)!");
+    api.setObservation("거즈 카운팅 카트와 킥버킷을 근접 확인했습니다. 방수 시트 위 5장 단위 배열에서 총 30장 중 29장만 확인되고 10번째 자리가 비어 있습니다(1장 불일치)!");
 
     api.openModal("RETENTION PREVENTION · SIGN OUT", "거즈·기구 계수(Surgical Count) & Sign Out", (body) => {
       if (api.isMissionDone("m-count")) {
@@ -905,9 +912,9 @@
       function render() {
         const photoHtml = `
           <div class="clinical-photo-card">
-            <img src="assets/images/stage5-count-closeup.jpg" alt="수술실 투명 10칸 거즈 카운터 백 — 10번째 칸 비어 있음" />
+            <img src="assets/images/stage5-count-closeup.jpg" alt="수술실 거즈 카운팅 트레이 — 5장 단위 펼침 배열 중 1장 공백과 링 포셉, 킥버킷" />
             <div class="clinical-photo-caption">
-              <div><strong>투명 10칸 거즈 카운터 백 근접 관찰</strong> · 파란 방사선 비투과성 실 거즈 9장 확인 / 마지막 1칸 공백 (총 29/30)</div>
+              <div><strong>거즈 카운팅 트레이 근접 관찰</strong> · 방수 시트 위 파란 방사선 비투과성 실 거즈 5+4=9장 펼침 배열 / 마지막 1자리 공백 (총 29/30)</div>
             </div>
           </div>
           ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 가이드:</strong> 거즈가 1장이라도 맞지 않으면 <strong>즉시 봉합을 멈추고 재탐색</strong>하며, 찾지 못하면 <strong>봉합 완료 전 수술실 내 이동식 X-ray</strong>로 잔류 여부를 반드시 확인해야 합니다.</div>` : ""}
