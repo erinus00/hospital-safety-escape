@@ -2,8 +2,17 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAFE WARD" />
+  <meta name="format-detection" content="telephone=no" />
   <title>CODE: SAFE WARD — 병원 감염관리 · 환자안전 방탈출 시뮬레이션</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon-180.png" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -43,9 +52,18 @@
                 <button type="button" class="seg-btn" data-level="expert">시니어 · 전문가 (고난도)</button>
               </div>
             </div>
+
+            <div class="profile-field">
+              <span class="profile-field-label">3. 출제 영역 비중 선택 (환자안전 · 감염관리)</span>
+              <div class="seg-group" id="focus-selector">
+                <button type="button" class="seg-btn active" data-focus="balanced">⚖️ 반반 (균형)</button>
+                <button type="button" class="seg-btn" data-focus="safety">🛡️ 환자안전 위주</button>
+                <button type="button" class="seg-btn" data-focus="hai">🦠 감염관리 위주</button>
+              </div>
+            </div>
           </div>
           <div id="profile-summary-strip" class="profile-summary-strip">
-            선택된 트랙: <strong>간호사 · 학생/신규</strong> — 간호 실무·감염관리 중심 문항 · 감점 30% 완화 · 입문 임상 가이드 제공
+            선택된 트랙: <strong>간호사 · 입문 · ⚖️ 균형(50:50)</strong> — 환자안전(50%) · 감염관리(50%) 균형 구성 · 감점 30% 완화 · 입문 임상 가이드 제공
           </div>
         </section>
 
@@ -142,6 +160,7 @@
             <button id="btn-audio-toggle" class="hud-btn ghost audio-btn" type="button">🔊 소리</button>
             <input id="audio-volume-slider" class="volume-slider" type="range" min="0" max="100" value="55" aria-label="볼륨 조절" />
           </div>
+          <button id="btn-touch-scan" class="hud-btn ghost" type="button" title="터치/클릭 가능한 모든 장비 영역을 1.8초간 중립 표시 (스포일러 없음)">🔍 영역 스캔</button>
           <button id="btn-emergency-drill" class="hud-btn danger-outline" title="랜덤 돌발 위급 상황 즉시 훈련 (플레이 중에도 무작위 발생)">🚨 돌발 상황</button>
           <button id="btn-bundles" class="hud-btn ghost" title="의료관련감염 및 환자안전 번들 지침 열람">번들 지침</button>
           <button id="btn-hint" class="hud-btn accent-outline">힌트</button>
@@ -155,6 +174,7 @@
         <section class="scene-column">
           <div class="scene-frame">
             <div id="scene-container" class="scene-container"></div>
+            <div id="scene-emergency-fx" class="scene-emergency-fx hidden" aria-hidden="true"></div>
             <div id="scene-toast-layer" class="toast-layer"></div>
           </div>
 
@@ -162,7 +182,7 @@
           <div class="observation-bar">
             <div class="obs-badge">임상 관찰 기록</div>
             <p id="obs-text" class="obs-text">
-              병실 내 주요 오브젝트에 마우스를 올리고 클릭하여 감염관리 및 환자안전 위험요인을 조사하십시오.
+              현장 내 주요 오브젝트를 직접 클릭(터치)하여 감염관리 및 환자안전 위험요인을 조사하십시오.
             </p>
           </div>
         </section>
@@ -270,6 +290,7 @@
   <!-- Stage registry & engine (works cleanly on file:// and http:// without bundler) -->
   <script defer src="js/audio.js"></script>
   <script defer src="js/bundles.js"></script>
+  <script defer src="js/focus-modules.js"></script>
   <script defer src="js/emergencies.js"></script>
   <script defer src="js/stages/stage1-ward.js"></script>
   <script defer src="js/stages/stage2-outpatient.js"></script>

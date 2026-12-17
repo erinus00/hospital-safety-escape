@@ -22,6 +22,23 @@
   let bustleTimer = null;
   let paIndex = 0;
   let patientIndex = 0;
+  let audioUnlocked = false;
+  let cachedVoices = [];
+
+  function refreshVoices() {
+    if (!window.speechSynthesis) return;
+    try {
+      const list = window.speechSynthesis.getVoices();
+      if (list && list.length > 0) cachedVoices = list;
+    } catch (_) {}
+  }
+
+  if (window.speechSynthesis) {
+    refreshVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
 
   const STAGE_SCRIPTS = {
     "stage1-ward": {
@@ -126,6 +143,37 @@
     }
     return ctx;
   }
+
+  // Reliable iOS / iPadOS Safari gesture unlock for Web Audio & SpeechSynthesis
+  function unlockAudio() {
+    const audioCtx = ensureContext();
+    if (audioCtx && !audioUnlocked) {
+      try {
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        const silentBuf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = silentBuf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+        audioUnlocked = true;
+      } catch (_) {}
+    }
+    refreshVoices();
+  }
+
+  // Auto-unlock on the very first touch/click gesture (essential on iPadOS Safari)
+  ["touchstart", "pointerdown", "click", "keydown"].forEach((evName) => {
+    window.addEventListener(evName, unlockAudio, { passive: true, capture: true, once: true });
+  });
+
+  // Resume audio smoothly when returning to the iPad PWA / Safari tab
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && ctx && ctx.state === "suspended" && activeStageId && !muted) {
+      ctx.resume().catch(() => {});
+    }
+  });
 
   function updateMasterGain() {
     if (masterGain && ctx) {
@@ -240,7 +288,7 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "ko-KR";
-      const voices = window.speechSynthesis.getVoices() || [];
+      const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || cachedVoices || [];
       const koVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("ko"));
       if (koVoice) utter.voice = koVoice;
       utter.rate = 1.0;
@@ -449,19 +497,72 @@
     });
   }
 
-  function playEmergencyAlert(paText) {
+  function playEmergencyMotionSfx(emergencyId) {
     if (muted) return;
-    playEmergencyKlaxon();
+    ensureContext();
+    switch (emergencyId) {
+      case "emg-fire":
+        // Fire crackle + smoke whoosh before alarm
+        playBurstNoise(0.9, 980, 0.9, 0.22, 0.0);
+        playBurstNoise(0.7, 1850, 1.4, 0.14, 0.25);
+        playTone(440, 0.22, "sawtooth", 0.07, 0.05);
+        break;
+      case "emg-fall":
+        // Heavy dull impact thud ("쿵!") + subtle metallic bedrail clatter
+        playTone(95, 0.24, "sine", 0.32, 0.0);
+        playTone(58, 0.34, "triangle", 0.28, 0.02);
+        playBurstNoise(0.28, 320, 0.8, 0.28, 0.0);
+        playTone(620, 0.09, "triangle", 0.06, 0.22);
+        playTone(490, 0.11, "triangle", 0.05, 0.31);
+        break;
+      case "emg-nsi":
+        // Sharp metallic prick / sudden sting alert
+        playTone(1760, 0.08, "sawtooth", 0.09, 0.0);
+        playTone(1180, 0.12, "triangle", 0.08, 0.07);
+        break;
+      case "emg-self-extubation":
+        // Ventilator disconnect whoosh + urgent desat double-alarm
+        playBurstNoise(0.65, 1450, 1.2, 0.18, 0.0);
+        playTone(1040, 0.13, "square", 0.06, 0.12);
+        playTone(820, 0.13, "square", 0.06, 0.28);
+        playTone(640, 0.16, "square", 0.06, 0.44);
+        break;
+      case "emg-cvc-dislodge":
+      case "emg-transfusion":
+        // Urgent high-acuity arterial/vascular monitor crash
+        playTone(880, 0.12, "sawtooth", 0.07, 0.0);
+        playTone(660, 0.12, "sawtooth", 0.07, 0.15);
+        playTone(520, 0.22, "sawtooth", 0.07, 0.30);
+        break;
+      case "emg-blood-spill":
+        // Shattering glass tube + splash
+        playBurstNoise(0.24, 3400, 1.8, 0.22, 0.0);
+        playTone(2100, 0.08, "triangle", 0.07, 0.02);
+        playTone(1640, 0.10, "triangle", 0.06, 0.08);
+        playBurstNoise(0.35, 900, 0.9, 0.16, 0.12);
+        break;
+      default:
+        break;
+    }
+  }
+
+  function playEmergencyAlert(paText, emergencyId) {
+    if (muted) return;
+    if (emergencyId) playEmergencyMotionSfx(emergencyId);
+    setTimeout(() => {
+      if (!muted) playEmergencyKlaxon();
+    }, emergencyId ? 380 : 0);
     if (paText) {
       setTimeout(() => {
         if (!muted && activeStageId) {
           speakPaAnnouncement(paText);
         }
-      }, 1050);
+      }, emergencyId ? 1450 : 1050);
     }
   }
 
   window.SafeWardAudio = {
+    unlock: unlockAudio,
     startStageAmbience,
     stopStageAmbience,
     playSfx,

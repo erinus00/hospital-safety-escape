@@ -86,8 +86,11 @@
     activeStage: null,
     profile: {
       role: "nurse",
-      level: "novice"
+      level: "novice",
+      focus: "balanced"
     },
+    focusConfig: null,
+    focusDone: {},
     score: 100,
     elapsedSec: 0,
     timerHandle: null,
@@ -105,11 +108,21 @@
     seenEmergencyIds: new Set()
   };
 
+  function getFocusMeta(focusId) {
+    const map = window.SafeWardFocus?.FOCUS_META || {
+      balanced: { id: "balanced", label: "⚖️ 반반 (균형)", short: "균형(50:50)", desc: "환자안전(50%) · 감염관리(50%) 균형 구성" },
+      safety: { id: "safety", label: "🛡️ 환자안전 위주", short: "환자안전 위주", desc: "환자안전 집중(~70%) + 핵심 감염관리(~30%) 유지" },
+      hai: { id: "hai", label: "🦠 감염관리 위주", short: "감염관리 위주", desc: "감염관리 집중(~70%) + 핵심 환자안전(~30%) 유지" }
+    };
+    return map[focusId] || map.balanced;
+  }
+
   function loadSavedProfile() {
     try {
       const saved = JSON.parse(localStorage.getItem("safeward_profile") || "null");
       if (saved && ROLE_META[saved.role] && LEVEL_META[saved.level]) {
-        state.profile = { role: saved.role, level: saved.level };
+        const focus = ["balanced", "safety", "hai"].includes(saved.focus) ? saved.focus : "balanced";
+        state.profile = { role: saved.role, level: saved.level, focus };
       }
     } catch (_) {}
   }
@@ -123,13 +136,18 @@
   function getProfileInfo() {
     const r = ROLE_META[state.profile.role] || ROLE_META.nurse;
     const l = LEVEL_META[state.profile.level] || LEVEL_META.novice;
+    const f = getFocusMeta(state.profile.focus);
     return {
       role: state.profile.role,
       level: state.profile.level,
+      focus: f.id,
       roleLabel: r.label,
       roleShort: r.short,
       levelLabel: l.label,
       levelShort: l.short,
+      focusLabel: f.label,
+      focusShort: f.short,
+      focusDesc: f.desc,
       penaltyScale: l.penaltyScale,
       maxHints: l.maxHints,
       isDoctor: state.profile.role === "doctor",
@@ -147,12 +165,15 @@
     document.querySelectorAll("#level-selector .seg-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.level === p.level);
     });
+    document.querySelectorAll("#focus-selector .seg-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.focus === p.focus);
+    });
     const strip = $("profile-summary-strip");
     if (strip) {
       const trackDesc = p.isDoctor
-        ? "공통 감염관리·환자안전 + <strong>의사 전용 심화 임상·처방 판단 문항 추가</strong>"
-        : "<strong>간호 실무·무균술·이중확인·모니터링 중심 문항</strong>으로 최적화";
-      strip.innerHTML = `선택된 트랙: <strong>${p.roleShort} · ${p.levelShort}</strong> — ${trackDesc} · ${LEVEL_META[p.level].desc}`;
+        ? "공통 + <strong>의사 심화 처방 문항</strong>"
+        : "<strong>간호 실무·모니터링 중심</strong>";
+      strip.innerHTML = `선택된 트랙: <strong>${p.roleShort} · ${p.levelShort} · ${p.focusLabel}</strong> — ${p.focusDesc} · ${trackDesc} · ${LEVEL_META[p.level].desc}`;
     }
   }
 
@@ -221,12 +242,49 @@
     setTimeout(() => el.classList.add("hidden"), 1750);
   }
 
+  let emergencyModalDelayHandle = null;
+
+  function startEmergencySceneFx(emergencyId) {
+    const fxLayer = $("scene-emergency-fx");
+    const frame = document.querySelector(".scene-frame");
+    if (fxLayer && window.SafeWardEmergencies?.buildSceneMotionHtml) {
+      fxLayer.innerHTML = window.SafeWardEmergencies.buildSceneMotionHtml(emergencyId);
+      fxLayer.classList.remove("hidden", "stabilized");
+    }
+    if (frame) {
+      frame.classList.remove("shake-fire", "shake-fall", "shake-nsi", "shake-airway", "shake-cvc");
+      void frame.offsetWidth;
+      if (emergencyId === "emg-fire") frame.classList.add("shake-fire");
+      else if (emergencyId === "emg-fall") frame.classList.add("shake-fall");
+      else if (emergencyId === "emg-nsi" || emergencyId === "emg-blood-spill") frame.classList.add("shake-nsi");
+      else if (emergencyId === "emg-self-extubation") frame.classList.add("shake-airway");
+      else if (emergencyId === "emg-cvc-dislodge" || emergencyId === "emg-transfusion") frame.classList.add("shake-cvc");
+    }
+  }
+
+  function clearEmergencySceneFx() {
+    if (emergencyModalDelayHandle) {
+      clearTimeout(emergencyModalDelayHandle);
+      emergencyModalDelayHandle = null;
+    }
+    const fxLayer = $("scene-emergency-fx");
+    const frame = document.querySelector(".scene-frame");
+    if (fxLayer) {
+      fxLayer.classList.add("hidden");
+      fxLayer.classList.remove("stabilized");
+      fxLayer.innerHTML = "";
+    }
+    if (frame) {
+      frame.classList.remove("shake-fire", "shake-fall", "shake-nsi", "shake-airway", "shake-cvc");
+    }
+  }
+
   function triggerEmergencyEvent(isManualDrill = false) {
     if (!state.activeStage || !window.SafeWardEmergencies) return;
     if (state.activeEmergencyLock) return;
 
     const stage = state.activeStage;
-    const ev = window.SafeWardEmergencies.pickForStage(stage.id, state.seenEmergencyIds);
+    const ev = window.SafeWardEmergencies.pickForStage(stage.id, state.seenEmergencyIds, state.profile.focus);
     if (!ev) return;
 
     state.emergencyTriggered = true;
@@ -239,92 +297,118 @@
     let hadWrongAttempt = false;
     let stabilized = false;
 
+    // Phase 1: Play live full-room motion effect (fire/smoke, fall thud, NSI jab, ETT/CVC pull)
     flashEmergencyOverlay();
-    window.SafeWardAudio?.playEmergencyAlert(ev.paText);
+    startEmergencySceneFx(ev.id);
+    window.SafeWardAudio?.playEmergencyAlert(ev.paText, ev.id);
     showToast(ev.sceneAlertToast, "danger");
     setObservation(`🚨 [돌발 위급 상황] ${ev.title} — 즉시 올바른 응급 대처 방안을 선택해 상황을 안정화하십시오!`);
 
-    const modalBox = $("modal-box");
-    const closeBtn = $("btn-modal-close");
-    if (modalBox) modalBox.classList.add("emergency-mode");
-    if (closeBtn) closeBtn.classList.add("locked");
+    // Phase 2: Open decision modal right after live scene cut-in (~1.45s) with continuous animated viewport
+    emergencyModalDelayHandle = setTimeout(() => {
+      emergencyModalDelayHandle = null;
+      if (!state.activeStage || !isOnGameScreen()) {
+        clearEmergencySceneFx();
+        return;
+      }
 
-    openModal(`🚨 ${ev.codeBadge}`, `${ev.icon} ${ev.title}`, (body) => {
-      const scopeLabel = ev.scope === "stage4-icu"
-        ? "중환자실(ICU) 전용 돌발 상황"
-        : "전 부서 공통 돌발 위급 상황";
-      body.innerHTML = `
-        <div class="emg-meta-strip">
-          <span class="emg-scope-badge">${scopeLabel}${isManualDrill ? " · 수동 훈련" : " · 무작위 발생"}</span>
-          <span>상황을 안정화해야 현장으로 복귀할 수 있습니다</span>
-        </div>
-        ${ev.buildSituationHtml(stage)}
-        ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 응급 가이드:</strong> ${ev.noviceTip}</div>` : ""}
-        <div class="action-section">
-          <h4>${track.questionTitle} ${isDoc ? '<span class="md-track-badge">의사 심화 문항</span>' : ""}</h4>
-          <p>${track.prompt}</p>
-          <div class="choice-list" id="emg-choices">
-            ${track.choices.map((c) => `<button class="choice-btn" data-ans="${c.ans}">${c.text}</button>`).join("")}
+      const modalBox = $("modal-box");
+      const closeBtn = $("btn-modal-close");
+      if (modalBox) modalBox.classList.add("emergency-mode");
+      if (closeBtn) closeBtn.classList.add("locked");
+
+      const liveViewportHtml = window.SafeWardEmergencies.buildModalMotionViewport
+        ? window.SafeWardEmergencies.buildModalMotionViewport(ev.id)
+        : "";
+
+      openModal(`🚨 ${ev.codeBadge}`, `${ev.icon} ${ev.title}`, (body) => {
+        const scopeLabel = ev.scope === "stage4-icu"
+          ? "중환자실(ICU) 전용 돌발 상황"
+          : "전 부서 공통 돌발 위급 상황";
+        body.innerHTML = `
+          <div class="emg-meta-strip">
+            <span class="emg-scope-badge">${scopeLabel}${isManualDrill ? " · 수동 훈련" : " · 무작위 발생"}</span>
+            <span>상황을 안정화해야 현장으로 복귀할 수 있습니다</span>
           </div>
-          <div id="emg-feedback" style="margin-top:12px;"></div>
-          <div id="emg-resume-wrap" style="text-align:right; margin-top:12px; display:none;">
-            <button id="btn-emg-resume" class="primary-btn">✓ 위급 상황 안정화 완료 — 현장으로 복귀</button>
+          ${liveViewportHtml}
+          ${ev.buildSituationHtml(stage)}
+          ${api.isNovice() ? `<div class="novice-tip-box">💡 <strong>입문 응급 가이드:</strong> ${ev.noviceTip}</div>` : ""}
+          <div class="action-section">
+            <h4>${track.questionTitle} ${isDoc ? '<span class="md-track-badge">의사 심화 문항</span>' : ""}</h4>
+            <p>${track.prompt}</p>
+            <div class="choice-list" id="emg-choices">
+              ${track.choices.map((c) => `<button class="choice-btn" data-ans="${c.ans}">${c.text}</button>`).join("")}
+            </div>
+            <div id="emg-feedback" style="margin-top:12px;"></div>
+            <div id="emg-resume-wrap" style="text-align:right; margin-top:12px; display:none;">
+              <button id="btn-emg-resume" class="primary-btn">✓ 위급 상황 안정화 완료 — 현장으로 복귀</button>
+            </div>
           </div>
-        </div>
-      `;
+        `;
 
-      body.querySelectorAll("#emg-choices .choice-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (stabilized) return;
-          const fb = body.querySelector("#emg-feedback");
-          if (btn.dataset.ans === "correct") {
-            stabilized = true;
-            state.activeEmergencyLock = false;
-            if (closeBtn) closeBtn.classList.remove("locked");
-            btn.classList.add("correct");
-            body.querySelectorAll("#emg-choices .choice-btn").forEach((b) => (b.disabled = true));
+        body.querySelectorAll("#emg-choices .choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (stabilized) return;
+            const fb = body.querySelector("#emg-feedback");
+            if (btn.dataset.ans === "correct") {
+              stabilized = true;
+              state.activeEmergencyLock = false;
+              if (closeBtn) closeBtn.classList.remove("locked");
+              btn.classList.add("correct");
+              body.querySelectorAll("#emg-choices .choice-btn").forEach((b) => (b.disabled = true));
 
-            let bonusNote = "";
-            if (!hadWrongAttempt) {
-              const prev = state.score;
-              state.score = Math.min(100, state.score + 5);
-              renderHUD();
-              bonusNote = state.score > prev
-                ? ` <span style="color:#6ee7b7;">(+${state.score - prev}점 신속 대응 보너스!)</span>`
-                : ` <span style="color:#6ee7b7;">(1차 시도 완벽 안정화!)</span>`;
+              // Calm down live incident motion both in modal & on room scene
+              const vp = body.querySelector("#emg-live-viewport");
+              if (vp) {
+                vp.classList.add("stabilized");
+                const pill = vp.querySelector(".emg-live-pill");
+                if (pill) pill.textContent = "✓ SITUATION STABILIZED";
+              }
+              $("scene-emergency-fx")?.classList.add("stabilized");
+
+              let bonusNote = "";
+              if (!hadWrongAttempt) {
+                const prev = state.score;
+                state.score = Math.min(100, state.score + 5);
+                renderHUD();
+                bonusNote = state.score > prev
+                  ? ` <span style="color:#6ee7b7;">(+${state.score - prev}점 신속 대응 보너스!)</span>`
+                  : ` <span style="color:#6ee7b7;">(1차 시도 완벽 안정화!)</span>`;
+              }
+
+              if (!state.resolvedEmergencies.some((r) => r.id === ev.id)) {
+                state.resolvedEmergencies.push(ev);
+              }
+              window.SafeWardAudio?.playSfx("correct");
+              api.addClue(
+                `clue-${ev.id}`,
+                `🚨 돌발 위급 대응 완료: ${ev.codeBadge}`,
+                `${track.questionTitle} — 1차 응급 프로토콜로 현장 안정화 완료.`
+              );
+
+              fb.innerHTML = `
+                <div class="feedback-box safe">
+                  ${track.correctFeedback}${bonusNote}
+                </div>
+              `;
+              const resumeWrap = body.querySelector("#emg-resume-wrap");
+              if (resumeWrap) resumeWrap.style.display = "block";
+              body.querySelector("#btn-emg-resume")?.addEventListener("click", () => {
+                clearEmergencySceneFx();
+                closeModal(true);
+                setObservation(`✓ 돌발 위급 상황(${ev.codeBadge})을 성공적으로 안정화했습니다. 원래 임상 감사를 이어서 진행하십시오.`);
+                showToast(`✓ ${ev.codeBadge} 안정화 완료! 원래 미션을 계속 진행하십시오.`, "safe");
+              });
+            } else {
+              hadWrongAttempt = true;
+              btn.classList.add("wrong");
+              api.penalize(15, `돌발 위급 상황(${ev.codeBadge}) 대처 오류`);
+              fb.innerHTML = `<div class="feedback-box danger">${track.wrongFeedback}</div>`;
             }
-
-            if (!state.resolvedEmergencies.some((r) => r.id === ev.id)) {
-              state.resolvedEmergencies.push(ev);
-            }
-            window.SafeWardAudio?.playSfx("correct");
-            api.addClue(
-              `clue-${ev.id}`,
-              `🚨 돌발 위급 대응 완료: ${ev.codeBadge}`,
-              `${track.questionTitle} — 1차 응급 프로토콜로 현장 안정화 완료.`
-            );
-
-            fb.innerHTML = `
-              <div class="feedback-box safe">
-                ${track.correctFeedback}${bonusNote}
-              </div>
-            `;
-            const resumeWrap = body.querySelector("#emg-resume-wrap");
-            if (resumeWrap) resumeWrap.style.display = "block";
-            body.querySelector("#btn-emg-resume")?.addEventListener("click", () => {
-              closeModal(true);
-              setObservation(`✓ 돌발 위급 상황(${ev.codeBadge})을 성공적으로 안정화했습니다. 원래 임상 감사를 이어서 진행하십시오.`);
-              showToast(`✓ ${ev.codeBadge} 안정화 완료! 원래 미션을 계속 진행하십시오.`, "safe");
-            });
-          } else {
-            hadWrongAttempt = true;
-            btn.classList.add("wrong");
-            api.penalize(15, `돌발 위급 상황(${ev.codeBadge}) 대처 오류`);
-            fb.innerHTML = `<div class="feedback-box danger">${track.wrongFeedback}</div>`;
-          }
+          });
         });
       });
-    });
+    }, 1450);
   }
 
   function startTimer() {
@@ -354,19 +438,41 @@
     $("obs-text").textContent = text;
   }
 
-  function applyNoviceChoiceSimplification(container) {
-    if (!getProfileInfo().isNovice || !container) return;
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function prepareChoiceLists(container) {
+    if (!container) return;
+    const isNovice = getProfileInfo().isNovice;
     container.querySelectorAll(".choice-list").forEach((list) => {
-      if (list.dataset.noviceTrimmed === "1") return;
-      list.dataset.noviceTrimmed = "1";
+      if (list.dataset.choicesProcessed === "1") return;
+      list.dataset.choicesProcessed = "1";
+
       const btns = Array.from(list.querySelectorAll(".choice-btn"));
-      if (btns.length < 4) return;
-      const wrongs = btns.filter((b) => b.dataset.ans && b.dataset.ans !== "correct");
-      if (wrongs.length === 0) return;
-      // Remove one distractor so novice learners focus on 3 core clinical options
-      wrongs[wrongs.length - 1].remove();
-      Array.from(list.querySelectorAll(".choice-btn")).forEach((b, idx) => {
-        b.textContent = b.textContent.replace(/^\s*\d+\.\s*/, `${idx + 1}. `);
+      if (btns.length < 2) return;
+
+      // 1. Novice mode: randomly trim 1 distractor from 4-option MCQs -> 3 core options
+      if (isNovice && btns.length >= 4) {
+        const wrongs = btns.filter((b) => b.dataset.ans && b.dataset.ans !== "correct");
+        if (wrongs.length > 0) {
+          const drop = wrongs[Math.floor(Math.random() * wrongs.length)];
+          drop.remove();
+        }
+      }
+
+      // 2. Fisher-Yates randomize 1, 2, 3, 4 option order while preserving click listeners
+      const remaining = Array.from(list.querySelectorAll(".choice-btn"));
+      shuffleArray(remaining);
+      remaining.forEach((btn, idx) => {
+        btn.innerHTML = btn.innerHTML.replace(/^(\s*)\d+\.\s*/, `$1${idx + 1}. `);
+        list.appendChild(btn);
       });
     });
   }
@@ -377,7 +483,7 @@
     const body = $("modal-body");
     body.innerHTML = "";
     contentBuilder(body);
-    applyNoviceChoiceSimplification(body);
+    prepareChoiceLists(body);
     $("modal-overlay").classList.remove("hidden");
   }
 
@@ -388,6 +494,7 @@
       return;
     }
     state.activeEmergencyLock = false;
+    clearEmergencySceneFx();
     $("modal-box")?.classList.remove("emergency-mode");
     $("btn-modal-close")?.classList.remove("locked");
     $("modal-overlay").classList.add("hidden");
@@ -400,6 +507,101 @@
         }
       }, 1100);
     }
+  }
+
+  function getRequiredMissionStats() {
+    if (!state.activeStage) return { done: 0, total: 0, activeBase: [], activeExtras: [] };
+    const skipped = state.focusConfig?.skippedBaseMap || {};
+    const activeBase = state.activeStage.missions.filter((m) => !skipped[m.id]);
+    const activeExtras = state.focusConfig?.activeExtras || [];
+    const baseDone = activeBase.filter((m) => Boolean(state.missionsDone[m.id])).length;
+    const extraDone = activeExtras.filter((ex) => Boolean(state.focusDone[ex.id])).length;
+    return {
+      done: baseDone + extraDone,
+      total: activeBase.length + activeExtras.length,
+      activeBase,
+      activeExtras
+    };
+  }
+
+  function openFocusExtraModal(extra) {
+    if (!extra) return;
+    const isSafety = extra.domain === "safety";
+    const domainTag = isSafety ? "PATIENT SAFETY AUDIT · 환자안전 심화" : "HAI CONTROL AUDIT · 감염관리 심화";
+    setObservation(`[${isSafety ? "환자안전 심화" : "감염관리 심화"}] ${extra.title} 점검을 진행 중입니다.`);
+
+    openModal(domainTag, extra.title, (body) => {
+      if (state.focusDone[extra.id]) {
+        const slotNote = typeof extra.slotIndex === "number"
+          ? ` (승인 코드 ${extra.slotIndex + 1}번째 자리: <strong>${extra.digit}</strong> 확보 완료)`
+          : "";
+        body.innerHTML = `
+          <div class="feedback-box safe">
+            <strong>✓ 심화 임상 점검 완료${slotNote}</strong><br/>
+            ${extra.solvedSummary}
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="clinical-doc">
+          <div class="clinical-doc-header">
+            <h4>${extra.docHeader}</h4>
+            <span class="critical-stamp" style="background:${isSafety ? "#0284c7" : "#0f766e"};">${extra.docBadge}</span>
+          </div>
+          ${extra.docBodyHtml}
+        </div>
+        ${api.isNovice() && extra.noviceTip ? `<div class="novice-tip-box">💡 <strong>입문 임상 가이드:</strong> ${extra.noviceTip}</div>` : ""}
+        <div class="action-section">
+          <h4>${extra.questionTitle}</h4>
+          <p>${extra.prompt}</p>
+          <div class="choice-list" id="focus-extra-choices">
+            ${extra.choices.map((c) => `<button class="choice-btn" data-ans="${c.ans}">${c.text}</button>`).join("")}
+          </div>
+          <div id="focus-extra-fb" style="margin-top:12px;"></div>
+        </div>
+      `;
+
+      body.querySelectorAll("#focus-extra-choices .choice-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const fb = body.querySelector("#focus-extra-fb");
+          if (btn.dataset.ans === "correct") {
+            btn.classList.add("correct");
+            body.querySelectorAll("#focus-extra-choices .choice-btn").forEach((b) => (b.disabled = true));
+            state.focusDone[extra.id] = true;
+            if (typeof extra.slotIndex === "number" && extra.digit !== null && extra.digit !== undefined) {
+              state.codeDigits[extra.slotIndex] = String(extra.digit);
+            }
+            window.SafeWardAudio?.playSfx("correct");
+            api.addClue(
+              `clue-${extra.id}`,
+              `${isSafety ? "🛡️ 환자안전" : "🦠 감염관리"} 심화 완료`,
+              extra.solvedSummary
+            );
+            renderHUD();
+            renderSidebar();
+            if (state.activeStage?.syncSceneVisuals) {
+              state.activeStage.syncSceneVisuals(api);
+            }
+            const slotToast = typeof extra.slotIndex === "number"
+              ? ` — 승인 코드 ${extra.slotIndex + 1}번째 자리 '${extra.digit}' 확보!`
+              : " — 심화 안전 감사 통과!";
+            showToast(`✓ [${extra.title}] 완료${slotToast}`, "safe");
+            fb.innerHTML = `
+              <div class="feedback-box safe">
+                ${extra.correctFeedback}
+                ${typeof extra.slotIndex === "number" ? `<br/>• 이 심화 점검을 완료하여 출입문 승인 코드 <strong>${extra.slotIndex + 1}번째 자리 [ ${extra.digit} ]</strong>가 확보되었습니다!` : ""}
+              </div>
+            `;
+          } else {
+            btn.classList.add("wrong");
+            api.penalize(12, `${extra.title} 판단 오류`);
+            fb.innerHTML = `<div class="feedback-box danger">${extra.wrongFeedback}</div>`;
+          }
+        });
+      });
+    });
   }
 
   // Stage API exposed to individual stage modules
@@ -456,7 +658,8 @@
     },
     allMissionsDone() {
       if (!state.activeStage) return false;
-      return state.activeStage.missions.every((m) => state.missionsDone[m.id]);
+      const stats = getRequiredMissionStats();
+      return stats.total > 0 && stats.done >= stats.total;
     },
     setObservation,
     showToast,
@@ -478,7 +681,7 @@
     $("hud-stage-code").textContent = state.activeStage.code;
     $("hud-stage-title").textContent = state.activeStage.title;
     const pPill = $("hud-profile-pill");
-    if (pPill) pPill.textContent = `${p.roleShort} · ${p.levelShort}`;
+    if (pPill) pPill.textContent = `${p.roleShort} · ${p.levelShort} · ${p.focusShort}`;
 
     $("hud-score-value").textContent = state.score;
     const bar = $("hud-score-bar");
@@ -487,9 +690,8 @@
     if (state.score < 60) bar.classList.add("danger");
     else if (state.score < 85) bar.classList.add("warn");
 
-    const doneCount = Object.keys(state.missionsDone).length;
-    const totalCount = state.activeStage.missions.length;
-    $("hud-progress").textContent = `${doneCount} / ${totalCount}`;
+    const stats = getRequiredMissionStats();
+    $("hud-progress").textContent = `${stats.done} / ${stats.total}`;
 
     const pillsWrap = $("hud-status-pills");
     pillsWrap.innerHTML = "";
@@ -521,22 +723,40 @@
       slotsEl.appendChild(div);
     });
 
-    // Mission list (hide spoilers until solved)
+    // Mission list (hide spoilers for room base missions + interactive buttons for Focus Audits)
     const mList = $("mission-list");
     mList.innerHTML = "";
-    const doneCount = Object.keys(state.missionsDone).length;
-    $("sidebar-mission-count").textContent = `${doneCount} / ${state.activeStage.missions.length}`;
-    state.activeStage.missions.forEach((m, idx) => {
+    const stats = getRequiredMissionStats();
+    $("sidebar-mission-count").textContent = `${stats.done} / ${stats.total}`;
+
+    stats.activeBase.forEach((m, idx) => {
       const done = Boolean(state.missionsDone[m.id]);
       const li = document.createElement("li");
       li.className = `mission-item ${done ? "done" : ""}`;
       li.innerHTML = `
         <span class="mission-check">${done ? "✓" : ""}</span>
         <div>
-          <span class="mission-title">${done ? m.title : `미확인 임상 위험요인 #${idx + 1}`}</span>
+          <span class="mission-title">${done ? m.title : `미확인 현장 위험요인 #${idx + 1}`}</span>
           <span class="mission-sub">${done ? m.solvedSummary : "현장의 이상 징후를 직접 관찰하여 찾아내십시오."}</span>
         </div>
       `;
+      mList.appendChild(li);
+    });
+
+    stats.activeExtras.forEach((ex) => {
+      const done = Boolean(state.focusDone[ex.id]);
+      const isSafety = ex.domain === "safety";
+      const li = document.createElement("li");
+      li.className = `mission-item focus-audit-item ${isSafety ? "focus-safety" : "focus-hai"} ${done ? "done" : ""}`;
+      li.innerHTML = `
+        <span class="mission-check">${done ? "✓" : (isSafety ? "🛡" : "🦠")}</span>
+        <div style="flex:1;">
+          <span class="mission-title">${ex.title}</span>
+          <span class="mission-sub">${done ? ex.solvedSummary : (typeof ex.slotIndex === "number" ? `클릭하여 심화 점검 완료 시 코드 #${ex.slotIndex + 1} 확보` : "클릭하여 추가 임상 안전 점검을 완료하십시오.")}</span>
+          ${!done ? `<button type="button" class="focus-audit-launch-btn">${isSafety ? "🛡️ 환자안전 점검 시작 →" : "🦠 감염관리 점검 시작 →"}</button>` : ""}
+        </div>
+      `;
+      li.addEventListener("click", () => openFocusExtraModal(ex));
       mList.appendChild(li);
     });
 
@@ -564,7 +784,7 @@
     $("btn-replay-stage").textContent = `${stage.code} 다시 도전`;
     const pTag = $("debrief-profile-tag");
     if (pTag) {
-      pTag.textContent = `응시 트랙: ${p.roleLabel} · ${p.levelLabel}`;
+      pTag.textContent = `응시 트랙: ${p.roleLabel} · ${p.levelLabel} · ${p.focusLabel}`;
     }
 
     let grade = "C";
@@ -582,6 +802,25 @@
     stage.debriefCards.forEach((card) => {
       const el = document.createElement("article");
       el.className = "debrief-card";
+      const bundleListHtml = Array.isArray(card.bundleItems) && card.bundleItems.length > 0
+        ? `<ul class="dc-bundle-list">${card.bundleItems.map((item) => `<li>${item}</li>`).join("")}</ul>`
+        : "";
+      el.innerHTML = `
+        <span class="dc-tag">${card.tag}</span>
+        <h3>${card.title}</h3>
+        <p>${card.body}</p>
+        ${bundleListHtml}
+        <div class="dc-ref">근거 지침: ${card.reference}</div>
+      `;
+      cardsWrap.appendChild(el);
+    });
+
+    // Append Focus Mode extra audit debriefing cards
+    (state.focusConfig?.activeExtras || []).forEach((ex) => {
+      if (!ex.debriefCard) return;
+      const card = ex.debriefCard;
+      const el = document.createElement("article");
+      el.className = `debrief-card ${ex.domain === "safety" ? "focus-safety-card" : "focus-hai-card"}`;
       const bundleListHtml = Array.isArray(card.bundleItems) && card.bundleItems.length > 0
         ? `<ul class="dc-bundle-list">${card.bundleItems.map((item) => `<li>${item}</li>`).join("")}</ul>`
         : "";
@@ -747,7 +986,12 @@
       return;
     }
     state.hintsUsed += 1;
-    const hint = stage.getHint(api);
+    const stats = getRequiredMissionStats();
+    const pendingExtra = stats.activeExtras.find((ex) => !state.focusDone[ex.id]);
+    const allBaseDone = stats.activeBase.every((m) => Boolean(state.missionsDone[m.id]));
+    const hint = (allBaseDone && pendingExtra)
+      ? `현장 기본 점검을 모두 마쳤습니다! 오른쪽 <strong>임상 감사 체크리스트</strong>에 표시된 <strong>「${pendingExtra.title}」</strong> 카드를 클릭해 심화 점검을 완료하십시오.`
+      : stage.getHint(api);
     const remainNote = p.maxHints < 50 ? `<div style="margin-top:8px; font-size:12px; color:#94a3b8;">남은 힌트: ${p.maxHints - state.hintsUsed}회 / ${p.maxHints}회</div>` : "";
     openModal("CLINICAL SUPERVISOR HINT", "임상 지도교수 힌트", (body) => {
       body.innerHTML = `
@@ -770,6 +1014,10 @@
     state.violations = [];
     state.clues = [];
     state.missionsDone = {};
+    state.focusDone = {};
+    state.focusConfig = window.SafeWardFocus
+      ? window.SafeWardFocus.getFocusConfig(stageId, state.profile.focus)
+      : { activeExtras: [], skippedBaseMap: {}, baseDomains: {} };
     state.codeDigits = {};
     state.hintsUsed = 0;
     state.emergencyTriggered = false;
@@ -777,6 +1025,7 @@
     state.activeEmergencyLock = false;
     state.resolvedEmergencies = [];
     clearEmergencyTimer();
+    clearEmergencySceneFx();
     state.flags = stageModule.initialFlags
       ? JSON.parse(JSON.stringify(stageModule.initialFlags))
       : {};
@@ -791,8 +1040,26 @@
     showScreen("screen-game");
     startTimer();
     scheduleRandomEmergency();
+    window.SafeWardAudio?.unlock?.();
     window.SafeWardAudio?.startStageAmbience(stageId);
     showIntroBriefing();
+  }
+
+  let scanTimerHandle = null;
+  function triggerSceneScan() {
+    const container = $("scene-container");
+    if (!container || !state.activeStage) return;
+    window.SafeWardAudio?.playSfx("click");
+    container.classList.remove("scan-active");
+    // Force reflow so consecutive taps replay animation smoothly
+    void container.offsetWidth;
+    container.classList.add("scan-active");
+    if (scanTimerHandle) clearTimeout(scanTimerHandle);
+    scanTimerHandle = setTimeout(() => {
+      container.classList.remove("scan-active");
+      scanTimerHandle = null;
+    }, 1800);
+    setObservation("터치/클릭 가능한 모든 현장 장비(정상 장비 포함)의 영역을 잠시 표시했습니다. 직접 탭하여 조사하십시오.");
   }
 
   function renderMenu() {
@@ -845,7 +1112,7 @@
 
     const modalBody = $("modal-body");
     if (modalBody && window.MutationObserver) {
-      const obs = new MutationObserver(() => applyNoviceChoiceSimplification(modalBody));
+      const obs = new MutationObserver(() => prepareChoiceLists(modalBody));
       obs.observe(modalBody, { childList: true, subtree: true });
     }
 
@@ -865,6 +1132,14 @@
         window.SafeWardAudio?.playSfx("click");
       });
     });
+    document.querySelectorAll("#focus-selector .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.profile.focus = btn.dataset.focus;
+        saveProfile();
+        renderProfileSelector();
+        window.SafeWardAudio?.playSfx("click");
+      });
+    });
     $("btn-audio-toggle")?.addEventListener("click", () => {
       window.SafeWardAudio?.toggleMute();
       syncAudioControls();
@@ -879,6 +1154,7 @@
       closeModal(true);
       showScreen("screen-menu");
     });
+    $("btn-touch-scan")?.addEventListener("click", triggerSceneScan);
     $("btn-emergency-drill")?.addEventListener("click", () => {
       if (state.activeStage && isOnGameScreen()) {
         triggerEmergencyEvent(true);
@@ -905,11 +1181,24 @@
     });
   }
 
+  function registerOfflinePwa() {
+    if (!("serviceWorker" in navigator)) return;
+    const isSecureContext =
+      window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (!isSecureContext) return;
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     loadSavedProfile();
     renderProfileSelector();
     renderMenu();
     syncAudioControls();
     bindGlobalEvents();
+    registerOfflinePwa();
   });
 })();

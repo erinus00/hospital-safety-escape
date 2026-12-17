@@ -18,6 +18,7 @@
     /* ===================== 1. UNIVERSAL: CODE RED FIRE ===================== */
     {
       id: "emg-fire",
+      domain: "safety",
       scope: "universal",
       codeBadge: "CODE RED · 원내 화재 경보",
       icon: "🔥",
@@ -75,6 +76,7 @@
     /* ===================== 2. UNIVERSAL: NEEDLESTICK INJURY (NSI) ===================== */
     {
       id: "emg-nsi",
+      domain: "hai",
       scope: "universal",
       codeBadge: "BLOODBORNE EXPOSURE · 주사침 찔림사고",
       icon: "💉",
@@ -132,6 +134,7 @@
     /* ===================== 3. UNIVERSAL: SUDDEN PATIENT FALL ===================== */
     {
       id: "emg-fall",
+      domain: "safety",
       scope: "universal",
       codeBadge: "CODE FALL · 환자 돌발 낙상",
       icon: "🤕",
@@ -189,6 +192,7 @@
     /* ===================== 4. ICU-ONLY: UNPLANNED SELF-EXTUBATION ===================== */
     {
       id: "emg-self-extubation",
+      domain: "safety",
       scope: "stage4-icu",
       codeBadge: "ICU AIRWAY EMERGENCY · 자가 발관",
       icon: "🫁",
@@ -246,6 +250,7 @@
     /* ===================== 5. ICU-ONLY: ACCIDENTAL CVC SELF-REMOVAL ===================== */
     {
       id: "emg-cvc-dislodge",
+      domain: "safety",
       scope: "stage4-icu",
       codeBadge: "ICU VASCULAR EMERGENCY · 중심정맥관 자가 발거",
       icon: "🩸",
@@ -298,31 +303,172 @@
         ],
         reference: "INS Infusion Therapy Standards of Practice (2024) · SHEA/IDSA CVC Management · UpToDate Venous Air Embolism"
       }
+    },
+
+    /* ===================== 6. UNIVERSAL (SAFETY): ACUTE TRANSFUSION REACTION ===================== */
+    {
+      id: "emg-transfusion",
+      domain: "safety",
+      scope: "universal",
+      codeBadge: "TRANSFUSION REACTION · 급성 수혈 부작용",
+      icon: "🩸",
+      title: "돌발 위급 상황 — 수혈 시작 10분 후 급성 용혈성 수혈반응 의심!",
+      paText: "환자안전 긴급 알림. 수혈 중인 환자에서 발열, 오한, 심한 요통과 혈압 저하가 발생했습니다. 즉시 수혈 부작용 프로토콜을 가동하십시오.",
+      sceneAlertToast: "🚨 수혈 시작 10분 만에 환자가 오한·허리 통증·흉부 압박감을 호소하며 혈압이 떨어집니다!",
+      buildSituationHtml(stage) {
+        return `
+          <div class="emg-alert-banner">
+            <span class="emg-pulse-dot"></span>
+            <div>
+              <strong>[돌발 수혈 부작용 · ${stage.title}]</strong> 농축적혈구(RBC) 수혈 시작 10분 만에 환자가 <strong>심한 오한·발열(38.9°C)·허리 통증·붉은 소변</strong>을 보이며 혈압이 <strong>84/50 mmHg</strong>로 하강하고 있습니다!
+            </div>
+          </div>
+        `;
+      },
+      noviceTip: "급성 수혈 부작용(용혈반응) 의심 시 <strong>1순위 조치는 즉시 수혈 중단</strong>입니다! 절대 기존 혈액 라인을 생리식염수로 밀어 넣지 말고, <strong>새 수액 세트로 0.9% 생리식염수</strong>를 연결해 정맥로를 유지하고 혈액백·튜빙을 보존해 혈액은행과 의사에게 즉시 보고합니다.",
+      nurse: {
+        questionTitle: "급성 용혈성 수혈반응 의심 시 최우선 현장 간호 처치",
+        prompt: "수혈 10분 후 발열·오한·요통·저혈압이 발생한 즉시 간호사가 취해야 할 가장 올바른 1차 조치는?",
+        choices: [
+          { ans: "wrong1", text: "1. 주입 속도만 절반으로 줄인 뒤 해열제와 항히스타민제를 투여하고 30분간 증상 호전 여부를 지켜본다." },
+          { ans: "correct", text: "2. 즉시 수혈을 중단하고 새 수액 세트로 0.9% 생리식염수 정맥로를 유지하며, 혈액백·튜빙을 보존한 채 의사·혈액은행에 즉시 보고한다." },
+          { ans: "wrong2", text: "3. 기존 혈액 튜빙에 남아 있는 혈액을 아깝지 않게 생리식염수로 끝까지 플러시(Flush)해 넣은 뒤 라인을 제거한다." },
+          { ans: "wrong3", text: "4. 감염 예방을 위해 남은 혈액백과 수액 줄을 즉시 의료폐기물함에 폐기하고, 환자에게 따뜻한 담요만 덮어 안정시킨다." }
+        ],
+        wrongFeedback: "<strong>수혈 안전 응급 원칙 위반!</strong> 기존 튜빙을 생리식염수로 밀어 넣으면 튜빙 내 부적합 혈액이 그대로 환자에게 추가 주입되며, 혈액백을 버리면 원인(ABO 불일치 등) 규명이 불가능해집니다. 반드시 <strong>즉시 수혈 중단 → 새 튜빙으로 0.9% NS 유지 → 혈액백·튜빙 보존 → 의사·혈액은행 즉시 보고</strong>가 원칙입니다.",
+        correctFeedback: "<strong>완벽한 급성 수혈 부작용 대응입니다!</strong> 즉각 수혈 중단 · 새 라인 0.9% NS 유지 · 혈액백과 튜빙 보존(원인 규명) · 의사 및 혈액은행 즉시 보고 원칙을 정확히 수행했습니다."
+      },
+      doctor: {
+        questionTitle: "급성 용혈성 수혈반응(AHTR) 의심 시 즉각 의학적 평가 및 처치",
+        prompt: "ABO 부적합 급성 용혈성 수혈반응(발열·요통·혈색소뇨·BP 84/50)이 의심될 때 최우선 의학적 처치와 검사 원칙은?",
+        choices: [
+          { ans: "wrong1", text: "1. 용혈에 의한 신부전을 막기 위해 수액 공급은 제한하고 고농도 칼륨 수액과 이뇨제 단독 요법만 시행한다." },
+          { ans: "wrong2", text: "2. 단순 발열성 비용혈 수혈반응으로 간주해 Acetaminophen 투여 후 나머지 혈액을 천천히 재개한다." },
+          { ans: "correct", text: "3. 수혈 영구 중단·0.9% NS 적극 수액소생(소변량 유지)과 함께 직접 항글로불린(DAT)·용혈/DIC 검사·환자/혈액백 재대조를 즉시 시행한다." },
+          { ans: "wrong3", text: "4. 교차시험 재검사는 24시간 뒤 시행해도 무방하므로 혈액백은 폐기하고 경험적 광범위 항생제만 단독 투여한다." }
+        ],
+        wrongFeedback: "<strong>AHTR 의학적 대응 원칙 위반!</strong> 급성 용혈성 수혈반응은 쇼크·급성신손상(AKI)·DIC로 급속 진행합니다. 수혈 영구 중단 후 <strong>0.9% NS 적극 수액 소생으로 소변량(≥1 mL/kg/hr) 유지</strong>, 혈액백·환자 라벨 즉시 재대조, <strong>DAT(Coombs)·용혈 패널·DIC 검사</strong> 의뢰가 필수입니다.",
+        correctFeedback: "<strong>정확한 급성 용혈성 수혈반응 의학적 대응입니다!</strong> 적극적 0.9% NS 수액 소생(신기능 보호), 환자·혈액백 재대조, DAT·용혈·DIC 검사를 적시에 지시했습니다."
+      },
+      debriefCard: {
+        tag: "🚨 PATIENT SAFETY EMERGENCY · 급성 수혈 부작용 (AHTR)",
+        title: "즉시 수혈 중단 · 새 라인 0.9% NS 유지 · 혈액백 보존 & 혈액은행 보고",
+        body: "수혈 중 발열·오한·요통·혈뇨·저혈압 발생 시 1초도 지체하지 말고 수혈을 중단합니다. 기존 튜빙을 플러시하지 않고 새 세트로 0.9% 생리식염수를 유지하며, 남은 혈액백·튜빙·환자 검체를 혈액은행에 보내 원인(ABO 불일치·DAT)을 즉시 규명합니다.",
+        bundleItems: [
+          "1순위 조치: 즉시 수혈 중단 (기존 혈액 튜빙 플러시 절대 금지)",
+          "정맥로 유지: 새 수액 세트로 0.9% 생리식염수 연결 · 활력징후/소변량 집중 감시",
+          "보존 및 보고: 혈액백·튜빙 보존 + 환자 2지표 재대조 + 의사·혈액은행 즉시 보고 및 DAT/용혈/DIC 검사"
+        ],
+        reference: "보건복지부 수혈가이드라인(제5판) · AABB Technical Manual · 4주기 인증기준(수혈관리)"
+      }
+    },
+
+    /* ===================== 7. UNIVERSAL (HAI): LARGE BLOOD/BODY FLUID SPILL ===================== */
+    {
+      id: "emg-blood-spill",
+      domain: "hai",
+      scope: "universal",
+      codeBadge: "BIOHAZARD SPILL · 혈액 대량 유출",
+      icon: "☣️",
+      title: "돌발 위급 상황 — 병실 바닥 혈액 검체 파손 및 대량 유출!",
+      paText: "감염관리 안전 알림. 구역 내 혈액 검체 용기가 파손되어 대량의 혈액과 유리 파편이 바닥에 유출되었습니다. 혈액매개감염 노출 예방 지침에 따라 처리하십시오.",
+      sceneAlertToast: "🚨 쨍그랑! 혈액 채혈 용기가 바닥에 떨어져 깨지며 대량의 혈액과 유리 파편이 사방으로 튀었습니다!",
+      buildSituationHtml(stage) {
+        return `
+          <div class="emg-alert-banner">
+            <span class="emg-pulse-dot"></span>
+            <div>
+              <strong>[돌발 생물학적 유출 · ${stage.title}]</strong> B형·C형 간염 유증상 환자의 혈액 검체가 바닥에 떨어져 파손되면서 <strong>직경 30cm 이상의 대량 혈액과 날카로운 유리 파편</strong>이 통로에 쏟아졌습니다!
+            </div>
+          </div>
+        `;
+      },
+      noviceTip: "혈액과 깨진 유리 파편이 섞인 유출은 <strong>절대 맨손으로 만지지 말고</strong>(장갑·가운·안면보호구 착용, 유리는 집게/빗자루 사용), <strong>흡수제로 혈액을 먼저 닦아낸 뒤 적정 농도의 염소계 소독제(차아염소산나트륨)로 접촉시간을 지켜 소독</strong>해야 합니다!",
+      nurse: {
+        questionTitle: "혈액·유리 파편 대량 유출(Blood Spill) 표준 감염관리 처리 순서",
+        prompt: "바닥에 대량의 혈액과 깨진 유리 파편이 쏟아졌을 때 혈액매개감염과 자상을 예방하는 가장 올바른 처리 절차는?",
+        choices: [
+          { ans: "wrong1", text: "1. 장갑만 끼고 손으로 유리 파편을 빠르게 주워 일반 쓰레기통에 버린 뒤, 70% 알코올을 분무해 마른 걸레로 닦아낸다." },
+          { ans: "correct", text: "2. 출입을 통제하고 PPE(장갑·가운·안면보호) 착용 후 집게로 유리를 손상성 용기에 담고, 혈액을 흡수 제거한 뒤 희석 염소계 소독제로 소독한다." },
+          { ans: "wrong2", text: "3. 혈액 위에 물을 대량으로 부어 희석한 뒤 일반 병동 대걸레로 복도까지 넓게 밀어 닦아 건조시킨다." },
+          { ans: "wrong3", text: "4. 고농도 락스 원액을 혈액 위에 바로 뿌리면 즉시 멸균되므로 혈액을 닦아내지 않은 채 그대로 1분 뒤 밟고 지나간다." }
+        ],
+        wrongFeedback: "<strong>혈액 유출 처리 원칙 위반!</strong> 깨진 유리를 손으로 만지면 자상·혈액매개감염 위험이 크며, 혈액(유기물)을 제거하지 않고 소독제를 뿌리거나 알코올을 분무하면 소독 효과가 떨어지고 에어로졸이 발생합니다. <strong>출입 통제 → PPE 착용 → 기구(집게)로 유리 제거 → 혈액 흡수 제거 → 적정 염소계 소독제 접촉시간 준수 → 손위생</strong>이 표준입니다.",
+        correctFeedback: "<strong>완벽한 혈액 대량 유출(Biohazard Spill) 처리입니다!</strong> PPE 착용 · 도구 이용 유리 파편 손상성 폐기 · 유기물(혈액) 선제 흡수 제거 · 차아염소산나트륨(염소계) 소독 및 탈의 후 손위생 원칙을 정확히 수행했습니다."
+      },
+      doctor: {
+        questionTitle: "대량 혈액 유출 시 소독제 선택 및 유기물 제거 원칙",
+        prompt: "직경 30cm 이상의 대량 혈액 유출(HBV/HCV 위험) 환경 처리 시 소독 효과를 보장하기 위한 가장 올바른 감염관리 원칙은?",
+        choices: [
+          { ans: "wrong1", text: "1. 알코올은 단백질을 응고시키지 않고 HBV를 가장 빠르게 사멸시키므로 70% 에탄올 분무만으로 소독을 종결한다." },
+          { ans: "wrong2", text: "2. 혈액이 그대로 고인 상태에서는 100 ppm 극저농도 염소계 소독제를 뿌려도 유기물 간섭 없이 완벽히 불활성화된다." },
+          { ans: "correct", text: "3. 혈액 유기물이 소독제를 불활성화하므로 먼저 흡수제로 제거(또는 고농도 염소계 전처리) 후 5,000 ppm(1:10 희석) 차아염소산나트륨으로 소독한다." },
+          { ans: "wrong3", text: "4. 환경 표면의 HBV는 10분 이내 자연 사멸하므로 별도 화학 소독제 없이 건조 후 일반 진공청소기로 파편만 흡입한다." }
+        ],
+        wrongFeedback: "<strong>혈액매개감염 환경소독 원칙 위반!</strong> HBV는 건조된 혈액 속에서도 환경 표면에서 <strong>최소 7일 이상 생존</strong>하며, 혈액 유기물은 염소계 소독제를 불활성화합니다. 반드시 <strong>유기물 선제 흡수 제거 + 대량 유출 기준 고농도 염소계(1:10, 약 5,000 ppm) 소독제</strong>와 적절한 접촉시간이 필요합니다.",
+        correctFeedback: "<strong>정확한 혈액매개감염 환경소독 판단입니다!</strong> HBV의 긴 환경 생존력과 유기물 간섭을 고려해 흡수 제거 후 적정 농도 차아염소산나트륨(약 5,000 ppm) 소독 원칙을 정확히 적용했습니다."
+      },
+      debriefCard: {
+        tag: "🚨 HAI EMERGENCY · 혈액 대량 유출 (BLOOD SPILL)",
+        title: "출입 통제 · PPE · 도구로 유리 제거 · 혈액 선제 흡수 & 염소계 소독",
+        body: "B형간염 바이러스(HBV)는 건조된 혈액에서도 환경 표면에서 7일 이상 생존합니다. 혈액·유리 파편 유출 시 PPE를 착용하고 집게/빗자루로 유리를 손상성 폐기물통에 버린 뒤, 흡수제로 혈액을 먼저 제거하고 적정 농도의 차아염소산나트륨(대량 유출 시 약 5,000 ppm)으로 충분한 접촉시간 동안 소독합니다.",
+        bundleItems: [
+          "안전 확보: 주변 통제 + 장갑·가운·안면보호구 착용 + 깨진 유리는 반드시 집게/빗자루로 손상성 용기 폐기",
+          "2단계 제독: 유기물(혈액)을 흡수제로 먼저 제거 → 차아염소산나트륨(염소계) 소독제 도포 및 접촉시간 준수",
+          "마무리: 오염 폐기물은 격리/일반 의료폐기물 전용용기 밀봉 → PPE 탈의 후 철저한 손위생"
+        ],
+        reference: "CDC Guidelines for Environmental Infection Control · 질병관리청(KDCA) 의료기관 환경관리 지침"
+      }
     }
   ];
 
   let lastPickedId = null;
 
-  function pickForStage(stageId, seenIdsSet) {
+  function pickForStage(stageId, seenIdsSet, focusMode = "balanced") {
     const universal = EMERGENCIES.filter((e) => e.scope === "universal");
     const icuOnly = EMERGENCIES.filter((e) => e.scope === "stage4-icu");
     const seen = seenIdsSet || new Set();
 
+    // Focus-mode weighted domain preference (keeps ~25-30% opposite domain mixed in!)
+    let preferredDomain = null;
+    if (focusMode === "safety") {
+      preferredDomain = Math.random() < 0.75 ? "safety" : "hai";
+    } else if (focusMode === "hai") {
+      preferredDomain = Math.random() < 0.70 ? "hai" : "safety";
+    }
+
     let pool;
     if (stageId === "stage4-icu") {
-      // In ICU, strongly favor ICU-specific emergencies (Self-Extubation / CVC Dislodgement)
+      const allIcuPool = [...icuOnly, ...universal];
       const unseenIcu = icuOnly.filter((e) => !seen.has(e.id));
-      const unseenAll = [...icuOnly, ...universal].filter((e) => !seen.has(e.id));
-      if (unseenIcu.length > 0 && Math.random() < 0.72) {
+      const unseenDomain = preferredDomain
+        ? allIcuPool.filter((e) => !seen.has(e.id) && e.domain === preferredDomain)
+        : allIcuPool.filter((e) => !seen.has(e.id));
+
+      if (focusMode === "hai" && unseenDomain.length > 0) {
+        pool = unseenDomain;
+      } else if (unseenIcu.length > 0 && Math.random() < 0.65) {
         pool = unseenIcu;
-      } else if (unseenAll.length > 0) {
-        pool = unseenAll;
+      } else if (unseenDomain.length > 0) {
+        pool = unseenDomain;
       } else {
-        pool = Math.random() < 0.68 ? icuOnly : universal;
+        pool = preferredDomain
+          ? allIcuPool.filter((e) => e.domain === preferredDomain)
+          : allIcuPool;
       }
     } else {
-      const unseenUniv = universal.filter((e) => !seen.has(e.id));
-      pool = unseenUniv.length > 0 ? unseenUniv : universal;
+      const unseenDomain = preferredDomain
+        ? universal.filter((e) => !seen.has(e.id) && e.domain === preferredDomain)
+        : universal.filter((e) => !seen.has(e.id));
+      const unseenAll = universal.filter((e) => !seen.has(e.id));
+      if (unseenDomain.length > 0) {
+        pool = unseenDomain;
+      } else if (preferredDomain) {
+        const domainPool = universal.filter((e) => e.domain === preferredDomain);
+        pool = domainPool.length > 0 ? domainPool : (unseenAll.length > 0 ? unseenAll : universal);
+      } else {
+        pool = unseenAll.length > 0 ? unseenAll : universal;
+      }
     }
 
     const filtered = pool.length > 1 ? pool.filter((e) => e.id !== lastPickedId) : pool;
@@ -331,8 +477,90 @@
     return chosen;
   }
 
+  const MOTION_META = {
+    "emg-fire": {
+      img: "assets/images/emg-fire.jpg",
+      alt: "병원 복도 배전반 전기 화재 및 연기 발생 현장",
+      fxClass: "fx-photo-fire",
+      badge: "CODE RED · FIRE ALARM",
+      telemetry: "SMOKE & ELECTRICAL FIRE DETECTED · R.A.C.E. PROTOCOL"
+    },
+    "emg-fall": {
+      img: "assets/images/emg-fall.jpg",
+      alt: "병실 침상 옆 바닥에 낙상한 환자 현장",
+      fxClass: "fx-photo-fall",
+      badge: "CODE FALL · PATIENT DOWN",
+      telemetry: "SUDDEN FALL IMPACT · DO NOT LIFT BEFORE ASSESSMENT"
+    },
+    "emg-nsi": {
+      img: "assets/images/emg-nsi.jpg",
+      alt: "혈액 오염 채혈침에 찔린 의료진 장갑 현장 클로즈업",
+      fxClass: "fx-photo-nsi",
+      badge: "BLOODBORNE EXPOSURE · NSI",
+      telemetry: "NEEDLESTICK INJURY · DO NOT SQUEEZE · WASH & REPORT"
+    },
+    "emg-self-extubation": {
+      img: "assets/images/emg-self-extubation.jpg",
+      alt: "중환자실 이탈된 기관내관(ETT) 및 분리된 인공호흡기 회로",
+      fxClass: "fx-photo-airway",
+      badge: "ICU AIRWAY · SELF-EXTUBATION",
+      telemetry: "VENT DISCONNECT · SpO₂ 84% ↓↓ · STRIDOR"
+    },
+    "emg-cvc-dislodge": {
+      img: "assets/images/emg-cvc-dislodge.jpg",
+      alt: "중환자실 이탈된 중심정맥관(CVC) 및 드레싱 출혈 현장",
+      fxClass: "fx-photo-cvc",
+      badge: "ICU VASCULAR · CVC DISLODGED",
+      telemetry: "CVC SELF-REMOVAL · BP 74/42 mmHg ↓ · VAE RISK"
+    },
+    "emg-transfusion": {
+      img: "assets/images/emg-transfusion.jpg",
+      alt: "수혈 중인 농축적혈구(RBC) 백 및 적색 경보 바이탈 모니터",
+      fxClass: "fx-photo-tx",
+      badge: "TRANSFUSION REACTION · STOP",
+      telemetry: "BT 38.9°C ↑ · BP 84/50 mmHg ↓ · RIGORS / FLANK PAIN"
+    },
+    "emg-blood-spill": {
+      img: "assets/images/emg-blood-spill.jpg",
+      alt: "병원 바닥에 파손된 혈액 검체 튜브 및 혈액 대량 유출 현장",
+      fxClass: "fx-photo-spill",
+      badge: "BIOHAZARD · BLOOD SPILL",
+      telemetry: "BROKEN GLASS & BLOOD SPILL (>30cm) · PPE & CHLORINE"
+    }
+  };
+
+  function buildSceneMotionHtml(emergencyId) {
+    const m = MOTION_META[emergencyId];
+    if (!m) return "";
+    return `
+      <div class="emg-photo-stage ${m.fxClass}">
+        <img class="emg-photo-img" src="${m.img}" alt="${m.alt}" />
+        <div class="emg-photo-atmo"></div>
+        <div class="emg-photo-vignette"></div>
+        <div class="emg-photo-beacon">${m.badge}</div>
+        <div class="emg-photo-telemetry">
+          <span class="emg-tele-dot"></span>
+          <span>${m.telemetry}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildModalMotionViewport(emergencyId) {
+    const inner = buildSceneMotionHtml(emergencyId);
+    if (!inner) return "";
+    return `
+      <div class="emg-live-viewport" id="emg-live-viewport" data-emg-id="${emergencyId}">
+        <span class="emg-live-pill">● LIVE INCIDENT</span>
+        ${inner}
+      </div>
+    `;
+  }
+
   window.SafeWardEmergencies = {
     all: EMERGENCIES,
-    pickForStage
+    pickForStage,
+    buildSceneMotionHtml,
+    buildModalMotionViewport
   };
 })();

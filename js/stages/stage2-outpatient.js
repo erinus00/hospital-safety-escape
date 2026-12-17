@@ -29,7 +29,7 @@
     startButtonLabel: "처치실 조사 시작",
     introTitle: "내과 외래 처치실 204호 — 호흡기·채혈·주사 안전 감사 잠금",
     introHtml: `
-      <p style="margin-top:0;"><strong>17:40, 내과 외래 진료·처치실 204호.</strong> 외래 마감 직전 혼잡한 처치 업무 중, 원내 감염관리·환자안전 감사 시스템이 출입문을 잠그며 <strong>CODE: SAFE WARD (STAGE 02)</strong>를 발령했습니다.</p>
+      <p style="margin-top:0;"><strong>10:40, 내과 외래 진료·처치실 204호.</strong> 오전 외래 진료가 한창 혼잡한 처치 업무 중, 원내 감염관리·환자안전 감사 시스템이 출입문을 잠그며 <strong>CODE: SAFE WARD (STAGE 02)</strong>를 발령했습니다.</p>
       <p>처치실 의자에는 만성 기침 환자가 앉아 있고, 처치 카트와 데스크에는 채혈 검체, 주사 준비물, EMR 긴급 알림, 전화 처방이 동시에 몰려 있습니다. 현재 공간에는 <strong>4가지 치명적 감염관리·환자안전 오류</strong>가 숨어 있습니다.</p>
       <ul style="margin:10px 0 0; padding-left:18px;">
         <li>실제 외래 처치실을 점검하듯 환자, PPE 스테이션, 카트, EMR, 전화기, 서류를 직접 클릭해 조사하십시오.</li>
@@ -198,7 +198,7 @@
           <g pointer-events="none" opacity="0.82">
             <rect x="20" y="18" width="276" height="32" rx="6" fill="rgba(7, 13, 22, 0.68)" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1"/>
             <circle cx="36" cy="34" r="4.5" fill="#38bdf8"/>
-            <text x="49" y="39" fill="#e2e8f0" font-size="12.5" font-family="monospace" font-weight="700">CLINIC 204 · 17:40 OUTPATIENT</text>
+            <text x="49" y="39" fill="#e2e8f0" font-size="12.5" font-family="monospace" font-weight="700">CLINIC 204 · 10:40 DAYTIME</text>
           </g>
 
           <!-- NORMAL CONTEXTUAL OBJECT: WALL DIAGNOSTIC PANEL (BP & OTOSCOPE) -->
@@ -327,7 +327,7 @@
       body.innerHTML = `
         <div class="clinical-doc" style="background:#071322; color:#e2e8f0; border-color:#1e293b;">
           <div class="clinical-doc-header" style="border-color:#334155;">
-            <h4 style="color:#38bdf8;">CLINIC 204 · TRIAGE VITALS (17:25)</h4>
+            <h4 style="color:#38bdf8;">CLINIC 204 · TRIAGE VITALS (10:25)</h4>
             <span class="critical-stamp" style="background:#0f766e;">EQUIPMENT OK</span>
           </div>
           <div class="doc-grid">
@@ -385,7 +385,7 @@
             </div>
             ${isP1 ? `
               <div class="allergy-banner">
-                ⚠️ 영상의학과 긴급 판독 (17:32): Chest PA — 우상엽(RUL) 다발성 공동성 병변(Cavitary lesion) 및 침윤. 활동성 폐결핵(Active Pulmonary TB) 강력 의심 → 즉각 격리 요망!
+                ⚠️ 영상의학과 긴급 판독 (10:32): Chest PA — 우상엽(RUL) 다발성 공동성 병변(Cavitary lesion) 및 침윤. 활동성 폐결핵(Active Pulmonary TB) 강력 의심 → 즉각 격리 요망!
               </div>
             ` : `
               <div class="doc-field" style="margin-top:10px; color:#475569;">
@@ -687,7 +687,7 @@
     api.addClue(
       "s2-clue-nsi",
       "INCIDENT: 신규 간호사 주사침 자상(NSI) 발생",
-      "17:30경 처치 트레이의 노출된 채혈침 정리 중 손가락 자상 발생. 노출원 환자: HBsAg(+), Anti-HCV(-), HIV(-). 피노출자: Anti-HBs 역가 미확인."
+      "10:30경 처치 트레이의 노출된 채혈침 정리 중 손가락 자상 발생. 노출원 환자: HBsAg(+), Anti-HCV(-), HIV(-). 피노출자: Anti-HBs 역가 미확인."
     );
 
     api.openModal("CLINIC INCIDENT LOG", "외래 처치실 긴급 안전 보고 메모 — 주사침 자상(NSI)", (body) => {
@@ -698,7 +698,7 @@
             <span class="critical-stamp">NEEDLESTICK INJURY · 즉시 조치</span>
           </div>
           <div class="doc-grid">
-            <div class="doc-field"><label>발생 시각 / 장소</label><strong>17:30 (10분 전) · 외래 처치실 204호</strong></div>
+            <div class="doc-field"><label>발생 시각 / 장소</label><strong>10:30 (10분 전) · 외래 처치실 204호</strong></div>
             <div class="doc-field"><label>사고 경위</label><strong>트레이 거즈 위에 방치된 노출 채혈침(Butterfly needle) 정리 중 좌측 검지 자상</strong></div>
             <div class="doc-field"><label>노출원(Source) 혈청 상태</label><strong style="color:#dc2626;">HBsAg POSITIVE (+) · Anti-HCV (-) · HIV Ag/Ab (-)</strong></div>
             <div class="doc-field"><label>피노출자(신규 간호사)</label><strong>B형간염 항체(Anti-HBs) 역가 미확인 · 상처 처리 대기 중</strong></div>

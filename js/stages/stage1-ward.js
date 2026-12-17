@@ -150,7 +150,7 @@
         return "<strong>환자 손목밴드</strong>의 등록번호·알레르기와 <strong>EMR 차트</strong>를 비교한 뒤, 오른쪽 <strong>투약 카트</strong>의 약품 라벨이 올바른지 검증하십시오.";
       }
       if (!api.getFlag("handHygieneDone")) {
-        return "<strong>말초정맥관(IV)</strong>을 점검하기 전에, 왼쪽 벽면의 <strong>알코올 손소독제(ABHR)</strong>를 먼저 클릭해 WHO Moment 2 손위생을 수행하십시오.";
+        return "<strong>말초정맥관(IV)</strong>을 점검하기 전에, 왼쪽 벽면 또는 <strong>침대 발쪽 거치대의 알코올 손소독제(ABHR)</strong>를 먼저 클릭해 WHO Moment 2 손위생을 수행하십시오.";
       }
       if (!api.isMissionDone("m-iv")) {
         return "손위생이 완료되었습니다. 침상 우측의 <strong>말초정맥관 &amp; IV 폴대</strong>를 클릭해 삽입부 염증 소견과 올바른 소독제를 판단하십시오.";
@@ -234,6 +234,11 @@
             ${hoverBox(366, 320, 72, 130, 8)}
           </g>
 
+          <!-- HOTSPOT 3B: BED FOOTBOARD HANGING ABHR BOTTLE -->
+          <g id="hs-abhr-footboard" class="hotspot" data-hotspot="abhr-footboard">
+            ${hoverBox(1120, 536, 68, 112, 8)}
+          </g>
+
           <!-- HOTSPOT 4: PATIENT WRISTBAND -->
           <g id="hs-wristband" class="hotspot" data-hotspot="wristband">
             ${hoverBox(694, 530, 102, 72, 10)}
@@ -271,6 +276,7 @@
     syncSceneVisuals(api) {
       if (api.getFlag("handHygieneDone")) {
         document.getElementById("hs-abhr")?.classList.add("resolved");
+        document.getElementById("hs-abhr-footboard")?.classList.add("resolved");
       }
       if (api.getFlag("emrChecked")) {
         document.getElementById("hs-emr")?.classList.add("resolved");
@@ -314,7 +320,8 @@
       bind("hs-medical-gas", () => {
         api.setObservation("벽면 의료가스(O2·흡인·압축공기) 패널과 유량계는 정상 대기 상태입니다. 특이 이상은 발견되지 않았습니다.");
       });
-      bind("hs-abhr", () => handleAbhr(api));
+      bind("hs-abhr", () => handleAbhr(api, "wall"));
+      bind("hs-abhr-footboard", () => handleAbhr(api, "footboard"));
       bind("hs-emr", () => openEmrModal(api));
       bind("hs-wristband", () => openWristbandModal(api));
       bind("hs-med-cart", () => openMedCartModal(api));
@@ -351,11 +358,12 @@
     });
   }
 
-  function handleAbhr(api) {
+  function handleAbhr(api, source = "wall") {
     api.playSfx("abhr");
     api.setFlag("handHygieneDone", true);
-    api.setObservation("알코올 기반 손소독제(ABHR)로 20~30초간 손바닥·손등·손가락 사이·엄지·손톱 밑까지 문질러 손위생을 완료했습니다.");
-    api.showToast("✓ WHO 손위생 완료 (ABHR 20~30초) — 이제 무균 처치 부위를 안전하게 점검할 수 있습니다.", "safe");
+    const loc = source === "footboard" ? "침대 발쪽 거치대의 알코올 손소독제(ABHR)" : "벽면 알코올 기반 손소독제(ABHR)";
+    api.setObservation(`${loc}로 20~30초간 손바닥·손등·손가락 사이·엄지·손톱 밑까지 문질러 손위생을 완료했습니다.`);
+    api.showToast(`✓ WHO 손위생 완료 (${source === "footboard" ? "침대 발쪽 ABHR" : "벽면 ABHR"} · 20~30초) — 이제 무균 처치 부위를 안전하게 점검할 수 있습니다.`, "safe");
   }
 
   function openEmrModal(api) {

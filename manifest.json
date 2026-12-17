@@ -1,0 +1,33 @@
+{
+  "name": "CODE: SAFE WARD — 병원 감염관리 · 환자안전 방탈출",
+  "short_name": "SAFE WARD",
+  "description": "의과대학 학생과 신규 간호사를 위한 의료관련감염(HAI) 예방 및 환자안전 시각적 방탈출 시뮬레이션 (Stage 1~5)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070d16",
+  "theme_color": "#070d16",
+  "lang": "ko",
+  "categories": ["education", "medical"],
+  "icons": [
+    {
+      "src": "./assets/icons/apple-touch-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -40,16 +40,21 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-deep);
   color: var(--text-primary);
   font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
 }
 
 button {
   font-family: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mono {
@@ -63,6 +68,7 @@ button {
 .screen {
   display: none;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .screen.active {
@@ -75,7 +81,7 @@ button {
   position: relative;
   align-items: center;
   justify-content: center;
-  padding: 36px 24px;
+  padding: max(36px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   overflow-x: hidden;
 }
 
@@ -516,6 +522,7 @@ button {
 /* =========================== GAMEPLAY HUD =========================== */
 #screen-game {
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -523,8 +530,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 18px;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
   background: #0a1220;
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
@@ -697,6 +704,8 @@ button {
 /* Subtle Neutral Point-and-Click Hotspots over Photorealistic Scene (No Spoilers) */
 .hotspot {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hotspot .hs-hover-outline {
@@ -704,13 +713,35 @@ button {
   transition: opacity 0.18s ease;
 }
 
-.hotspot:hover .hs-hover-outline {
-  opacity: 0.42;
+@media (hover: hover) {
+  .hotspot:hover .hs-hover-outline {
+    opacity: 0.42;
+  }
+
+  .hotspot.resolved:hover .hs-hover-outline {
+    opacity: 0.55;
+    stroke: #34d399;
+  }
 }
 
-.hotspot.resolved:hover .hs-hover-outline {
-  opacity: 0.55;
+.hotspot:active .hs-hover-outline {
+  opacity: 0.62;
+  stroke: #38bdf8;
+}
+
+.scene-container.scan-active .hotspot .hs-hover-outline {
+  opacity: 0.52;
+  animation: touchScanPulse 0.9s ease-in-out 2;
+}
+
+.scene-container.scan-active .hotspot.resolved .hs-hover-outline {
   stroke: #34d399;
+  opacity: 0.58;
+}
+
+@keyframes touchScanPulse {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.68; }
 }
 
 /* Clinical Close-Up Photo Frame inside Modals */
@@ -826,6 +857,8 @@ button {
   gap: 12px;
   min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding-right: 2px;
 }
 
@@ -927,6 +960,61 @@ button {
   background: rgba(16, 185, 129, 0.08);
 }
 
+.mission-item.focus-audit-item {
+  cursor: pointer;
+  border-style: dashed;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.mission-item.focus-audit-item.focus-safety {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(14, 116, 144, 0.14);
+}
+
+.mission-item.focus-audit-item.focus-hai {
+  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(13, 148, 136, 0.14);
+}
+
+.mission-item.focus-audit-item:hover {
+  transform: translateY(-1px);
+  border-style: solid;
+}
+
+.mission-item.focus-audit-item.done {
+  border-style: solid;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.focus-audit-launch-btn {
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.focus-hai .focus-audit-launch-btn {
+  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(45, 212, 191, 0.16);
+  color: #99f6e4;
+}
+
+.debrief-card.focus-safety-card {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.16), rgba(15, 23, 42, 0.88));
+}
+
+.debrief-card.focus-hai-card {
+  border-color: rgba(45, 212, 191, 0.45);
+  background: linear-gradient(180deg, rgba(15, 118, 110, 0.16), rgba(15, 23, 42, 0.88));
+}
+
 .mission-check {
   width: 18px;
   height: 18px;
@@ -999,16 +1087,18 @@ button {
   z-index: 100;
   background: rgba(3, 7, 15, 0.78);
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 .modal-box {
   width: 100%;
   max-width: 780px;
   max-height: 90vh;
+  max-height: 90dvh;
   background: var(--bg-panel);
   border: 1px solid rgba(148, 163, 184, 0.28);
   border-radius: var(--radius-lg);
@@ -1066,6 +1156,8 @@ button {
 .modal-body {
   padding: 20px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1780,13 +1872,375 @@ button {
   background: linear-gradient(180deg, rgba(127, 29, 29, 0.2), rgba(15, 23, 42, 0.88));
 }
 
-/* =========================== RESPONSIVE =========================== */
-@media (max-width: 980px) {
+/* ==================== LIVE EMERGENCY MOTION FX ==================== */
+.scene-emergency-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+
+.scene-emergency-fx.stabilized {
+  opacity: 0.14;
+  filter: saturate(0.25);
+}
+
+/* Camera Shake Presets on Scene Frame */
+.scene-frame.shake-fall {
+  animation: camFallThud 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+.scene-frame.shake-fire {
+  animation: camFireRumble 0.45s ease-in-out 3;
+}
+.scene-frame.shake-nsi {
+  animation: camSharpSting 0.32s ease-out 1;
+}
+.scene-frame.shake-airway,
+.scene-frame.shake-cvc {
+  animation: camUrgentPulse 0.4s ease-in-out 3;
+}
+
+@keyframes camFallThud {
+  0%   { transform: translate(0, 0); }
+  22%  { transform: translate(0, 14px) scale(1.015); }
+  38%  { transform: translate(-7px, -6px); }
+  54%  { transform: translate(6px, 5px); }
+  72%  { transform: translate(-4px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes camFireRumble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, -1px); }
+}
+
+@keyframes camSharpSting {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(9px, -6px) scale(1.01); }
+  50% { transform: translate(-6px, 4px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes camUrgentPulse {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-4px, 0); }
+  60% { transform: translate(4px, 0); }
+}
+
+/* Modal Live Incident Viewport (Photorealistic Cinematic Cut-In) */
+.emg-live-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 250px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid rgba(248, 113, 113, 0.65);
+  background: #050a12;
+  margin-bottom: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.35s ease, filter 0.45s ease;
+}
+
+.emg-live-viewport.stabilized {
+  border-color: rgba(16, 185, 129, 0.72);
+}
+
+.emg-live-viewport.stabilized .emg-photo-img {
+  animation: none !important;
+  filter: saturate(0.42) brightness(0.84);
+  transform: scale(1);
+}
+
+.emg-live-viewport.stabilized .emg-photo-atmo,
+.emg-live-viewport.stabilized .emg-photo-beacon {
+  opacity: 0;
+}
+
+.emg-live-pill {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 6;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(185, 28, 28, 0.9);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.emg-live-viewport.stabilized .emg-live-pill {
+  background: rgba(5, 150, 105, 0.94);
+}
+
+.emg-photo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050a12;
+}
+
+.emg-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  will-change: transform, filter;
+}
+
+.emg-photo-atmo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.emg-photo-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.65);
+}
+
+.emg-photo-beacon {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 6;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(220, 38, 38, 0.92);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.9);
+  animation: beaconFlash 0.68s infinite;
+  transition: opacity 0.35s ease;
+}
+
+.emg-photo-telemetry {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(6, 12, 22, 0.84);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(4px);
+}
+
+.emg-tele-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px #ef4444;
+  animation: beaconFlash 0.7s infinite;
+}
+
+@keyframes beaconFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Tailored Filmic Motion Per Emergency Type */
+.fx-photo-fire .emg-photo-img {
+  animation: filmFireFlicker 4.5s ease-in-out infinite alternate;
+}
+.fx-photo-fire .emg-photo-atmo {
+  background:
+    radial-gradient(ellipse at 45% 55%, rgba(249, 115, 22, 0.28), transparent 62%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, transparent 45%, rgba(220, 38, 38, 0.24) 100%);
+  animation: filmAtmoPulse 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes filmFireFlicker {
+  0%   { transform: scale(1.02) translate(0, 0); filter: brightness(1.0) contrast(1.04) saturate(1.08); }
+  25%  { filter: brightness(1.12) contrast(1.08) saturate(1.16); }
+  50%  { transform: scale(1.08) translate(-1.2%, -0.6%); filter: brightness(0.96) contrast(1.06); }
+  75%  { filter: brightness(1.14) contrast(1.10) saturate(1.18); }
+  100% { transform: scale(1.12) translate(0.8%, -1.2%); filter: brightness(1.04) contrast(1.06); }
+}
+
+.fx-photo-fall .emg-photo-img {
+  animation: filmFallDrop 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fx-photo-fall .emg-photo-atmo {
+  background: radial-gradient(circle at 42% 78%, rgba(239, 68, 68, 0.22), rgba(7, 13, 22, 0.28) 72%);
+  animation: filmAtmoPulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes filmFallDrop {
+  0%   { transform: translateY(-7%) scale(1.12); filter: blur(2.5px) brightness(0.82); }
+  32%  { transform: translateY(2.2%) scale(1.06); filter: blur(0px) brightness(1.06); }
+  52%  { transform: translateY(-0.8%) scale(1.04); }
+  100% { transform: translateY(0) scale(1.05); filter: brightness(1.0); }
+}
+
+.fx-photo-nsi .emg-photo-img,
+.fx-photo-spill .emg-photo-img {
+  animation: filmSharpZoom 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.fx-photo-nsi .emg-photo-atmo,
+.fx-photo-spill .emg-photo-atmo {
+  background: radial-gradient(circle at 50% 52%, transparent 38%, rgba(220, 38, 38, 0.34) 100%);
+  animation: filmAtmoPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes filmSharpZoom {
+  0%   { transform: scale(1.18) rotate(-0.8deg); filter: brightness(1.15) contrast(1.1); }
+  40%  { transform: scale(1.03) rotate(0.4deg); }
+  100% { transform: scale(1.06) rotate(0deg); filter: brightness(1.0); }
+}
+
+.fx-photo-airway .emg-photo-img,
+.fx-photo-cvc .emg-photo-img,
+.fx-photo-tx .emg-photo-img {
+  animation: filmUrgentPush 5.5s ease-in-out infinite alternate;
+}
+.fx-photo-airway .emg-photo-atmo,
+.fx-photo-cvc .emg-photo-atmo,
+.fx-photo-tx .emg-photo-atmo {
+  background: radial-gradient(circle at 75% 25%, rgba(239, 68, 68, 0.34), transparent 52%),
+              radial-gradient(circle at 50% 50%, transparent 45%, rgba(185, 28, 28, 0.28) 100%);
+  animation: filmAtmoPulse 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes filmUrgentPush {
+  0%   { transform: scale(1.01) translate(0, 0); }
+  100% { transform: scale(1.09) translate(-1%, -0.8%); }
+}
+
+@keyframes filmAtmoPulse {
+  from { opacity: 0.42; }
+  to   { opacity: 1; }
+}
+
+/* =========================== RESPONSIVE & iPadOS TOUCH =========================== */
+/* iPad Landscape (1024px ~ 1220px): keep clinical scene spacious */
+@media (max-width: 1220px) {
+  .game-main {
+    grid-template-columns: 1fr 292px;
+    gap: 12px;
+    padding: 10px max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .game-hud {
+    gap: 8px;
+  }
+  .hud-left, .hud-center, .hud-right {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .volume-slider {
+    width: 54px;
+  }
+}
+
+/* iPad Portrait & Tablets (<= 1024px) */
+@media (max-width: 1024px) {
   .menu-grid { grid-template-columns: 1fr; }
-  #screen-game { height: auto; overflow: auto; }
-  .game-main { grid-template-columns: 1fr; overflow: visible; }
-  .scene-frame { min-height: 400px; }
+  #screen-game {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .game-main {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  .scene-frame {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    flex: none;
+  }
+  .clinical-sidebar {
+    overflow-y: visible;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .clinical-sidebar .clues-card {
+    grid-column: 1 / -1;
+  }
   .debrief-summary-grid { grid-template-columns: repeat(2, 1fr); }
   .debrief-cards { grid-template-columns: 1fr; }
   .keypad-wrap { grid-template-columns: 1fr; }
+}
+
+/* Narrow Portrait / Small Tablets */
+@media (max-width: 720px) {
+  .clinical-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .stage-card {
+    grid-template-columns: 54px 1fr;
+  }
+  .stage-card > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .stage-action-btn {
+    width: 100%;
+  }
+  .doc-grid,
+  .hazard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Touch Devices (iPad / Tablet): Apple HIG >= 44px comfortable tap targets */
+@media (pointer: coarse) {
+  .seg-btn,
+  .choice-btn,
+  .primary-btn,
+  .bundle-guide-btn,
+  .stage-action-btn {
+    min-height: 44px;
+  }
+  .hud-btn {
+    min-height: 36px;
+    padding: 7px 12px;
+  }
+  .modal-close {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+  .key-btn {
+    min-height: 52px;
+    font-size: 19px;
+  }
+  .tab-btn {
+    min-height: 42px;
+  }
+  .volume-slider {
+    width: 68px;
+    height: 28px;
+  }
 }
